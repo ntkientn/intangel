@@ -6,9 +6,9 @@ Intangel is a personal interview-preparation workspace. It helps candidates orga
 
 ## Project status
 
-**Stage:** Frontend foundation setup  
+**Stage:** Firebase foundation and first profile workflow planning  
 **MVP:** Software Project Manager interview preparation  
-**Status:** Minimal React + Vite (JavaScript) scaffold with Tailwind CSS and React Router is in place; product features and Firebase integration have not started.
+**Status:** Minimal React + Vite (JavaScript) scaffold is in place. Firebase design decisions are approved; implementation is tracked in [GitHub Issue #2](https://github.com/ntkientn/intangel/issues/2).
 
 ## Start here
 
@@ -44,9 +44,10 @@ Environment variables:
 
 ## Working model
 
-- **ChatGPT:** product and technical thinking, requirements clarification, trade-off analysis and independent review.
-- **Gemini Antigravity:** repository-aware implementation, testing and debugging.
-- **GitHub:** canonical source for code, project context and decisions.
+- **Planning and review:** ChatGPT or another suitable assistant may support product reasoning, requirements, trade-offs and independent review.
+- **Execution:** Any capable coding agent or human contributor may implement tasks (for example Claude Code, Gemini Antigravity, Codex or other tools). No single agent is mandatory or authoritative.
+- **Coordination and source of truth:** GitHub Issues/PRs track work; the repository stores code, instructions, context, decisions and handoffs.
+- **Portable workflow:** An executor must be able to start from the repository and assigned Issue without access to another agent’s private chat history or memory.
 
 ## Repository map
 
