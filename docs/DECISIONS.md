@@ -86,6 +86,26 @@ Record decisions that materially affect product scope, UX, architecture or deliv
 **Decision:** Use a small, conventional, feature-oriented React codebase. Avoid unnecessary layers, repository abstractions, dependency injection, Redux, microservices and premature optimization. Keep Firebase access centralized in simple service modules and use clear naming and JSDoc where useful.  
 **Rationale:** The codebase should be easy for the product owner and different AI coding assistants to understand, debug and extend.
 
+### D-017 — Firestore ownership and profile data model
+**Status:** Confirmed  
+**Decision:** Store user data under `users/{uid}/profiles/{profileId}`, with sibling `sections/{sectionId}` and `items/{itemId}` subcollections. Enforce UID isolation in Firestore Security Rules. Keep the system-owned Software PM framework separate from user data and bundle it as static JavaScript under `src/data/frameworks/` for the MVP.  
+**Rationale:** This supports straightforward profile loading and editing, avoids collection-group queries and framework seeding, and keeps the single-role MVP simple.
+
+### D-018 — Profile metadata and query strategy
+**Status:** Confirmed  
+**Decision:** Profile metadata includes required `title`, `frameworkId`, `isArchived`, `createdAt`, `updatedAt`, and optional `companyName`, `roleTitle`, `summaryNote`, `sourceProfileId`. Query profiles ordered by `updatedAt`; filter archived state client-side. Do not add composite indexes for MVP.  
+**Rationale:** The expected personal profile count is small, so client-side archive filtering avoids index configuration without meaningful performance cost.
+
+### D-019 — Profile item content and lifecycle
+**Status:** Confirmed  
+**Decision:** Use plain-text `quickGlance` and separate `fullAnswer` fields. Removing a framework-seeded item hard-deletes only the user's copied item. Update parent profile `updatedAt` when child content is successfully saved, not on each keystroke. Profile deletion explicitly removes child items and sections in batches before deleting the parent profile.  
+**Rationale:** Keep the live workspace easy to scan, preserve simple editing behavior, and handle Firestore's non-cascading subcollection deletion safely.
+
+### D-020 — Security Rules validation
+**Status:** Confirmed  
+**Decision:** Firestore Security Rules enforce authenticated UID path ownership and document validation without parent-document existence lookups. Add Firebase Emulator Security Rules tests before production use.  
+**Rationale:** Avoid extra rule-evaluation reads while maintaining server-enforced user isolation and testable access boundaries.
+
 ## Open decisions
 
 | ID | Topic | Required decision |
@@ -98,4 +118,4 @@ Record decisions that materially affect product scope, UX, architecture or deliv
 
 ## Change log
 
-- **2026-12-22:** Initial decision baseline created from prior product discussions.
+- **2026-12-23:** Confirmed Firestore data model, profile metadata, static framework storage, query/index strategy, item lifecycle and UID-based Security Rules approach (D-017–D-020).\n- **2026-12-22:** Initial decision baseline created from prior product discussions.
