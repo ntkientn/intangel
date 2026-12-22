@@ -59,18 +59,42 @@ Record decisions that materially affect product scope, UX, architecture or deliv
 **Decision:** Use INTANGEL as the working brand name with the tagline “Prepare with purpose. Speak with confidence.”  
 **Rationale:** The name conveys supportive guidance. The identity should express strength and professionalism rather than a cute angel character.
 
+## Confirmed technical decisions
+
+### D-012 — Lightweight JavaScript frontend
+**Status:** Confirmed  
+**Decision:** Use React + Vite with JavaScript (ES6+), Tailwind CSS and React Router. Prefer React built-in state and Context.  
+**Rationale:** The product owner is experienced with JavaScript and prioritizes a simple, readable codebase that can be maintained or extended by different AI coding assistants. TypeScript and heavier state-management solutions are not required for this MVP.
+
+### D-013 — Firebase Spark-only backend and hosting
+**Status:** Confirmed  
+**Decision:** Use Firebase Authentication (Google and Email/Password), Cloud Firestore and classic Firebase Hosting on the Spark plan only. Do not link a billing account or upgrade to Blaze. The target free domain is `intangel.web.app`, subject to site ID availability.  
+**Rationale:** This supports the MVP's authentication, persistence and hosting needs while enforcing the zero-cost operating requirement. If free quotas are exhausted, accept service limitation rather than automatic paid usage.
+
+### D-014 — Zero-cost MVP constraint
+**Status:** Confirmed  
+**Decision:** The MVP must not require a payment method, linked billing account, paid API or mandatory paid third-party service. Do not use Cloud Functions, Firebase App Hosting, Cloud Storage, Firebase Extensions, phone/SMS authentication or paid external services. Deploy using Firebase CLI from the local environment. Recheck provider pricing and plan requirements before adding services.  
+**Rationale:** The product owner requires zero-cost operation, not merely a low-cost or free-tier-with-billing setup.
+
+### D-015 — MVP user capacity target
+**Status:** Confirmed  
+**Decision:** Plan for up to 100 registered user accounts. This is not a guarantee of 100 concurrent users, uptime or performance.  
+**Rationale:** Keep the architecture proportionate to the expected early user base and text-oriented workload.
+
+### D-016 — Simplicity and AI-friendly maintainability
+**Status:** Confirmed  
+**Decision:** Use a small, conventional, feature-oriented React codebase. Avoid unnecessary layers, repository abstractions, dependency injection, Redux, microservices and premature optimization. Keep Firebase access centralized in simple service modules and use clear naming and JSDoc where useful.  
+**Rationale:** The codebase should be easy for the product owner and different AI coding assistants to understand, debug and extend.
+
 ## Open decisions
 
 | ID | Topic | Required decision |
 |---|---|---|
-| O-001 | Frontend stack | Select framework, language, styling and build tooling |
-| O-002 | Firebase design | Select services, authentication, data structure and security rules |
-| O-003 | AI integration | Select provider/model, rollout stage and cost controls |
-| O-004 | Interview profile metadata | Confirm the minimum fields needed for a profile |
-| O-005 | Offline behavior | Decide whether any offline/PWA capability is required for MVP |
-| O-006 | DOCX export | Define document structure and formatting |
-| O-007 | Framework content | Finalize taxonomy and initial Software PM question/step bank |
-| O-008 | Brand clearance | Check trademark, domain and direct competitor conflicts before public launch |
+| O-001 | Firestore data model | Define profile, section and item documents; indexes and Security Rules |
+| O-002 | Interview profile metadata | Confirm the minimum fields needed for a profile |
+| O-003 | DOCX export | Define document structure and formatting |
+| O-004 | Framework content | Finalize taxonomy and initial Software PM question/step bank |
+| O-005 | Brand clearance | Check trademark and direct competitor conflicts before public launch |
 
 ## Change log
 
