@@ -1,6 +1,6 @@
 # Intangel — Project Context
 
-**Status:** Frontend foundation scaffolded; product feature implementation and Firebase integration not started.  
+**Status:** Frontend scaffold complete; Firebase design approved; implementation not yet started. Current execution task: [GitHub Issue #2](https://github.com/ntkientn/intangel/issues/2).  
 **MVP role:** Software Project Manager  
 **Primary language:** Vietnamese; English supported.
 
@@ -113,7 +113,8 @@ AI provider, model and rollout stage remain undecided.
 - Database: Cloud Firestore.
 - Hosting: classic Firebase Hosting, not Firebase App Hosting.
 - Target free domain: `intangel.web.app`, subject to site ID availability. If unavailable, use the Firebase-provided default domain.
-- Source control: GitHub repository `ntkientn/intangel`.
+- Source control and work coordination: GitHub repository `ntkientn/intangel`, with Issues/PRs as task and review records.
+- Coding-agent strategy: vendor/tool independent. Any capable agent or human contributor may execute work using repository instructions and GitHub Issues; no agent-specific private memory is required.
 - MVP deployment: Firebase CLI from the local development environment; do not require paid CI/CD or GitHub Actions.
 - AI and Offline/PWA: deferred; not part of the initial implementation.
 
@@ -186,5 +187,13 @@ Visual direction: strong, modern angel-inspired identity—not cute, childish or
 - Initial Software PM framework content and taxonomy (`O-004`).
 - Brand clearance before public launch (`O-005`).
 
-**Next implementation slice**
-Implement Firebase client foundation and the first end-to-end profile workflow: authentication, profile list, create profile from the bundled framework, save, and reopen. Develop and test locally with Firebase Emulator Suite first. Do not create or modify a live Firebase project, link billing, or deploy without explicit approval.
+**Current execution task**
+[GitHub Issue #2 — Implement Firebase foundation and first profile workflow](https://github.com/ntkientn/intangel/issues/2). Any coding agent can execute this issue by following `AGENTS.md`; first report its plan in the issue and respect the approval checkpoint. Develop and test locally with Firebase Emulator Suite first. Do not create or modify a live Firebase project, link billing, or deploy without explicit approval.
+
+**AI-tool-independent delivery workflow**
+1. Clarify requirements and record approved decisions in GitHub.
+2. Create or update a GitHub Issue with scope, acceptance criteria, constraints and validation requirements.
+3. Select any available execution agent; it reads repository instructions and the issue, inspects current Git state, and reports a plan.
+4. After approval, the agent implements, tests, reviews its diff, and updates the issue and project docs.
+5. A reviewer checks the result against acceptance criteria; GitHub remains the canonical record.
+6. Another agent can resume from the issue, docs, code and test evidence without requiring a transcript handoff.
