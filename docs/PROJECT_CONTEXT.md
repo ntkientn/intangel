@@ -168,16 +168,23 @@ Visual direction: strong, modern angel-inspired identity—not cute, childish or
 - Initial repository guidance and context documents created.
 - Minimal React + Vite (JavaScript) frontend foundation scaffolded with Tailwind CSS v4, React Router, bilingual UI shell (`vi` default / `en` toggle), `.gitignore`, `.env.example`, and placeholder routes (`/login`, `/profiles`, `/profiles/edit`, `/workspace`).
 
-**Not yet confirmed**
-- Firestore data model, indexes and Security Rules (`O-001`).
-- Minimum interview profile metadata (`O-002`).
+**Confirmed**
+- Firestore data model, profile metadata, query strategy and Security Rules design (`O-001`, `O-002`) approved on 2026-12-23.
+- System Software PM framework will be bundled as static JavaScript under `src/data/frameworks/` for MVP; no Firestore framework collection or seed operation.
+- User-owned data paths: `users/{uid}/profiles/{profileId}`, with sibling `sections/{sectionId}` and `items/{itemId}` subcollections.
+- Profile metadata: required `title`, `frameworkId`, `isArchived`, `createdAt`, `updatedAt`; optional `companyName`, `roleTitle`, `summaryNote`, `sourceProfileId`.
+- Profile list will fetch the user's profiles ordered by `updatedAt` and filter archived state client-side; no composite indexes are planned for MVP.
+- Item `quickGlance` is a plain-text string; `fullAnswer` is a separate optional long-form string.
+- Removing a framework-seeded item from a personal profile means hard-deleting that user's copy. It does not alter the bundled master framework.
+- Parent profile `updatedAt` is updated on successful content save, not on every keystroke.
+- Security Rules enforce UID path ownership and validate document shape. Rules will not perform parent-document existence lookups; the data remains isolated under the authenticated user's UID.
+- Profile deletion must explicitly delete child `items` and `sections` in batches before deleting the parent profile document. Firestore does not cascade-delete subcollections.
+- Security Rules must be covered by Firebase Emulator tests before production use.
+
+**Still open**
 - DOCX export structure and formatting (`O-003`).
 - Initial Software PM framework content and taxonomy (`O-004`).
 - Brand clearance before public launch (`O-005`).
 
-**Recommended next action**
-1. Agree on the first vertical slice (e.g., profile list → create a basic profile → save and reopen it) and minimum profile metadata (`O-002`).
-2. Design the Spark-only Firestore data model, indexes and Security Rules (`O-001`) before connecting real user data.
-3. Implement the first vertical slice incrementally with validation and tests.
-
-Do not start broad feature implementation until the first vertical slice and required open decisions are agreed.
+**Next implementation slice**
+Implement Firebase client foundation and the first end-to-end profile workflow: authentication, profile list, create profile from the bundled framework, save, and reopen. Develop and test locally with Firebase Emulator Suite first. Do not create or modify a live Firebase project, link billing, or deploy without explicit approval.
