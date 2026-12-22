@@ -6,9 +6,9 @@ Intangel is a personal interview-preparation workspace. It helps candidates orga
 
 ## Project status
 
-**Stage:** Repository and product baseline setup  
+**Stage:** Frontend foundation setup  
 **MVP:** Software Project Manager interview preparation  
-**Status:** Product direction defined; implementation has not started in this repository.
+**Status:** Minimal React + Vite (JavaScript) scaffold with Tailwind CSS and React Router is in place; product features and Firebase integration have not started.
 
 ## Start here
 
@@ -26,7 +26,21 @@ Intangel is a personal interview-preparation workspace. It helps candidates orga
 
 ## Development setup
 
-The repository is currently a documentation baseline. The application stack and local run commands have not yet been selected. Do not invent setup commands. Update this section after the stack is approved and the initial app scaffold exists.
+**Prerequisites:** Node.js (v20+ recommended) and npm.
+
+```bash
+npm install
+npm run dev
+```
+
+Available commands:
+- `npm run dev` — start the local Vite dev server.
+- `npm run build` — build the production bundle into `dist/`.
+- `npm run preview` — preview the production build locally.
+
+Environment variables:
+- `.env.example` lists empty `VITE_FIREBASE_*` placeholders for future Spark-only Firebase integration. No Firebase project is required to run the current scaffold.
+- Do not commit `.env` or `.env.local`.
 
 ## Working model
 
@@ -39,3 +53,5 @@ The repository is currently a documentation baseline. The application stack and 
 - `AGENTS.md` — persistent instructions for coding agents.
 - `docs/PROJECT_CONTEXT.md` — product scope, UX principles, technical direction and current status.
 - `docs/DECISIONS.md` — decisions and unresolved questions.
+- `index.html`, `vite.config.js`, `package.json` — frontend build and tooling configuration.
+- `src/` — React + JavaScript application (`components/`, `context/`, `data/`, `pages/`).

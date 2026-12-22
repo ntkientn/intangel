@@ -1,6 +1,6 @@
 # Intangel — Project Context
 
-**Status:** Product baseline defined; technical implementation not started.  
+**Status:** Frontend foundation scaffolded; product feature implementation and Firebase integration not started.  
 **MVP role:** Software Project Manager  
 **Primary language:** Vietnamese; English supported.
 
@@ -164,21 +164,20 @@ Visual direction: strong, modern angel-inspired identity—not cute, childish or
 **Completed**
 - GitHub repository created: `ntkientn/intangel`.
 - Repository synced to local development environment.
-- Product direction and initial brand direction established.
+- Product direction, brand baseline and zero-cost Spark-only technical foundation established (`D-001`–`D-016`).
 - Initial repository guidance and context documents created.
+- Minimal React + Vite (JavaScript) frontend foundation scaffolded with Tailwind CSS v4, React Router, bilingual UI shell (`vi` default / `en` toggle), `.gitignore`, `.env.example`, and placeholder routes (`/login`, `/profiles`, `/profiles/edit`, `/workspace`).
 
 **Not yet confirmed**
-- Existing local app scaffold and its contents.
-- Frontend framework and build tooling.
-- Firebase project/services and authentication approach.
-- Detailed data model and security rules.
-- Initial screen flow and implementation backlog.
+- Firestore data model, indexes and Security Rules (`O-001`).
+- Minimum interview profile metadata (`O-002`).
+- DOCX export structure and formatting (`O-003`).
+- Initial Software PM framework content and taxonomy (`O-004`).
+- Brand clearance before public launch (`O-005`).
 
 **Recommended next action**
-1. Inspect the local repository and current Git status.
-2. Confirm whether it is empty or contains an existing scaffold.
-3. If empty, agree on the frontend stack and create the smallest runnable application scaffold.
-4. Define the first vertical slice: profile list → create a basic profile → save and reopen it.
-5. Design the Firebase data model and security rules before connecting real user data.
+1. Agree on the first vertical slice (e.g., profile list → create a basic profile → save and reopen it) and minimum profile metadata (`O-002`).
+2. Design the Spark-only Firestore data model, indexes and Security Rules (`O-001`) before connecting real user data.
+3. Implement the first vertical slice incrementally with validation and tests.
 
-Do not start broad feature implementation until the stack and first vertical slice are agreed.
+Do not start broad feature implementation until the first vertical slice and required open decisions are agreed.
