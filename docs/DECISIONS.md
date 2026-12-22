@@ -116,4 +116,4 @@ Record decisions that materially affect product scope, UX, architecture or deliv
 
 ## Change log
 
-- **2026-12-23:** Confirmed Firestore data model, profile metadata, static framework storage, query/index strategy, item lifecycle and UID-based Security Rules approach (D-017–D-020).\n- **2026-12-22:** Initial decision baseline created from prior product discussions.
+- **2026-12-23:** Confirmed Firestore data model, profile metadata, static framework storage, query/index strategy, item lifecycle and UID-based Security Rules approach (D-017–D-020).- **2026-12-22:** Initial decision baseline created from prior product discussions.
