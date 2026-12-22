@@ -99,16 +99,51 @@ Suggested lifecycle: User request → select context → AI draft → user revie
 
 AI provider, model and rollout stage remain undecided.
 
-## 7. Technical direction
+## 7. Technical foundation
 
-- Firebase is the planned persistence direction.
-- Exact frontend stack, Firebase services, schema, authentication and security rules are not yet decided.
-- Online reference is primary; DOCX is secondary.
+### Confirmed stack
+- Frontend: React + Vite.
+- Language: JavaScript (ES6+), not TypeScript.
+- Styling: Tailwind CSS.
+- Routing: React Router.
+- State management: React built-in state and Context; add a state library only if a demonstrated need emerges.
+- Forms: simple/native handling initially; add React Hook Form only when form complexity justifies it.
+- Backend platform: Firebase, Spark plan only.
+- Authentication: Firebase Authentication with Google Sign-in and Email/Password.
+- Database: Cloud Firestore.
+- Hosting: classic Firebase Hosting, not Firebase App Hosting.
+- Target free domain: `intangel.web.app`, subject to site ID availability. If unavailable, use the Firebase-provided default domain.
+- Source control: GitHub repository `ntkientn/intangel`.
+- MVP deployment: Firebase CLI from the local development environment; do not require paid CI/CD or GitHub Actions.
+- AI and Offline/PWA: deferred; not part of the initial implementation.
+
+### Zero-cost operating constraint
+The MVP must be deployable and operable without a payment method, linked billing account, paid API, or mandatory paid third-party service.
+- Keep the Firebase project on Spark. Do not upgrade to Blaze or link a Google Cloud Billing account.
+- Use only Firebase Authentication (Google and Email/Password), Cloud Firestore and classic Firebase Hosting.
+- Do not use Cloud Functions, Firebase App Hosting, Cloud Storage, Firebase Extensions, phone/SMS authentication, or services that require billing for the intended workflow.
+- Generate DOCX exports in the browser; do not use a paid document-conversion service.
+- Do not add paid email, analytics, monitoring, AI or other external APIs to the MVP.
+- If a free quota is exhausted, accept temporary service unavailability or restrict the affected operation; never add billing as an automatic fallback.
+- Free quotas and provider terms can change. Recheck official pricing and plan requirements before enabling a new service or releasing material changes.
+
+### Scale target
+- Initial target: up to 100 registered user accounts.
+- This is a planning target, not a guarantee of 100 concurrent users, uptime or performance.
+- Keep the data model and queries efficient for a text-oriented personal workspace. Avoid unnecessary real-time listeners and repeated full-profile reads.
+- Keep Firestore documents within provider size limits; store profile sections/items in appropriately sized documents rather than one oversized profile document.
+
+### Architecture and maintainability
+- Prefer a small, conventional React application with readable JavaScript.
+- Use a simple feature-oriented folder structure; avoid unnecessary architecture layers, repository abstractions, dependency injection, Redux, microservices and premature optimization.
+- Keep Firebase initialization and data access in a small number of clearly named service modules. UI components should not scatter raw Firebase calls throughout the app.
+- Use clear names, small focused components and JSDoc for important data shapes where helpful.
+- Validate data at important boundaries and handle loading, empty and error states.
+- Enforce per-user data isolation with Firestore Security Rules based on authenticated UID. Client-side filtering is not a security boundary.
+- Never expose secrets or private API keys in frontend code.
 - Keep system-owned master framework content conceptually separate from user-owned profile content.
-- Enforce per-user data access at the security boundary, not only in client code.
-- Offline/PWA behavior is not yet an MVP commitment.
-
-Do not treat conceptual entities as an approved database schema.
+- Online reference is primary; DOCX is secondary.
+- Offline/PWA is not an MVP commitment.
 
 ## 8. Brand baseline
 
