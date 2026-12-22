@@ -49,13 +49,42 @@ Wait for approval before large, destructive or high-risk changes.
 
 ## 5. Technical guardrails
 
-- Firebase is the planned persistence direction, but exact services, schema and security rules are not yet approved.
-- Do not finalize the stack or introduce dependencies without explaining why.
-- Enforce user-level data isolation at the appropriate backend/security-rule boundary; client-side filtering is not security.
-- Never expose secrets, API keys or credentials in source code.
+### Approved stack
+- Frontend: React + Vite.
+- Language: JavaScript (ES6+); do not migrate to TypeScript for the MVP.
+- Styling: Tailwind CSS.
+- Routing: React Router.
+- State: React built-in state and Context; avoid adding a state library without a demonstrated need.
+- Backend: Firebase Spark plan only.
+- Authentication: Firebase Authentication with Google Sign-in and Email/Password.
+- Database: Cloud Firestore.
+- Hosting: classic Firebase Hosting, not Firebase App Hosting.
+- Target free domain: `intangel.web.app`, subject to availability.
+- Deploy MVP using Firebase CLI from local development. Do not make GitHub Actions or paid CI/CD a requirement.
+
+### Zero-cost rules — mandatory
+- Never upgrade the Firebase project from Spark to Blaze.
+- Never link a Google Cloud Billing account or add a payment method for this project.
+- Use only Firebase Authentication (Google and Email/Password), Cloud Firestore and classic Firebase Hosting.
+- Do not use Cloud Functions, Firebase App Hosting, Cloud Storage, Firebase Extensions, phone/SMS authentication, or any service that requires billing for the intended workflow.
+- Do not add paid AI, email, analytics, monitoring, document conversion or other external APIs to the MVP.
+- Generate DOCX exports in the browser.
+- If a free quota is exhausted, handle the resulting service limitation gracefully. Never introduce billing or a paid fallback automatically.
+- Verify current official pricing and plan requirements before proposing or adding any new service; free quotas and provider terms may change.
+
+### Architecture and code quality
+- Prefer the simplest maintainable solution that satisfies current requirements.
+- Keep the React codebase small, conventional, readable and easy for different AI coding assistants to understand.
+- Use a simple feature-oriented structure. Avoid unnecessary architecture layers, repository abstractions, dependency injection, Redux, microservices, generic frameworks and premature optimization.
+- Centralize Firebase initialization and data access in a small number of clear service modules; do not scatter raw Firebase calls throughout UI components.
+- Use clear names, small focused components and JSDoc for important data shapes where useful. Validate data at important boundaries.
+- Do not add dependencies unless they solve a current, concrete need.
+- The initial capacity target is up to 100 registered users; do not interpret this as a guarantee of 100 concurrent users or a service-level commitment.
+- Keep Firestore reads/writes efficient; avoid unnecessary real-time listeners and repeated full-profile reads. Respect Firestore document-size limits and split profile content into appropriately sized documents.
+- Enforce user-level data isolation with Firestore Security Rules based on authenticated UID. Client-side filtering is not security.
+- Never expose secrets, API keys or credentials in frontend code.
 - Do not add a separate Interview Session entity unless a validated workflow requires it.
 - Keep system-owned framework content separate conceptually from user-owned profile content.
-- Prefer small, maintainable changes over premature abstraction.
 
 ## 6. Implementation and verification
 
