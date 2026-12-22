@@ -110,8 +110,6 @@ Record decisions that materially affect product scope, UX, architecture or deliv
 
 | ID | Topic | Required decision |
 |---|---|---|
-| O-001 | Firestore data model | Define profile, section and item documents; indexes and Security Rules |
-| O-002 | Interview profile metadata | Confirm the minimum fields needed for a profile |
 | O-003 | DOCX export | Define document structure and formatting |
 | O-004 | Framework content | Finalize taxonomy and initial Software PM question/step bank |
 | O-005 | Brand clearance | Check trademark and direct competitor conflicts before public launch |
