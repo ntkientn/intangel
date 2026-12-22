@@ -4,6 +4,13 @@ Record decisions that materially affect product scope, UX, architecture or deliv
 
 ## Confirmed decisions
 
+### D-021 — AI-tool-independent development workflow
+**Status:** Confirmed  
+**Decision:** Intangel development must not depend on any specific AI vendor, coding agent, IDE, CLI or proprietary agent memory. Any capable execution agent or human contributor may work from the canonical repository instructions, project context, decision log and GitHub Issues/PRs. GitHub is the source of truth for code, task scope, decisions, review and handoffs.  
+**Rationale:** Preserve continuity, flexibility and zero-cost options when agent quotas, pricing, availability or capabilities change. Project knowledge and critical workflow state must remain portable and accessible in the repository.
+
+## Confirmed decisions
+
 ### D-001 — Product purpose
 **Status:** Confirmed  
 **Decision:** Intangel is a personal interview-preparation and live-reference workspace. It helps users organize and communicate their own experience; it does not answer interviews on their behalf.  
@@ -116,4 +123,5 @@ Record decisions that materially affect product scope, UX, architecture or deliv
 
 ## Change log
 
+- **2026-12-23:** Confirmed AI-tool-independent development workflow (D-021).
 - **2026-12-23:** Confirmed Firestore data model, profile metadata, static framework storage, query/index strategy, item lifecycle and UID-based Security Rules approach (D-017–D-020).- **2026-12-22:** Initial decision baseline created from prior product discussions.
