@@ -164,7 +164,7 @@ Visual direction: strong, modern angel-inspired identity—not cute, childish or
 **Completed**
 - GitHub repository created: `ntkientn/intangel`.
 - Repository synced to local development environment.
-- Product direction, brand baseline and zero-cost Spark-only technical foundation established (`D-001`–`D-016`).
+- Product direction, brand baseline and zero-cost Spark-only technical foundation established (`D-001`–`D-020`).
 - Initial repository guidance and context documents created.
 - Minimal React + Vite (JavaScript) frontend foundation scaffolded with Tailwind CSS v4, React Router, bilingual UI shell (`vi` default / `en` toggle), `.gitignore`, `.env.example`, and placeholder routes (`/login`, `/profiles`, `/profiles/edit`, `/workspace`).
 
