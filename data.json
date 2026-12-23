@@ -1,9 +1,296 @@
 {
-  "product": {
-    "name": "Intangel",
-    "tagline": "Prepare with purpose. Speak with confidence.",
-    "defaultLanguage": "vi",
-    "supportedLanguages": ["vi", "en"]
+  "profile": {
+    "id": "spm-default",
+    "title": {
+      "vi": "Software Project Manager",
+      "en": "Software Project Manager"
+    }
   },
-  "frameworks": []
+  "phases": [
+    {
+      "id": "p1",
+      "title": { "vi": "Phase 1 · Khởi đầu & Nền tảng", "en": "Phase 1 · Foundation & Opening" },
+      "short": { "vi": "1. Khởi đầu", "en": "1. Opening" },
+      "sections": [
+        {
+          "id": "s1",
+          "title": { "vi": "Giới thiệu bản thân", "en": "Self Introduction" },
+          "questions": [
+            {
+              "id": "q1-1",
+              "important": true,
+              "question": {
+                "vi": "Hãy giới thiệu ngắn gọn về bản thân và kinh nghiệm của bạn?",
+                "en": "Tell me about yourself and your PM experience."
+              },
+              "quick": {
+                "vi": "Hiện tại: PMP®, 6+ năm PM + 10 năm nền tảng Dev/QA\nThế mạnh: Web/Mobile, B2B, System Integration, IoT\nCách làm: Thực tế, minh bạch, cân bằng giữa tiến độ – chất lượng – phạm vi\nMục tiêu: Đóng góp ngay vào delivery ổn định cho đội ngũ",
+                "en": "Now: PMP®, 6+ yrs PM + 10 yrs Dev/QA background\nStrengths: Web/Mobile, B2B, System Integration, IoT\nStyle: Pragmatic, transparent, balancing scope-time-quality\nGoal: Drive reliable delivery from day one"
+              },
+              "full": {
+                "vi": "Tóm tắt hành trình theo cấu trúc Present – Past – Future:\n• Hiện tại: Mình là Project Manager có chứng chỉ PMP® với hơn 6 năm quản lý dự án phần mềm và 10 năm nền tảng kỹ thuật (Developer & QA/QC Lead).\n• Quá khứ: Đã dẫn dắt các dự án web/mobile, chuyển đổi số, B2B platform và Smart IoT ở cả mô hình Fixed-Price và Time & Materials.\n• Tương lai: Mong muốn áp dụng kinh nghiệm quản trị rủi ro và giao tiếp minh bạch để giúp team bàn giao sản phẩm đúng cam kết.",
+                "en": "Structure using Present – Past – Future:\n• Present: PMP® certified PM with 6+ years leading software projects backed by 10 years as a Developer and QA/QC Lead.\n• Past: Delivered web/mobile, digital transformation, B2B, and IoT solutions under both Fixed-Price and T&M models.\n• Future: Looking to bring pragmatic risk management and transparent delivery to this team."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "title": { "vi": "Động lực & Mức độ phù hợp", "en": "Motivation & Fit" },
+          "questions": [
+            {
+              "id": "q2-1",
+              "important": false,
+              "question": {
+                "vi": "Tại sao bạn ứng tuyển vị trí Project Manager tại công ty?",
+                "en": "Why are you interested in this PM role?"
+              },
+              "quick": {
+                "vi": "Phù hợp thế mạnh delivery thực chiến & phối hợp đa bộ phận\nCơ hội tạo tác động trực tiếp đến quy trình & khách hàng",
+                "en": "Strong match with hands-on delivery & cross-functional work\nOpportunity to directly improve process and client outcomes"
+              },
+              "full": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "title": { "vi": "Phương pháp luận (Agile/Waterfall/Hybrid)", "en": "Methodologies" },
+          "questions": [
+            {
+              "id": "q3-1",
+              "important": true,
+              "question": {
+                "vi": "Bạn chọn Agile, Waterfall hay Hybrid cho dự án như thế nào?",
+                "en": "How do you choose between Agile, Waterfall, and Hybrid?"
+              },
+              "quick": {
+                "vi": "Yêu cầu rõ, phạm vi cố định → Waterfall\nYêu cầu thay đổi, cần ra MVP sớm → Agile/Scrum\nFixed-price nhưng vẫn cần linh hoạt → Hybrid (milestone cố định + sprint)",
+                "en": "Clear, fixed scope → Waterfall\nEvolving scope, fast MVP → Agile/Scrum\nFixed-price needing flexibility → Hybrid (fixed milestones + sprints)"
+              },
+              "full": {
+                "vi": "Mình không áp dụng máy móc một methodology duy nhất:\n• Waterfall phù hợp khi scope và compliance đã khóa chặt từ đầu.\n• Agile/Scrum phát huy tốt nhất khi sản phẩm cần thử nghiệm nhanh và phản hồi liên tục.\n• Thực tế trong outsourcing mình thường dùng Hybrid: khóa milestone/ngân sách ở mức tổng thể nhưng vẫn vận hành theo sprint 2 tuần để kiểm soát tiến độ và demo sớm.",
+                "en": "I tailor the methodology to the project context:\n• Waterfall when requirements and compliance are strictly fixed.\n• Agile/Scrum when rapid iteration and feedback matter most.\n• Hybrid in fixed-price outsourcing: fixed milestones and budget governance combined with 2-week sprints for early visibility."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "title": { "vi": "Lập kế hoạch & Ước lượng", "en": "Planning & Estimation" },
+          "questions": [
+            {
+              "id": "q4-1",
+              "important": false,
+              "question": {
+                "vi": "Bạn ước lượng thời gian và nguồn lực cho dự án mới như thế nào?",
+                "en": "How do you estimate timeline and effort for a new project?"
+              },
+              "quick": {
+                "vi": "Chia nhỏ WBS/Epic cùng Tech Lead & QA\nDùng ước lượng 3 điểm (PERT) cho phần rủi ro cao\nLuôn chừa buffer cho integration, UAT và bug fixing",
+                "en": "Break down WBS/Epics with Tech Lead & QA\nApply 3-point estimation (PERT) for uncertain items\nInclude buffer for integration, UAT, and stabilization"
+              },
+              "full": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "title": { "vi": "Phase 2 · Thực thi & Xử lý tình huống", "en": "Phase 2 · Execution & Challenges" },
+      "short": { "vi": "2. Thực thi", "en": "2. Execution" },
+      "sections": [
+        {
+          "id": "s5",
+          "title": { "vi": "Quản lý tiến độ & Dự án trễ", "en": "Schedule & Delays" },
+          "questions": [
+            {
+              "id": "q5-1",
+              "important": true,
+              "question": {
+                "vi": "Bạn xử lý thế nào khi dự án bị trễ tiến độ?",
+                "en": "How do you handle a delayed project?"
+              },
+              "quick": {
+                "vi": "Xác định root cause (scope, blocker, estimation, dependency)\nĐánh giá lại critical path & phân loại Must-have vs Nice-to-have\nĐề xuất 2–3 phương án kèm trade-off (phased release, resource, timeline)\nBáo sớm, minh bạch với stakeholder — không giấu vấn đề",
+                "en": "Diagnose root cause (scope, blocker, estimation, dependency)\nRe-assess critical path & separate Must-have vs Nice-to-have\nPresent 2–3 trade-off options (phased release, resourcing, timeline)\nCommunicate early and transparently — never hide bad news"
+              },
+              "full": {
+                "vi": "Khi phát hiện nguy cơ trễ deadline, mình xử lý theo 4 bước:\n1. Triage nhanh & tìm nguyên nhân gốc: Kiểm tra task nào trên critical path đang nghẽn (kỹ thuật, thiếu spec, hay phụ thuộc bên thứ ba).\n2. Giảm phạm vi có kiểm soát: Phối hợp PO/khách hàng tách các tính năng Must-have cho đợt release chính, phần còn lại dời sang phase sau.\n3. Trình bày phương án rõ ràng: Đưa 2–3 option cụ thể kèm tác động tới chi phí, chất lượng và deadline để stakeholder cùng ra quyết định.\n4. Theo dõi sát & rút kinh nghiệm: Tăng tần suất checkpoint ngắn mỗi ngày cho tới khi quay lại nhịp ổn định.",
+                "en": "When a project slips, I follow four structured steps:\n1. Diagnose root cause: Pinpoint bottlenecks on the critical path (technical blocker, unclear spec, or external dependency).\n2. Re-baseline priorities: Separate Must-have items for the target launch from Nice-to-have features.\n3. Present clear options: Share 2–3 trade-off scenarios covering scope, budget, and timeline so stakeholders can decide quickly.\n4. Stabilize & prevent recurrence: Run short daily checkpoints until back on track, then run a blameless retrospective."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s6",
+          "title": { "vi": "Kiểm soát Scope Creep", "en": "Scope Creep Control" },
+          "questions": [
+            {
+              "id": "q6-1",
+              "important": true,
+              "question": {
+                "vi": "Khách hàng liên tục thêm yêu cầu giữa chừng, bạn xử lý ra sao?",
+                "en": "How do you handle constant scope changes from clients?"
+              },
+              "quick": {
+                "vi": "Lắng nghe & ghi nhận giá trị nghiệp vụ thay vì từ chối cứng\nĐánh giá tác động (effort, cost, timeline, risk)\nĐề xuất swap scope tương đương hoặc đưa vào Change Request",
+                "en": "Acknowledge business value instead of giving a hard 'no'\nAssess impact (effort, cost, timeline, risk)\nOffer equivalent scope swap or formal Change Request"
+              },
+              "full": {
+                "vi": "Mình dùng quy trình Change Control nhẹ nhàng nhưng nhất quán: phân tích nhanh tác động lên timeline/budget, đưa lựa chọn đổi một tính năng ngang bằng để giữ deadline, hoặc tách thành Change Request/Phase 2.",
+                "en": "I use a lightweight Change Control loop: quantify the impact on timeline and budget, propose swapping an equal-effort item to protect the deadline, or log it as a Change Request / Phase 2."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s7",
+          "title": { "vi": "Quản lý rủi ro & Vấn đề", "en": "Risk & Issue Management" },
+          "questions": [
+            {
+              "id": "q7-1",
+              "important": false,
+              "question": {
+                "vi": "Bạn quản lý rủi ro dự án như thế nào để tránh khủng hoảng phút chót?",
+                "en": "How do you manage project risks proactively?"
+              },
+              "quick": {
+                "vi": "Duy trì Risk Register ngắn gọn, cập nhật mỗi tuần\nTập trung Top 3–5 rủi ro xác suất × tác động cao\nLuôn có owner và trigger kích hoạt kế hoạch dự phòng",
+                "en": "Keep a concise weekly Risk Register\nFocus on top 3–5 high probability × impact risks\nAssign clear owners and mitigation triggers"
+              },
+              "full": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "id": "s8",
+          "title": { "vi": "Chất lượng & Kiểm thử (QA/QC)", "en": "Quality & Testing" },
+          "questions": [
+            {
+              "id": "q8-1",
+              "important": false,
+              "question": {
+                "vi": "Bạn đảm bảo chất lượng sản phẩm thế nào khi deadline gấp?",
+                "en": "How do you protect product quality under tight deadlines?"
+              },
+              "quick": {
+                "vi": "Xác định Definition of Done rõ ràng từ đầu sprint\nƯu tiên smoke test & luồng nghiệp vụ chính (critical flows)\nKhông bỏ qua QA; nếu cần cắt thì cắt scope, không cắt chất lượng lõi",
+                "en": "Clear Definition of Done from sprint start\nPrioritize smoke tests & critical user flows\nNever skip QA; negotiate scope rather than core quality"
+              },
+              "full": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "title": { "vi": "Phase 3 · Lãnh đạo, Stakeholder & Kết thúc", "en": "Phase 3 · Leadership & Closing" },
+      "short": { "vi": "3. Stakeholder", "en": "3. Closing" },
+      "sections": [
+        {
+          "id": "s9",
+          "title": { "vi": "Giao tiếp Stakeholder khó tính", "en": "Difficult Stakeholders" },
+          "questions": [
+            {
+              "id": "q9-1",
+              "important": true,
+              "question": {
+                "vi": "Bạn xoa dịu khách hàng đang không hài lòng như thế nào?",
+                "en": "How do you de-escalate an unhappy client?"
+              },
+              "quick": {
+                "vi": "Lắng nghe, đồng cảm và không đổ lỗi (non-defensive)\nXác nhận lại vấn đề dựa trên dữ liệu thực tế\nĐưa kế hoạch hành động cụ thể kèm mốc thời gian kiểm chứng",
+                "en": "Listen actively and stay non-defensive\nAlign on facts and exact expectations\nShare a concrete recovery plan with dated checkpoints"
+              },
+              "full": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "id": "s10",
+          "title": { "vi": "Quản lý đội ngũ & Xung đột", "en": "Team & Conflict" },
+          "questions": [
+            {
+              "id": "q10-1",
+              "important": false,
+              "question": {
+                "vi": "Bạn xử lý mâu thuẫn giữa Dev và QA hoặc giữa các thành viên như thế nào?",
+                "en": "How do you resolve conflicts within your team?"
+              },
+              "quick": {
+                "vi": "Trao đổi riêng để hiểu góc nhìn của cả hai bên\nChuyển tranh cãi cá nhân về mục tiêu chung của sản phẩm\nThống nhất quy ước làm việc rõ ràng (Acceptance Criteria)",
+                "en": "Hear both sides privately first\nReframe around shared product goals\nEstablish clear working agreements (Acceptance Criteria)"
+              },
+              "full": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "id": "s11",
+          "title": { "vi": "Chỉ số & Báo cáo (Metrics)", "en": "Metrics & Reporting" },
+          "questions": [
+            {
+              "id": "q11-1",
+              "important": false,
+              "question": {
+                "vi": "Bạn theo dõi những chỉ số nào để biết dự án đang khỏe mạnh?",
+                "en": "Which metrics do you track to monitor project health?"
+              },
+              "quick": {
+                "vi": "Tiến độ & Chi phí: Milestone variance, Burn rate\nChất lượng: Bug leakage, Defect density theo mức độ nghiêm trọng\nTốc độ team: Sprint goal completion, Blockers aging",
+                "en": "Schedule & Cost: Milestone variance, Burn rate\nQuality: Bug leakage, severity-based defects\nFlow: Sprint goal completion, aging blockers"
+              },
+              "full": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "id": "s12",
+          "title": { "vi": "Câu hỏi ngược lại nhà tuyển dụng", "en": "Questions for Interviewer" },
+          "questions": [
+            {
+              "id": "q12-1",
+              "important": true,
+              "question": {
+                "vi": "Bạn có câu hỏi nào dành cho chúng tôi không?",
+                "en": "Do you have any questions for us?"
+              },
+              "quick": {
+                "vi": "Kỳ vọng thành công trong 90 ngày đầu cho vị trí này?\nThách thức lớn nhất hiện tại của team delivery là gì?\nCấu trúc phối hợp giữa PM, PO và Tech Lead ra sao?",
+                "en": "What does success look like in the first 90 days?\nWhat is the biggest delivery bottleneck right now?\nHow do PM, PO, and Tech Lead split responsibilities?"
+              },
+              "full": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

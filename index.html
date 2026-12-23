@@ -1,18 +1,196 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17243c">
-  <meta name="description" content="Intangel — Prepare with purpose. Speak with confidence.">
-  <title>Intangel</title>
-  <link rel="stylesheet" href="./style.css">
-  <script src="./app.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Intangel — Prepare with purpose. Speak with confidence.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main id="app">
-    <h1>Intangel</h1>
-    <p>Prepare with purpose. Speak with confidence.</p>
+  <!-- Compact Top Header (Identity & Status only; no primary thumb actions forced up here on mobile) -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">I</div>
+        <div class="brand-text">
+          <span class="brand-name">Intangel</span>
+          <span class="brand-sub" id="saveStatus">Đã lưu</span>
+        </div>
+      </div>
+
+      <!-- Desktop Mode Switcher (hidden on mobile; mobile uses Bottom Dock) -->
+      <div class="desktop-mode-switch" role="tablist" aria-label="Chế độ">
+        <button class="mode-btn" data-mode="draft" role="tab" aria-selected="false">Draft</button>
+        <button class="mode-btn active" data-mode="board" role="tab" aria-selected="true">View Board</button>
+      </div>
+
+      <div class="header-meta">
+        <span class="progress-pill" id="progressPill">0/0</span>
+        <button class="lang-toggle" id="langToggle" aria-label="Switch language">VI</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="app-main">
+    <!-- ==================== VIEW BOARD MODE ==================== -->
+    <section id="boardView" class="view-section active" aria-label="View Board">
+      <!-- Desktop / Tablet Filter & Search Bar (on mobile, Search & Filter are triggered from Bottom Dock) -->
+      <div class="board-toolbar">
+        <div class="search-box">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="boardSearch" placeholder="Tìm nhanh câu hỏi, từ khóa..." autocomplete="off" />
+          <kbd class="kbd-hint">/</kbd>
+        </div>
+
+        <div class="filter-chips" role="group" aria-label="Lọc câu hỏi">
+          <button class="chip active" data-filter="all" id="filterAll">Tất cả</button>
+          <button class="chip" data-filter="important" id="filterImportant">★ Quan trọng</button>
+          <button class="chip" data-filter="ready" id="filterReady">✓ Đã chuẩn bị</button>
+          <button class="chip" data-filter="todo" id="filterTodo">Cần bổ sung</button>
+        </div>
+      </div>
+
+      <!-- Phase & Section Navigation -->
+      <div class="phase-tabs" id="boardPhaseTabs" role="tablist" aria-label="Interview Phases"></div>
+      <div class="section-pills" id="boardSectionPills" aria-label="Interview Sections"></div>
+
+      <!-- Active Filter Banner (shown when searching or filtering) -->
+      <div class="active-context-bar" id="boardContextBar">
+        <span id="boardContextText"></span>
+        <button class="text-btn" id="clearBoardFilterBtn" hidden>Xóa lọc</button>
+      </div>
+
+      <!-- Quick Glance Cards Container -->
+      <div class="board-grid" id="boardGrid"></div>
+    </section>
+
+    <!-- ==================== DRAFT MODE ==================== -->
+    <section id="draftView" class="view-section" aria-label="Draft Mode">
+      <div class="draft-layout">
+        <!-- Sidebar: Phases & Sections -->
+        <aside class="draft-sidebar" id="draftSidebar">
+          <div class="sidebar-head">
+            <h2 id="draftSidebarTitle">Cấu trúc phỏng vấn</h2>
+            <span class="meta-text" id="draftProfileName">Software Project Manager</span>
+          </div>
+          <div class="draft-nav" id="draftNav"></div>
+        </aside>
+
+        <!-- Editor Pane -->
+        <div class="draft-editor">
+          <div class="editor-header">
+            <div>
+              <div class="meta-text" id="draftBreadcrumb"></div>
+              <h1 class="editor-section-title" id="draftSectionTitle"></h1>
+            </div>
+            <button class="btn-primary" id="addQuestionBtn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+              <span id="addQuestionLabel">Thêm câu hỏi</span>
+            </button>
+          </div>
+
+          <div class="draft-questions" id="draftQuestions"></div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- ==================== MOBILE BOTTOM DOCK (THUMB ZONE) ==================== -->
+  <nav class="bottom-dock" aria-label="Điều hướng chính">
+    <button class="dock-btn active" data-mode="board" id="dockBoardBtn">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>View Board</span>
+    </button>
+
+    <button class="dock-btn" id="dockSearchBtn">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span id="dockSearchLabel">Tìm</span>
+    </button>
+
+    <button class="dock-btn" id="dockPhasesBtn">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
+      <span id="dockPhasesLabel">Chủ đề</span>
+    </button>
+
+    <button class="dock-btn" data-mode="draft" id="dockDraftBtn">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <span>Draft</span>
+    </button>
+  </nav>
+
+  <!-- ==================== FULL ANSWER SHEET / DRAWER ==================== -->
+  <div class="sheet-backdrop" id="answerBackdrop" hidden></div>
+  <aside class="answer-sheet" id="answerSheet" role="dialog" aria-modal="true" aria-labelledby="sheetQuestion" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-scroll">
+      <div class="sheet-meta-row">
+        <span class="badge-phase" id="sheetBreadcrumb"></span>
+        <span class="badge-star" id="sheetStar" hidden>★ Quan trọng</span>
+      </div>
+      <h2 class="sheet-title" id="sheetQuestion"></h2>
+
+      <div class="sheet-block quick-block">
+        <div class="block-label" id="sheetQuickLabel">Quick Glance — Ý chính cần nhớ</div>
+        <div class="sheet-quick" id="sheetQuick"></div>
+      </div>
+
+      <div class="sheet-block full-block">
+        <div class="block-label" id="sheetFullLabel">Full Answer — Câu trả lời chi tiết</div>
+        <div class="sheet-full" id="sheetFull"></div>
+      </div>
+    </div>
+
+    <!-- Bottom Thumb Action Bar inside Drawer -->
+    <div class="sheet-footer">
+      <button class="btn-secondary" id="sheetEditBtn">
+        <span id="sheetEditLabel">Chỉnh sửa trong Draft</span>
+      </button>
+      <button class="btn-primary" id="sheetCloseBtn">
+        <span id="sheetCloseLabel">Đóng</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== MOBILE SEARCH & FILTER SHEET ==================== -->
+  <div class="sheet-backdrop" id="searchBackdrop" hidden></div>
+  <aside class="bottom-sheet" id="searchSheet" role="dialog" aria-modal="true" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-body">
+      <h3 class="sheet-mini-title" id="searchSheetTitle">Tìm nhanh &amp; Lọc</h3>
+      <div class="search-box sheet-search-box">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="mobileSearchInput" placeholder="Gõ từ khóa (VD: delay, scope, risk...)" autocomplete="off" />
+      </div>
+      <div class="filter-chips mobile-filter-chips" id="mobileFilterChips">
+        <button class="chip active" data-filter="all">Tất cả</button>
+        <button class="chip" data-filter="important">★ Quan trọng</button>
+        <button class="chip" data-filter="ready">✓ Đã chuẩn bị</button>
+        <button class="chip" data-filter="todo">Cần bổ sung</button>
+      </div>
+    </div>
+    <div class="sheet-footer">
+      <button class="btn-secondary" id="mobileSearchReset">Đặt lại</button>
+      <button class="btn-primary" id="mobileSearchDone">Xem kết quả</button>
+    </div>
+  </aside>
+
+  <!-- ==================== MOBILE PHASE/SECTION PICKER SHEET ==================== -->
+  <div class="sheet-backdrop" id="navBackdrop" hidden></div>
+  <aside class="bottom-sheet nav-sheet" id="navSheet" role="dialog" aria-modal="true" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-scroll">
+      <h3 class="sheet-mini-title" id="navSheetTitle">Chọn Phase &amp; Section</h3>
+      <div id="mobileNavList" class="mobile-nav-list"></div>
+    </div>
+    <div class="sheet-footer">
+      <button class="btn-primary full-width" id="navSheetClose">Đóng</button>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
 </body>
 </html>
