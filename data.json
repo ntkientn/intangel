@@ -1,0 +1,9 @@
+{
+  "product": {
+    "name": "Intangel",
+    "tagline": "Prepare with purpose. Speak with confidence.",
+    "defaultLanguage": "vi",
+    "supportedLanguages": ["vi", "en"]
+  },
+  "frameworks": []
+}
