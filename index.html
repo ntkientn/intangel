@@ -10,18 +10,18 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Compact Top Header (Identity & Status only; no primary thumb actions forced up here on mobile) -->
+  <!-- Compact Top Header -->
   <header class="app-header">
     <div class="header-inner">
-      <div class="brand">
+      <div class="brand-group">
         <div class="brand-mark" aria-hidden="true">I</div>
-        <div class="brand-text">
-          <span class="brand-name">Intangel</span>
-          <span class="brand-sub" id="saveStatus">Đã lưu</span>
-        </div>
+        <button class="profile-trigger" id="headerProfileBtn" aria-label="Quản lý profiles">
+          <span class="profile-trigger-name" id="activeProfileTitle">Software Project Manager</span>
+          <span class="profile-trigger-sub" id="saveStatus">Đã lưu</span>
+        </button>
       </div>
 
-      <!-- Desktop Mode Switcher (hidden on mobile; mobile uses Bottom Dock) -->
+      <!-- Desktop Mode Switcher -->
       <div class="desktop-mode-switch" role="tablist" aria-label="Chế độ">
         <button class="mode-btn" data-mode="draft" role="tab" aria-selected="false">Draft</button>
         <button class="mode-btn active" data-mode="board" role="tab" aria-selected="true">View Board</button>
@@ -38,7 +38,6 @@
   <main class="app-main">
     <!-- ==================== VIEW BOARD MODE ==================== -->
     <section id="boardView" class="view-section active" aria-label="View Board">
-      <!-- Desktop / Tablet Filter & Search Bar (on mobile, Search & Filter are triggered from Bottom Dock) -->
       <div class="board-toolbar">
         <div class="search-box">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -54,24 +53,20 @@
         </div>
       </div>
 
-      <!-- Phase & Section Navigation -->
       <div class="phase-tabs" id="boardPhaseTabs" role="tablist" aria-label="Interview Phases"></div>
       <div class="section-pills" id="boardSectionPills" aria-label="Interview Sections"></div>
 
-      <!-- Active Filter Banner (shown when searching or filtering) -->
       <div class="active-context-bar" id="boardContextBar">
         <span id="boardContextText"></span>
         <button class="text-btn" id="clearBoardFilterBtn" hidden>Xóa lọc</button>
       </div>
 
-      <!-- Quick Glance Cards Container -->
       <div class="board-grid" id="boardGrid"></div>
     </section>
 
     <!-- ==================== DRAFT MODE ==================== -->
     <section id="draftView" class="view-section" aria-label="Draft Mode">
       <div class="draft-layout">
-        <!-- Sidebar: Phases & Sections -->
         <aside class="draft-sidebar" id="draftSidebar">
           <div class="sidebar-head">
             <h2 id="draftSidebarTitle">Cấu trúc phỏng vấn</h2>
@@ -80,7 +75,6 @@
           <div class="draft-nav" id="draftNav"></div>
         </aside>
 
-        <!-- Editor Pane -->
         <div class="draft-editor">
           <div class="editor-header">
             <div>
@@ -103,7 +97,7 @@
   <nav class="bottom-dock" aria-label="Điều hướng chính">
     <button class="dock-btn active" data-mode="board" id="dockBoardBtn">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-      <span>View Board</span>
+      <span>Board</span>
     </button>
 
     <button class="dock-btn" id="dockSearchBtn">
@@ -114,6 +108,11 @@
     <button class="dock-btn" id="dockPhasesBtn">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
       <span id="dockPhasesLabel">Chủ đề</span>
+    </button>
+
+    <button class="dock-btn" id="dockProfilesBtn">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg>
+      <span id="dockProfilesLabel">Profiles</span>
     </button>
 
     <button class="dock-btn" data-mode="draft" id="dockDraftBtn">
@@ -133,8 +132,13 @@
       </div>
       <h2 class="sheet-title" id="sheetQuestion"></h2>
 
+      <div class="sheet-block guidance-block" id="sheetGuidanceBlock" hidden>
+        <div class="block-label" id="sheetGuidanceLabel">Gợi ý cấu trúc (Template)</div>
+        <div class="sheet-guidance" id="sheetGuidance"></div>
+      </div>
+
       <div class="sheet-block quick-block">
-        <div class="block-label" id="sheetQuickLabel">Quick Glance — Ý chính cần nhớ</div>
+        <div class="block-label" id="sheetQuickLabel">Quick Glance — Ý chính cá nhân</div>
         <div class="sheet-quick" id="sheetQuick"></div>
       </div>
 
@@ -144,14 +148,70 @@
       </div>
     </div>
 
-    <!-- Bottom Thumb Action Bar inside Drawer -->
     <div class="sheet-footer">
       <button class="btn-secondary" id="sheetEditBtn">
-        <span id="sheetEditLabel">Chỉnh sửa trong Draft</span>
+        <span id="sheetEditLabel">Sửa trong Draft</span>
       </button>
       <button class="btn-primary" id="sheetCloseBtn">
         <span id="sheetCloseLabel">Đóng</span>
       </button>
+    </div>
+  </aside>
+
+  <!-- ==================== PROFILE MANAGER SHEET ==================== -->
+  <div class="sheet-backdrop" id="profilesBackdrop" hidden></div>
+  <aside class="bottom-sheet tall-sheet" id="profilesSheet" role="dialog" aria-modal="true" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-scroll">
+      <div class="sheet-head-row">
+        <h3 class="sheet-mini-title" id="profilesSheetTitle">Quản lý Profiles</h3>
+        <button class="btn-primary btn-sm" id="openCreateProfileBtn">+ Tạo profile</button>
+      </div>
+      <div id="profilesList" class="profiles-list"></div>
+    </div>
+    <div class="sheet-footer">
+      <button class="btn-secondary full-width" id="profilesCloseBtn">Đóng</button>
+    </div>
+  </aside>
+
+  <!-- ==================== CREATE / EDIT PROFILE SHEET ==================== -->
+  <div class="sheet-backdrop" id="createProfileBackdrop" hidden></div>
+  <aside class="bottom-sheet tall-sheet" id="createProfileSheet" role="dialog" aria-modal="true" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-scroll">
+      <h3 class="sheet-mini-title" id="createProfileTitle">Tạo Profile mới</h3>
+      <p class="meta-text" id="createProfileSubtitle">Chỉ cần nhập Role &amp; Company — Intangel tự gán template sẵn dùng.</p>
+
+      <div class="form-stack">
+        <div>
+          <label class="field-label" for="inputRole" id="labelRole">Vị trí (Role) *</label>
+          <input class="field-input" id="inputRole" placeholder="VD: Software Project Manager" />
+        </div>
+
+        <div>
+          <label class="field-label" for="inputCompany" id="labelCompany">Công ty (Company) *</label>
+          <input class="field-input" id="inputCompany" placeholder="VD: ABC Company" />
+        </div>
+
+        <div>
+          <label class="field-label" for="inputTitle" id="labelTitle">Tên Profile (tự động gợi ý, sửa được)</label>
+          <input class="field-input" id="inputTitle" placeholder="Software Project Manager – ABC Company" />
+        </div>
+
+        <div>
+          <label class="field-label" for="inputJD" id="labelJD">Job Description / Ghi chú (tùy chọn)</label>
+          <textarea class="field-textarea" id="inputJD" placeholder="Dán JD nếu bạn đã có..."></textarea>
+        </div>
+
+        <div class="template-rec-box" id="templateRecBox">
+          <div class="block-label" id="templateRecLabel">Template được gợi ý</div>
+          <div id="templateRecContent"></div>
+        </div>
+      </div>
+    </div>
+    <div class="sheet-footer">
+      <button class="btn-secondary" id="cancelCreateProfileBtn">Hủy</button>
+      <button class="btn-primary" id="confirmCreateProfileBtn">Tạo &amp; Bắt đầu</button>
     </div>
   </aside>
 

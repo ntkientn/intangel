@@ -15,7 +15,6 @@
 
   --accent: #1d4ed8;
   --accent-soft: #eff6ff;
-  --accent-hover: #1e40af;
 
   --star: #b45309;
   --star-bg: #fffbeb;
@@ -23,7 +22,6 @@
 
   --ready: #047857;
   --ready-bg: #ecfdf5;
-  --todo: #9ca3af;
 
   --danger: #dc2626;
   --danger-bg: #fef2f2;
@@ -33,11 +31,10 @@
   --radius-lg: 20px;
 
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
   --shadow-sheet: 0 -8px 30px rgba(15, 23, 42, 0.14);
 
   --dock-height: 70px;
-  --header-height: 54px;
+  --header-height: 56px;
   --tap-min: 48px;
 }
 
@@ -90,7 +87,7 @@ button {
   top: 0;
   z-index: 30;
   height: var(--header-height);
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
@@ -103,18 +100,19 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
   gap: 10px;
 }
 
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
 .brand-mark {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 9px;
   background: var(--text-primary);
   color: #fff;
@@ -122,21 +120,34 @@ button {
   place-items: center;
   font-weight: 700;
   font-size: 0.95rem;
+  flex-shrink: 0;
 }
 
-.brand-text {
+.profile-trigger {
   display: flex;
   flex-direction: column;
-  line-height: 1.15;
+  align-items: flex-start;
+  line-height: 1.18;
+  min-width: 0;
+  text-align: left;
+  padding: 4px 6px;
+  border-radius: 8px;
 }
 
-.brand-name {
+.profile-trigger:hover {
+  background: var(--surface-subtle);
+}
+
+.profile-trigger-name {
   font-weight: 700;
-  font-size: 0.95rem;
-  letter-spacing: -0.01em;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 190px;
 }
 
-.brand-sub {
+.profile-trigger-sub {
   font-size: 0.7rem;
   color: var(--ready);
   font-weight: 500;
@@ -156,7 +167,6 @@ button {
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--text-secondary);
-  transition: all 0.16s ease;
 }
 
 .mode-btn.active {
@@ -169,6 +179,7 @@ button {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .progress-pill {
@@ -189,7 +200,6 @@ button {
   background: var(--surface);
   font-size: 0.78rem;
   font-weight: 700;
-  color: var(--text-primary);
 }
 
 /* ==================== MAIN ==================== */
@@ -207,7 +217,7 @@ button {
   display: block;
 }
 
-/* ==================== BOARD TOOLBAR (hidden on mobile, uses Bottom Dock) ==================== */
+/* ==================== BOARD TOOLBAR ==================== */
 .board-toolbar {
   display: none;
   gap: 12px;
@@ -217,7 +227,6 @@ button {
 }
 
 .search-box {
-  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -278,7 +287,6 @@ button {
   font-weight: 500;
   color: var(--text-secondary);
   white-space: nowrap;
-  transition: all 0.15s ease;
 }
 
 .chip.active {
@@ -288,7 +296,7 @@ button {
 }
 
 /* ==================== PHASE & SECTION TABS ==================== */
-.phase-tabs {
+.phase-tabs, .section-pills {
   display: flex;
   gap: 8px;
   overflow-x: auto;
@@ -296,7 +304,8 @@ button {
   padding-bottom: 8px;
 }
 
-.phase-tabs::-webkit-scrollbar {
+.phase-tabs::-webkit-scrollbar,
+.section-pills::-webkit-scrollbar {
   display: none;
 }
 
@@ -310,27 +319,12 @@ button {
   font-weight: 600;
   color: var(--text-secondary);
   white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
 }
 
 .phase-tab.active {
   background: var(--accent-soft);
   border-color: #bfdbfe;
   color: var(--accent);
-}
-
-.section-pills {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding: 2px 0 12px;
-}
-
-.section-pills::-webkit-scrollbar {
-  display: none;
 }
 
 .sec-pill {
@@ -369,7 +363,7 @@ button {
   padding: 6px 4px;
 }
 
-/* ==================== BOARD CARDS (QUICK GLANCE) ==================== */
+/* ==================== BOARD CARDS ==================== */
 .board-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -384,14 +378,9 @@ button {
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   text-align: left;
   width: 100%;
-  transition: border-color 0.15s ease, transform 0.1s ease;
-}
-
-.q-card:active {
-  transform: scale(0.992);
 }
 
 .q-card.is-important {
@@ -449,21 +438,20 @@ button {
   font-weight: 700;
   line-height: 1.38;
   color: var(--text-primary);
-  letter-spacing: -0.01em;
 }
 
 .q-quick-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  font-size: 0.93rem;
+  gap: 6px;
+  font-size: 0.92rem;
   color: var(--text-secondary);
 }
 
 .q-quick-list li {
   position: relative;
-  padding-left: 16px;
+  padding-left: 15px;
   line-height: 1.5;
 }
 
@@ -479,7 +467,7 @@ button {
 }
 
 .q-quick-empty {
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   color: var(--text-muted);
   font-style: italic;
 }
@@ -497,7 +485,7 @@ button {
 
 .empty-state {
   text-align: center;
-  padding: 40px 20px;
+  padding: 36px 20px;
   background: var(--surface);
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius-lg);
@@ -528,7 +516,7 @@ button {
 }
 
 .meta-text {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   color: var(--text-muted);
 }
 
@@ -561,10 +549,6 @@ button {
   text-align: left;
 }
 
-.nav-sec-btn:hover {
-  background: var(--surface-subtle);
-}
-
 .nav-sec-btn.active {
   background: var(--accent-soft);
   color: var(--accent);
@@ -582,7 +566,6 @@ button {
 .editor-section-title {
   font-size: 1.25rem;
   font-weight: 700;
-  letter-spacing: -0.015em;
   line-height: 1.3;
 }
 
@@ -608,7 +591,6 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  flex-wrap: wrap;
 }
 
 .draft-actions {
@@ -642,6 +624,15 @@ button {
   background: var(--danger-bg);
 }
 
+.guidance-note {
+  background: #f8fafc;
+  border-left: 3px solid #94a3b8;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
 .field-label {
   display: block;
   font-size: 0.78rem;
@@ -659,7 +650,6 @@ button {
   line-height: 1.55;
   background: #fafbfc;
   outline: none;
-  transition: border-color 0.15s ease, background 0.15s ease;
 }
 
 .field-input:focus, .field-textarea:focus {
@@ -679,7 +669,7 @@ button {
 }
 
 .field-textarea.full-area {
-  min-height: 118px;
+  min-height: 112px;
 }
 
 /* ==================== BUTTONS ==================== */
@@ -696,13 +686,15 @@ button {
   white-space: nowrap;
 }
 
+.btn-sm {
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: 0.84rem;
+}
+
 .btn-primary {
   background: var(--text-primary);
   color: #fff;
-}
-
-.btn-primary:hover {
-  background: #1f2937;
 }
 
 .btn-secondary {
@@ -723,13 +715,13 @@ button {
   bottom: 0;
   z-index: 40;
   height: calc(var(--dock-height) + env(safe-area-inset-bottom));
-  padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(14px);
   border-top: 1px solid var(--border);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 4px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
 }
 
 .dock-btn {
@@ -740,7 +732,7 @@ button {
   gap: 3px;
   border-radius: 12px;
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
   min-height: 48px;
 }
@@ -773,6 +765,10 @@ button {
   box-shadow: var(--shadow-sheet);
 }
 
+.tall-sheet {
+  max-height: 88vh;
+}
+
 .sheet-handle {
   width: 40px;
   height: 4px;
@@ -795,8 +791,16 @@ button {
   gap: 14px;
 }
 
+.sheet-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
 .sheet-mini-title {
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 700;
 }
 
@@ -827,7 +831,12 @@ button {
 .sheet-block {
   border-radius: var(--radius-md);
   padding: 14px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
+}
+
+.guidance-block {
+  background: #f8fafc;
+  border: 1px dashed var(--border-strong);
 }
 
 .quick-block {
@@ -841,12 +850,17 @@ button {
 }
 
 .block-label {
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--text-secondary);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
+}
+
+.sheet-guidance {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
 }
 
 .sheet-quick ul {
@@ -854,14 +868,13 @@ button {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 0.96rem;
+  font-size: 0.95rem;
 }
 
 .sheet-full {
   white-space: pre-line;
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   line-height: 1.68;
-  color: var(--text-primary);
 }
 
 .sheet-footer {
@@ -875,6 +888,90 @@ button {
 .sheet-footer .btn-primary,
 .sheet-footer .btn-secondary {
   flex: 1;
+}
+
+/* ==================== PROFILE MANAGER ==================== */
+.profiles-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.profile-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.profile-card.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.profile-card-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.profile-card-title {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--text-primary);
+}
+
+.profile-card-meta {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.profile-card-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.mini-action {
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--surface-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.mini-action.danger {
+  color: var(--danger);
+  background: var(--danger-bg);
+  border-color: #fecaca;
+}
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.template-rec-box {
+  background: var(--accent-soft);
+  border: 1px solid #bfdbfe;
+  border-radius: var(--radius-md);
+  padding: 12px;
+  font-size: 0.88rem;
+}
+
+.template-rec-box.no-match {
+  background: var(--star-bg);
+  border-color: var(--star-border);
+  color: var(--star);
 }
 
 .mobile-filter-chips {
@@ -892,7 +989,6 @@ button {
   font-weight: 700;
   color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
   margin-bottom: 6px;
 }
 
@@ -907,7 +1003,6 @@ button {
   align-items: center;
   justify-content: space-between;
   font-size: 0.92rem;
-  font-weight: 500;
   margin-bottom: 6px;
   text-align: left;
 }
@@ -919,7 +1014,7 @@ button {
   font-weight: 600;
 }
 
-/* ==================== TABLET & DESKTOP SCALING ==================== */
+/* ==================== DESKTOP SCALING ==================== */
 @media (min-width: 768px) {
   .desktop-mode-switch {
     display: inline-flex;
@@ -931,6 +1026,10 @@ button {
 
   .app-main {
     padding: 20px 24px 48px;
+  }
+
+  .profile-trigger-name {
+    max-width: 300px;
   }
 
   .board-toolbar {
@@ -965,6 +1064,15 @@ button {
     width: min(520px, 100vw);
     max-height: 100vh;
     border-radius: 20px 0 0 20px;
+  }
+
+  .bottom-sheet {
+    left: 50%;
+    right: auto;
+    bottom: 50%;
+    transform: translate(-50%, 50%);
+    width: min(540px, 92vw);
+    border-radius: 20px;
   }
 
   .sheet-handle {
