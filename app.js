@@ -240,27 +240,7 @@ function renderProfilesScreen() {
   }
 
   const list = document.getElementById('profilesList');
-  list.innerHTML = activeProfiles().map((p) => `
-    <div class="card profile-row">
-      <div class="profile-row-top">
-        <div>
-          <h3>${esc(p.title)}</h3>
-          <div class="muted-label">${esc(p.role)}${p.company ? ' · ' + esc(p.company) : ''}</div>
-        </div>
-        <div class="badges">
-          ${p.isStarred ? `<span class="badge starred">${t('starred')}</span>` : ''}
-          <span class="badge ${p.isOnViewBoard ? 'on-board' : ''}">${t(p.isOnViewBoard ? 'onBoard' : 'notOnBoard')}</span>
-        </div>
-      </div>
-      <div class="row-actions">
-        <button class="btn-secondary btn-sm" data-p-edit="${p.id}">${t('edit')}</button>
-        <button class="btn-secondary btn-sm" data-p-star="${p.id}">${t(p.isStarred ? 'unstar' : 'star')}</button>
-        <button class="btn-secondary btn-sm" data-p-dup="${p.id}">${t('duplicate')}</button>
-        <button class="btn-secondary btn-sm" data-p-board="${p.id}">${t(p.isOnViewBoard ? 'removeBoard' : 'showBoard')}</button>
-        <button class="btn-danger-outline btn-sm" data-p-del="${p.id}">${t('del')}</button>
-      </div>
-    </div>
-  `).join('') || `<div class="card muted-label">${t('noProfiles')}</div>`;
+  list.innerHTML = activeProfiles().map(profileCard).join('') || `<div class="card muted-label">${t('noProfiles')}</div>`;
 
   const trash = trashedProfiles();
   document.getElementById('trashSummary').textContent = `${t('trash')} (${trash.length})`;
@@ -273,6 +253,35 @@ function renderProfilesScreen() {
       </div>
     </div>
   `).join('') || `<div class="muted-label">${t('trashEmpty')}</div>`;
+}
+
+const ICONS = {
+  dup: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg>',
+  del: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13"/></svg>'
+};
+
+function profileCard(p) {
+  const questions = p.phases.flatMap((ph) => ph.sections.flatMap((sec) => sec.questions));
+  const date = p.updatedAt ? new Date(p.updatedAt).toLocaleDateString(state.lang === 'vi' ? 'vi-VN' : 'en-GB') : '';
+  const starLabel = t(p.isStarred ? 'unstar' : 'star');
+  return `
+    <article class="card profile-card ${p.isStarred ? 'is-starred' : ''}">
+      <div class="profile-card-head">
+        <span class="badge ${p.isOnViewBoard ? 'on-board' : ''}">${t(p.isOnViewBoard ? 'onBoard' : 'notOnBoard')}</span>
+        <button class="star-btn" data-p-star="${p.id}" aria-pressed="${p.isStarred}" aria-label="${starLabel}" title="${starLabel}">${p.isStarred ? '★' : '☆'}</button>
+      </div>
+      <h3>${esc(p.title)}</h3>
+      <p class="profile-role">${esc(p.role)}${p.company ? ' · ' + esc(p.company) : ''}</p>
+      <p class="profile-meta">${questions.length} ${t('questions')} · ${questions.filter(isPrepared).length} ${t('preparedCount')}${date ? `<br>${t('updated')} ${date}` : ''}</p>
+      <div class="card-actions">
+        <button class="btn-primary btn-sm" data-p-edit="${p.id}">${t('edit')}</button>
+        <button class="btn-secondary btn-sm" data-p-board="${p.id}">${t(p.isOnViewBoard ? 'removeBoard' : 'showBoard')}</button>
+        <span class="icon-group">
+          <button class="icon-btn" data-p-dup="${p.id}" aria-label="${t('duplicate')}" title="${t('duplicate')}">${ICONS.dup}</button>
+          <button class="icon-btn danger" data-p-del="${p.id}" aria-label="${t('del')}" title="${t('del')}">${ICONS.del}</button>
+        </span>
+      </div>
+    </article>`;
 }
 
 function renderProfileEditor(prof) {

@@ -14,6 +14,7 @@ const UI = {
   createProfile:['Tạo hồ sơ','Create Profile'], role:['Vị trí *','Role *'], company:['Công ty *','Company *'], template:['Template','Template'],
   cancel:['Hủy','Cancel'], create:['Tạo','Create'], account:['Tài khoản','Account'], appearance:['Giao diện','Appearance'],
   localMode:['Bản MVP lưu cục bộ: hồ sơ và chỉnh sửa nằm trong trình duyệt này (localStorage).','Local MVP mode. Your profiles and edits stay in this browser (localStorage).'],
+  questions:['câu hỏi','questions'], preparedCount:['đã chuẩn bị','prepared'], updated:['Cập nhật','Updated'],
   starred:['★ Đã ghim','★ Starred'], star:['Ghim','Star'], unstar:['Bỏ ghim','Unstar'], duplicate:['Nhân bản','Duplicate'], copy:['Bản sao','Copy'],
   del:['Xóa','Delete'], restore:['Khôi phục','Restore'], purge:['Xóa vĩnh viễn','Delete Permanently'], trash:['Thùng rác','Trash'],
   trashEmpty:['Thùng rác trống.','Trash is empty.'], noProfiles:['Chưa có hồ sơ nào.','No profiles yet.'],
