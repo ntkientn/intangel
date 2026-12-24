@@ -1,29 +1,366 @@
 {
-  "quotes": [
-    { "vi": "Kế hoạch tốt không phải là không có rủi ro, mà là biết rõ điều gì cần làm khi rủi ro xảy ra.", "en": "A good plan is not the absence of risk, but clarity on what to do when risk hits." },
-    { "vi": "Giao tiếp sớm và minh bạch luôn rẻ hơn việc giải thích sau khi mọi thứ đã muộn.", "en": "Early, transparent communication is always cheaper than explaining after the slip." },
-    { "vi": "Rõ ràng về phạm vi là cách tử tế nhất để bảo vệ cả đội ngũ lẫn khách hàng.", "en": "Scope clarity is the kindest way to protect both the team and the client." }
-  ],
-  "articles": [
-    { "id": "a01", "title": { "vi": "Nói về dự án trễ mà không phòng thủ", "en": "Talking About Delays Without Defensiveness" }, "body": { "vi": "Bắt đầu bằng dữ liệu mốc thời gian hiện tại, nêu đúng điểm nghẽn trên critical path, sau đó trình bày 2–3 phương án trade-off kèm tác động tới chi phí và chất lượng.", "en": "Lead with current schedule facts, name the critical-path bottleneck, then present 2–3 trade-off options with cost and quality impacts." } },
-    { "id": "a02", "title": { "vi": "Tách Quick Glance khỏi kịch bản dài", "en": "Separating Quick Glance From Full Scripts" }, "body": { "vi": "Trong phỏng vấn trực tiếp, não bạn cần 3–4 ý neo để giữ nhịp đối thoại, không phải đọc lại đoạn văn dài.", "en": "In live interviews, you need 3–4 anchor bullets to hold cadence—not a full paragraph to read." } },
-    { "id": "a03", "title": { "vi": "Xử lý scope creep bằng phương án đổi ngang", "en": "Handling Scope Creep With Trade-off Swaps" }, "body": { "vi": "Thay vì từ chối cứng, hãy quy đổi yêu cầu mới sang effort tương đương hoặc ghi nhận vào Change Request / Phase sau.", "en": "Instead of a flat no, map new asks to equivalent effort or log a Change Request for a later phase." } },
-    { "id": "a04", "title": { "vi": "Kể chuyện STAR trong 90 giây", "en": "Keeping STAR Stories Under 90 Seconds" }, "body": { "vi": "Dành 15% cho bối cảnh, 55% cho hành động quyết định của bạn và 30% cho kết quả có thể kiểm chứng.", "en": "Spend 15% on context, 55% on your decisive actions, and 30% on verifiable outcomes." } },
-    { "id": "a05", "title": { "vi": "Hybrid cho dự án Fixed-Price", "en": "Hybrid Governance for Fixed-Price Delivery" }, "body": { "vi": "Khóa milestone và ngân sách ở mức hợp đồng nhưng duy trì sprint ngắn để demo sớm và phát hiện lệch pha.", "en": "Lock contract milestones and budget while running short sprints for early demos and drift detection." } },
-    { "id": "a06", "title": { "vi": "Khi nào nên leo thang (escalate)?", "en": "When to Escalate as a PM" }, "body": { "vi": "Leo thang khi vấn đề vượt ngưỡng thẩm quyền, chạm dependency ngoài team, hoặc đã thử phương án xử lý nhưng không đổi.", "en": "Escalate when an issue exceeds your authority, crosses external dependencies, or stalls after mitigation." } },
-    { "id": "a07", "title": { "vi": "Bảo vệ QA khi deadline bị ép", "en": "Protecting QA Under Compression" }, "body": { "vi": "Giữ vững smoke test và luồng nghiệp vụ trọng yếu; nếu phải cắt, hãy thương lượng phạm vi chứ không bỏ kiểm thử lõi.", "en": "Preserve smoke tests and critical paths; if cuts are required, negotiate scope rather than core QA." } },
-    { "id": "a08", "title": { "vi": "Đặt câu hỏi ngược lại có trọng tâm", "en": "Asking High-Signal Closing Questions" }, "body": { "vi": "Hỏi về tiêu chí thành công 90 ngày, điểm nghẽn hiện tại và ranh giới quyết định giữa PM, PO và Tech Lead.", "en": "Ask about 90-day success criteria, active bottlenecks, and decision boundaries across PM, PO, and Tech Lead." } },
-    { "id": "a09", "title": { "vi": "Quản trị kỳ vọng với stakeholder đa văn hóa", "en": "Aligning Cross-Border Stakeholders" }, "body": { "vi": "Tóm tắt quyết định bằng văn bản sau mỗi cuộc họp, ghi rõ owner, deadline và giả định chưa được xác nhận.", "en": "Send written decision recaps after calls with explicit owners, dates, and unconfirmed assumptions." } },
-    { "id": "a10", "title": { "vi": "Ước lượng có tính đến tích hợp", "en": "Estimating Beyond Happy-Path Coding" }, "body": { "vi": "Luôn tính riêng chi phí API integration, dữ liệu migration, UAT và vòng sửa lỗi trước khi chốt cam kết.", "en": "Account separately for API integrations, data migration, UAT, and defect cycles before committing." } },
-    { "id": "a11", "title": { "vi": "Giải quyết xung đột Dev – QA", "en": "De-escalating Dev vs. QA Friction" }, "body": { "vi": "Chuyển tranh luận từ lỗi cá nhân sang tiêu chí nghiệm thu (Acceptance Criteria) và môi trường tái hiện lỗi.", "en": "Shift from blame to shared Acceptance Criteria and reproducible test environments." } },
-    { "id": "a12", "title": { "vi": "Đọc sức khỏe dự án qua 3 nhóm chỉ số", "en": "Reading Project Health in Three Groups" }, "body": { "vi": "Theo dõi biến động milestone/burn rate, bug leakage theo mức độ, và tuổi tồn đọng của blocker.", "en": "Track milestone/burn variance, severity-weighted bug leakage, and blocker aging." } },
-    { "id": "a13", "title": { "vi": "Minh bạch về khoảng trống kinh nghiệm", "en": "Owning Gaps Without Underselling" }, "body": { "vi": "Nêu thẳng phần chưa làm sâu, đối chiếu với năng lực liền kề bạn đã vận hành và cách bạn rút ngắn đường cong học.", "en": "State unfamiliar areas plainly, map adjacent skills you have run, and explain your ramp-up plan." } },
-    { "id": "a14", "title": { "vi": "Risk Register sống, không phải tài liệu trang trí", "en": "Keeping Risk Registers Alive" }, "body": { "vi": "Chỉ giữ 3–5 rủi ro có xác suất × tác động cao nhất, mỗi mục đều có trigger kích hoạt và người chịu trách nhiệm.", "en": "Keep only the top 3–5 probability-by-impact risks, each with a trigger and named owner." } },
-    { "id": "a15", "title": { "vi": "Quản lý thay đổi nhân sự giữa chừng", "en": "Absorbing Mid-Project Team Changes" }, "body": { "vi": "Ưu tiên bàn giao kiến thức kiến trúc, đóng băng scope ngắn hạn và giảm WIP để giữ nhịp bàn giao.", "en": "Prioritize architecture handover, freeze short-term scope churn, and lower WIP to protect flow." } },
-    { "id": "a16", "title": { "vi": "Phân biệt Issue và Risk trong câu trả lời", "en": "Distinguishing Risks From Issues" }, "body": { "vi": "Risk là sự kiện có thể xảy ra trong tương lai; Issue là sự cố đã xảy ra và cần kế hoạch xử lý ngay.", "en": "A risk is a potential future event; an issue has already happened and requires immediate containment." } },
-    { "id": "a17", "title": { "vi": "Chuẩn bị ví dụ cho từng profile công ty", "en": "Tailoring Proof Points Per Company" }, "body": { "vi": "Nhân bản profile khi ứng tuyển nhiều công ty để chỉnh ví dụ và từ khóa mà không làm hỏng bản gốc.", "en": "Duplicate profiles across companies so you can tailor examples and keywords without polluting your base." } },
-    { "id": "a18", "title": { "vi": "Giữ nhịp khi bị hỏi dồn tình huống", "en": "Composure Under Follow-Up Probes" }, "body": { "vi": "Tạm dừng 2 giây, nhắc lại giả định bạn đang dùng, rồi trả lời ngắn gọn trước khi mở rộng chi tiết.", "en": "Pause two seconds, state your assumption, and answer concisely before expanding." } },
-    { "id": "a19", "title": { "vi": "Bàn giao UAT ít ma sát", "en": "Low-Friction UAT Handovers" }, "body": { "vi": "Chuẩn bị kịch bản kiểm thử theo luồng người dùng, dữ liệu mẫu rõ ràng và khung giờ phản hồi cố định.", "en": "Provide user-flow test scripts, clean seed data, and a fixed feedback window." } },
-    { "id": "a20", "title": { "vi": "Retrospective không đổ lỗi", "en": "Running Blameless Retrospectives" }, "body": { "vi": "Tập trung vào quy trình, tín hiệu cảnh báo sớm và 1–2 cải tiến nhỏ có thể đo lường ở sprint kế tiếp.", "en": "Focus on process, early warning signals, and one or two measurable tweaks for the next sprint." } }
-  ]
+ "quotes": [
+  {
+   "vi": "Mỗi ngày chuẩn bị là một viên gạch cho sự tự tin.",
+   "en": "Every day of preparation is a brick in your confidence."
+  },
+  {
+   "vi": "Bạn không cần hoàn hảo, chỉ cần đừng bỏ cuộc.",
+   "en": "You don't need to be perfect. Just don't give up."
+  },
+  {
+   "vi": "Tiến bộ chậm vẫn hơn đứng yên.",
+   "en": "Slow progress still beats standing still."
+  },
+  {
+   "vi": "Không có phép màu, chỉ có luyện tập đủ lâu.",
+   "en": "There is no magic, only practice sustained long enough."
+  },
+  {
+   "vi": "Đừng chờ cảm hứng, hãy hành động để tạo ra nó.",
+   "en": "Don't wait for inspiration. Act, and create it."
+  },
+  {
+   "vi": "Chỉ cần tốt hơn hôm qua một chút.",
+   "en": "Just be a little better than yesterday."
+  },
+  {
+   "vi": "Một bước nhỏ hôm nay hơn một kế hoạch hoàn hảo chưa bắt đầu.",
+   "en": "A small step today beats a perfect plan never started."
+  },
+  {
+   "vi": "Không ai giỏi ngay từ đầu; họ luyện tập không ngừng.",
+   "en": "No one starts out great; they keep practising."
+  },
+  {
+   "vi": "Cứ đi, con đường sẽ hiện ra dưới chân bạn.",
+   "en": "Keep walking and the path will appear beneath your feet."
+  },
+  {
+   "vi": "Đừng so ngày đầu của bạn với ngày thứ 100 của người khác.",
+   "en": "Don't compare your day 1 with someone else's day 100."
+  },
+  {
+   "vi": "Kỷ luật là cây cầu nối mục tiêu với thành quả.",
+   "en": "Discipline is the bridge between goals and results."
+  },
+  {
+   "vi": "Ai cũng có thể bắt đầu, người về đích là người duy trì.",
+   "en": "Anyone can start; those who finish keep going."
+  },
+  {
+   "vi": "Hãy tin vào tiến trình, dù kết quả chưa hiện rõ.",
+   "en": "Trust the process, even before results show."
+  },
+  {
+   "vi": "Chăm chỉ âm thầm, để kết quả lên tiếng.",
+   "en": "Work quietly and let the results speak."
+  },
+  {
+   "vi": "Bạn không thua vì chậm, chỉ thua khi ngừng bước.",
+   "en": "You don't lose by being slow, only by stopping."
+  },
+  {
+   "vi": "Kinh nghiệm thật của bạn là câu trả lời đáng giá nhất.",
+   "en": "Your real experience is your most valuable answer."
+  },
+  {
+   "vi": "Chuẩn bị kỹ để khi nói, bạn được là chính mình.",
+   "en": "Prepare well so you can be yourself when you speak."
+  },
+  {
+   "vi": "Mỗi dự án khó đều để lại một câu chuyện đáng kể.",
+   "en": "Every hard project leaves a story worth telling."
+  },
+  {
+   "vi": "Thất bại kể trung thực chính là bằng chứng của trưởng thành.",
+   "en": "A failure told honestly is proof of growth."
+  },
+  {
+   "vi": "Tự tin không phải biết hết, mà là biết mình đang đứng ở đâu.",
+   "en": "Confidence isn't knowing everything; it's knowing where you stand."
+  },
+  {
+   "vi": "Rõ ràng luôn thuyết phục hơn hoa mỹ.",
+   "en": "Clarity persuades better than eloquence."
+  },
+  {
+   "vi": "Hãy kể điều bạn đã làm, không chỉ điều bạn biết.",
+   "en": "Tell them what you did, not only what you know."
+  },
+  {
+   "vi": "Một ví dụ cụ thể đáng giá hơn mười tính từ.",
+   "en": "One concrete example is worth ten adjectives."
+  },
+  {
+   "vi": "Lắng nghe câu hỏi là bước đầu của câu trả lời hay.",
+   "en": "A good answer starts with truly hearing the question."
+  },
+  {
+   "vi": "Một khoảng dừng để suy nghĩ cũng là sự chuyên nghiệp.",
+   "en": "A pause to think is professional too."
+  },
+  {
+   "vi": "Phỏng vấn là cuộc trò chuyện hai chiều.",
+   "en": "An interview is a two-way conversation."
+  },
+  {
+   "vi": "Một lần chưa đạt không định nghĩa năng lực của bạn.",
+   "en": "One rejection does not define your ability."
+  },
+  {
+   "vi": "Sự chuẩn bị biến lo lắng thành tập trung.",
+   "en": "Preparation turns nerves into focus."
+  },
+  {
+   "vi": "Hãy nói chậm lại; ý hay cần được nghe rõ.",
+   "en": "Slow down; good ideas deserve to be heard."
+  },
+  {
+   "vi": "Bạn đã đi xa hơn bạn nghĩ. Hãy ghi lại điều đó.",
+   "en": "You've come further than you think. Write it down."
+  },
+  {
+   "vi": "Người lãnh đạo giỏi nói về đội ngũ, và rõ phần việc của mình.",
+   "en": "Good leaders credit the team and stay clear about their own part."
+  },
+  {
+   "vi": "Thừa nhận điều chưa biết cũng tạo nên niềm tin.",
+   "en": "Admitting what you don't know builds trust too."
+  },
+  {
+   "vi": "Câu hỏi hay cho thấy cách bạn tư duy.",
+   "en": "A good question shows how you think."
+  },
+  {
+   "vi": "Mỗi buổi luyện nói làm ngày phỏng vấn nhẹ hơn.",
+   "en": "Each rehearsal makes interview day lighter."
+  },
+  {
+   "vi": "Giá trị của bạn nằm ở cách bạn giải quyết vấn đề.",
+   "en": "Your value lies in how you solve problems."
+  },
+  {
+   "vi": "Đừng học thuộc câu chữ, hãy nắm chắc ý chính.",
+   "en": "Don't memorise lines; own the key points."
+  },
+  {
+   "vi": "Bền bỉ là tài năng của người không muốn dừng lại.",
+   "en": "Persistence is the talent of those unwilling to stop."
+  },
+  {
+   "vi": "Thói quen nhỏ là lãi kép của sự trưởng thành.",
+   "en": "Small habits are the compound interest of growth."
+  },
+  {
+   "vi": "Càng khó duy trì, phần thưởng càng xứng đáng.",
+   "en": "The harder to sustain, the worthier the reward."
+  },
+  {
+   "vi": "Cơ hội thường đến với người đã sẵn sàng.",
+   "en": "Opportunity often finds those who are ready."
+  },
+  {
+   "vi": "Đừng đợi hết run mới bắt đầu.",
+   "en": "Don't wait for the nerves to leave before you begin."
+  },
+  {
+   "vi": "Phiên bản tốt hơn của bạn được xây từ hôm nay.",
+   "en": "A better version of you is built starting today."
+  },
+  {
+   "vi": "Kiên nhẫn với bản thân cũng là một phần của tiến bộ.",
+   "en": "Being patient with yourself is part of progress."
+  },
+  {
+   "vi": "Trung thực là nền móng của mọi câu trả lời vững vàng.",
+   "en": "Honesty is the foundation of every solid answer."
+  },
+  {
+   "vi": "Hiểu công ty là cách bạn thể hiện sự quan tâm thật.",
+   "en": "Knowing the company shows you genuinely care."
+  },
+  {
+   "vi": "Nhìn lại để học, nhìn tới để làm.",
+   "en": "Look back to learn, look ahead to act."
+  },
+  {
+   "vi": "Bạn không cần là người giỏi nhất, hãy là người phù hợp và chân thành.",
+   "en": "You needn't be the best; be the right fit and be sincere."
+  },
+  {
+   "vi": "Chuỗi ngày dài luôn bắt đầu từ một ngày can đảm.",
+   "en": "Every long streak starts with one brave day."
+  },
+  {
+   "vi": "Giữ lời hứa với chính mình là cách xây lòng tin.",
+   "en": "Keeping promises to yourself builds self-trust."
+  },
+  {
+   "vi": "Hôm nay là cơ hội để tiếp nối điều bạn đã bắt đầu.",
+   "en": "Today is a chance to continue what you started."
+  }
+ ],
+ "articles": [
+  {
+   "id": "a01",
+   "title": {
+    "vi": "Run trước phỏng vấn là bình thường",
+    "en": "Pre-interview nerves are normal"
+   },
+   "body": {
+    "vi": "Đêm trước ngày hẹn, bạn nằm tập câu trả lời trong đầu và càng tập càng lo. Bạn không hề đơn độc.\n\nHồi hộp trước phỏng vấn là phản ứng bình thường, kể cả với người nhiều kinh nghiệm. Mục tiêu không phải hết run, mà là vẫn làm tốt khi đang run.\n\nNgày hôm trước\n• Chốt trang phục, đường đi hoặc link họp.\n• Viết ra ba điều bạn muốn người phỏng vấn nhớ về mình, mỗi điều có một ví dụ thật.\n\nMười phút trước giờ hẹn\n• Hít vào 4 nhịp, thở ra 6 nhịp, lặp lại vài lần.\n• Đặt hai chân chạm sàn, thả lỏng vai và hàm.\n• Đọc thành tiếng câu mở đầu một lần.\n\nTrong buổi phỏng vấn\nNếu giọng run, hãy nói chậm lại và ngắt câu. Người nghe thường không để ý sự hồi hộp nhiều như bạn nghĩ.\n\nLàm ngay: viết câu trấn an của riêng bạn, ví dụ: “Mình đã làm việc này thật, mình chỉ cần kể lại.” Nếu lo âu kéo dài và ảnh hưởng đến giấc ngủ, sinh hoạt, hãy trao đổi với chuyên gia tâm lý.",
+    "en": "The night before, you rehearse in your head and only grow more anxious. You are far from alone.\n\nNerves before an interview are normal, even for experienced people. The goal is not zero nerves but doing well while you feel them.\n\nThe day before\n• Settle your outfit, route or meeting link.\n• Write three things you want remembered, each with a real example.\n\nTen minutes before\n• Breathe in for 4 counts and out for 6, a few times.\n• Plant both feet, relax shoulders and jaw.\n• Say your opening line aloud once.\n\nDuring the interview\nIf your voice shakes, slow down and pause. Listeners usually notice less than you think.\n\nDo now: write your own reassurance line, such as “I really did this work; I only need to tell it.” If anxiety persists and affects sleep or daily life, talk to a mental health professional."
+   },
+   "image": "images/article_a01.jpg",
+   "tag": {
+    "vi": "Tâm lý",
+    "en": "Mindset"
+   }
+  },
+  {
+   "id": "a02",
+   "title": {
+    "vi": "Chuẩn bị trong một buổi tối",
+    "en": "Preparing in a single evening"
+   },
+   "body": {
+    "vi": "Lịch phỏng vấn đến sớm hơn bạn nghĩ. Đừng hoảng: một buổi tối dùng đúng cách vẫn đủ để bạn bước vào với sự chủ động.\n\nChỉ có một buổi tối thì ưu tiên quan trọng hơn khối lượng. Kế hoạch dưới đây vừa trong khoảng hai tiếng.\n\n30 phút: đọc JD\nĐánh dấu ba yêu cầu lặp lại hoặc đứng đầu. Đó thường là điều họ cần nhất.\n\n45 phút: chuẩn bị bằng chứng\nVới mỗi yêu cầu, ghi một tình huống thật: bối cảnh, việc bạn làm, kết quả.\n\n30 phút: luyện nói\nGhi âm phần giới thiệu và một câu chuyện khó. Nghe lại, cắt đoạn vòng vo.\n\n15 phút: hậu cần\nMở sẵn CV, JD, link họp và hai câu hỏi cho nhà tuyển dụng.\n\nKhông nên làm\n• Học thuộc hàng chục câu trả lời mẫu.\n• Thức khuya để ôn thêm lý thuyết.\n• Đưa vào câu trả lời điều bạn chưa từng làm.\n\nLàm ngay: mở JD và chọn ba yêu cầu trước khi đọc bất kỳ câu hỏi mẫu nào.",
+    "en": "The interview arrived sooner than you expected. Don’t panic: one evening, well used, can still put you in control.\n\nWith one evening, priority matters more than volume. This plan fits in about two hours.\n\n30 minutes: read the JD\nMark three requirements that repeat or come first. They are usually what matters most.\n\n45 minutes: gather evidence\nFor each, note a real situation: context, your actions, the result.\n\n30 minutes: rehearse\nRecord your introduction and one hard story. Listen and cut the detours.\n\n15 minutes: logistics\nOpen your CV, the JD, the meeting link and two questions to ask.\n\nAvoid\n• Memorising dozens of model answers.\n• Staying up late for more theory.\n• Claiming anything you have not done.\n\nDo now: open the JD and pick three requirements before reading any sample question."
+   },
+   "image": "images/article_a02.jpg",
+   "tag": {
+    "vi": "Chuẩn bị",
+    "en": "Preparation"
+   }
+  },
+  {
+   "id": "a03",
+   "title": {
+    "vi": "Tìm hiểu công ty sao cho hữu ích",
+    "en": "Company research that actually helps"
+   },
+   "body": {
+    "vi": "Khi hiểu người ngồi đối diện đang lo điều gì, buổi phỏng vấn bớt giống một kỳ thi và giống một cuộc trò chuyện.\n\nTìm hiểu công ty giúp bạn chọn đúng ví dụ để kể, không phải để khoe trí nhớ.\n\nBốn câu cần trả lời\n• Họ bán gì, cho ai?\n• Vị trí này giải quyết vấn đề gì?\n• Đội ngũ làm việc theo cách nào: product, outsourcing, Agile hay hybrid?\n• Gần đây có thay đổi gì đáng chú ý?\n\nNguồn nên xem\nWebsite, sản phẩm dùng thử được, tin tuyển dụng khác của công ty, thông báo chính thức và trang của người phỏng vấn nếu công khai.\n\nBiến thông tin thành câu trả lời\nVí dụ giả định: công ty tuyển nhiều vị trí cho thị trường mới. Bạn có thể hỏi về kế hoạch mở rộng và kể kinh nghiệm thật khi phối hợp khác múi giờ.\n\nHãy phân biệt điều bạn đọc được với điều bạn suy đoán. Nói “Tôi hiểu là… có đúng không ạ?” an toàn hơn khẳng định.\n\nLàm ngay: viết một trang gồm bốn câu trả lời trên và hai điểm còn chưa rõ.",
+    "en": "Once you understand what worries the person across the table, an interview feels less like an exam and more like a conversation.\n\nResearch helps you choose the right stories, not show off your memory.\n\nFour questions to answer\n• What do they sell, and to whom?\n• What problem does this role solve?\n• How do teams work: product, outsourcing, Agile or hybrid?\n• What has changed recently?\n\nWhere to look\nThe website, any product trial, their other job posts, official announcements and public interviewer profiles.\n\nTurn facts into answers\nHypothetical example: the company is hiring for a new market. Ask about expansion plans and share real experience working across time zones.\n\nSeparate what you read from what you assume. “My understanding is… is that right?” is safer than a claim.\n\nDo now: write one page with those four answers and two open points."
+   },
+   "image": "images/article_a03.jpg",
+   "tag": {
+    "vi": "Chuẩn bị",
+    "en": "Preparation"
+   }
+  },
+  {
+   "id": "a04",
+   "title": {
+    "vi": "Giới thiệu bản thân tự nhiên",
+    "en": "Introducing yourself naturally"
+   },
+   "body": {
+    "vi": "Bạn đã có nhiều năm đáng kể. Cái khó là chọn điều gì để nói trong phút đầu tiên.\n\nCâu “Hãy giới thiệu về bản thân” quyết định hướng của những câu tiếp theo. Bạn được quyền chủ động chọn điều muốn họ hỏi sâu.\n\nCấu trúc 90 giây\n• Present: vai trò, phạm vi, loại dự án hiện tại.\n• Past: một hai thành tựu thật gắn với JD.\n• Future: điều bạn muốn đóng góp và vì sao chọn nơi này.\n\nVí dụ giả định\n“Tôi là PM của một đội phát triển ứng dụng. Trước đó tôi làm QA nên chú trọng tiêu chí nghiệm thu. Gần đây tôi giúp đội thống nhất quy trình release. Tôi muốn áp dụng kinh nghiệm đó cho sản phẩm của công ty.”\n\nLỗi thường gặp\nKể theo trình tự CV, liệt kê công cụ, hoặc nói quá ba phút.\n\nThay mọi chi tiết trong ví dụ bằng sự thật của bạn.\n\nLàm ngay: ghi âm một lần, rồi bỏ câu không phục vụ JD.",
+    "en": "You have years worth talking about. The hard part is choosing what to say in the first minute.\n\n“Tell me about yourself” shapes the questions that follow. You get to choose what they dig into.\n\nA 90-second structure\n• Present: your role, scope and type of projects.\n• Past: one or two real achievements tied to the JD.\n• Future: what you want to contribute and why here.\n\nHypothetical example\n“I manage an app development team. I started in QA, so I care about acceptance criteria. Recently I helped the team align its release process. I want to bring that to your product.”\n\nCommon mistakes\nWalking through the CV, listing tools, or talking past three minutes.\n\nReplace every detail in the example with your own facts.\n\nDo now: record yourself once, then cut any sentence that does not serve the JD."
+   },
+   "image": "images/article_a04.jpg",
+   "tag": {
+    "vi": "Kỹ năng trả lời",
+    "en": "Answering skills"
+   }
+  },
+  {
+   "id": "a05",
+   "title": {
+    "vi": "Trả lời tình huống bằng STAR",
+    "en": "Answering behavioural questions with STAR"
+   },
+   "body": {
+    "vi": "Những đêm chạy release, những lần căng thẳng với khách hàng: đó không chỉ là vất vả, đó là câu chuyện của bạn.\n\nCâu hỏi hành vi dựa trên việc đã xảy ra để đoán cách bạn làm sau này. STAR giúp câu chuyện gọn và rõ.\n\n• Situation: bối cảnh trong một hai câu.\n• Task: trách nhiệm của riêng bạn.\n• Action: quyết định, lý do và phương án đã cân nhắc. Đây là phần dài nhất.\n• Result: điều thay đổi và bài học.\n\nChuẩn bị ngân hàng năm câu chuyện\nDự án trễ, xung đột, thay đổi scope, một sai lầm, một lần thuyết phục người khác.\n\nCâu hỏi đào sâu thường gặp\n• Nếu làm lại, bạn đổi điều gì?\n• Ai không đồng ý với bạn?\n• Phần nào là do bạn làm?\n\nKhông có số liệu thì mô tả thay đổi quan sát được. Đừng bịa con số, và không tiết lộ thông tin mật của công ty cũ.\n\nLàm ngay: viết năm tiêu đề câu chuyện, mỗi tiêu đề ba gạch đầu dòng.",
+    "en": "The late releases and tense client calls were more than hard work. They are your stories.\n\nBehavioural questions use past events to predict how you will work. STAR keeps a story clear.\n\n• Situation: context in a sentence or two.\n• Task: your own responsibility.\n• Action: decisions, reasons and alternatives. This is the longest part.\n• Result: what changed and what you learned.\n\nBuild a bank of five stories\nA delay, a conflict, a scope change, a mistake, a time you persuaded someone.\n\nLikely follow-ups\n• What would you change next time?\n• Who disagreed with you?\n• Which part was yours?\n\nWithout numbers, describe the visible change. Never invent figures or reveal a former employer’s confidential information.\n\nDo now: write five story titles with three bullets each."
+   },
+   "image": "images/article_a05.jpg",
+   "tag": {
+    "vi": "Kỹ năng trả lời",
+    "en": "Answering skills"
+   }
+  },
+  {
+   "id": "a06",
+   "title": {
+    "vi": "Khi bạn bị bí câu hỏi",
+    "en": "When your mind goes blank"
+   },
+   "body": {
+    "vi": "Đầu óc bỗng trắng xoá, tim đập mạnh, vài giây dài như cả phút. Khoảnh khắc ấy hoàn toàn cứu được.\n\nBí không có nghĩa là bạn đã hỏng buổi phỏng vấn. Cách bạn lấy lại nhịp cũng là một câu trả lời.\n\nBa bước lấy lại nhịp\n1. Dừng: “Cho tôi vài giây sắp xếp ý.”\n2. Làm rõ: “Anh/chị muốn nghe về quy trình hay một tình huống cụ thể?”\n3. Trả lời theo khung: mục tiêu, dữ kiện cần biết, phương án, quyết định.\n\nKhi chưa từng gặp tình huống\nNói thật: “Tôi chưa trực tiếp xử lý việc này. Nếu gặp, tôi sẽ bắt đầu từ…” Sau đó liên hệ một kinh nghiệm gần nhất.\n\nKhi trả lời chưa ổn\nBạn có thể xin bổ sung: “Tôi muốn làm rõ thêm câu trước.” Ngắn gọn rồi đi tiếp, không cần xin lỗi nhiều.\n\nLàm ngay: nhờ một người hỏi bạn một câu bất ngờ và tập đủ ba bước.",
+    "en": "Your mind goes white, your heart pounds, seconds stretch. That moment can absolutely be saved.\n\nA blank moment does not mean the interview is lost. How you recover is an answer too.\n\nThree steps to recover\n1. Pause: “Let me gather my thoughts.”\n2. Clarify: “Would you like the process or a specific case?”\n3. Answer in order: goal, facts needed, options, decision.\n\nIf you have never faced it\nBe honest: “I have not handled this directly. I would start by…” Then link the closest experience.\n\nIf an answer went poorly\nAsk to add: “May I clarify my previous answer?” Keep it short and move on, without over-apologising.\n\nDo now: ask someone for a surprise question and practise all three steps."
+   },
+   "image": "images/article_a06.jpg",
+   "tag": {
+    "vi": "Tâm lý",
+    "en": "Mindset"
+   }
+  },
+  {
+   "id": "a07",
+   "title": {
+    "vi": "Nói về điểm yếu mà không tự làm khó",
+    "en": "Talking about weaknesses"
+   },
+   "body": {
+    "vi": "Nói ra điều mình chưa giỏi không làm bạn nhỏ đi. Nó cho thấy bạn đủ vững để nhìn thẳng vào mình.\n\nHọ hỏi điểm yếu để xem bạn tự nhận biết và cải thiện ra sao.\n\nCông thức\n• Điểm yếu thật và cụ thể.\n• Ảnh hưởng đã xảy ra.\n• Hành động đang làm.\n• Tiến bộ và phần còn phải cải thiện.\n\nVí dụ giả định\n“Tôi từng ôm việc khó thay vì giao. Điều đó làm tôi thành điểm nghẽn. Giờ tôi giao kèm tiêu chí và lịch check-in. Đội chủ động hơn, nhưng tôi vẫn đang học cách can thiệp đúng lúc.”\n\nNên tránh\n“Tôi quá cầu toàn” mà không có chuyện cụ thể; nêu điểm yếu là năng lực cốt lõi của vị trí; nói rằng mình không có điểm yếu.\n\nBạn không cần kể chuyện riêng tư. Giữ câu trả lời trong phạm vi công việc.\n\nLàm ngay: chọn một điểm yếu và viết đủ bốn dòng theo công thức.",
+    "en": "Naming what you are not yet good at does not make you smaller. It shows you are steady enough to look at yourself.\n\nThey ask about weaknesses to see your self-awareness and how you improve.\n\nFormula\n• A real, specific weakness.\n• The effect it had.\n• What you are doing.\n• Progress and what remains.\n\nHypothetical example\n“I used to keep hard tasks instead of delegating, which made me a bottleneck. Now I delegate with clear criteria and check-ins. The team takes more initiative, though I am still learning when to step in.”\n\nAvoid\n“I am a perfectionist” with no story; a weakness core to the role; claiming you have none.\n\nYou need not share private matters. Keep it about work.\n\nDo now: pick one weakness and write four lines using the formula."
+   },
+   "image": "images/article_a07.jpg",
+   "tag": {
+    "vi": "Kỹ năng trả lời",
+    "en": "Answering skills"
+   }
+  },
+  {
+   "id": "a08",
+   "title": {
+    "vi": "Phỏng vấn online không lo sự cố",
+    "en": "Online interviews without surprises"
+   },
+   "body": {
+    "vi": "Một chiếc micro im tiếng không nên quyết định cơ hội bạn đã chờ đợi.\n\nPhỏng vấn online dễ mất tự tin vì sự cố nhỏ. Kiểm tra trước giúp bạn chỉ còn tập trung vào nội dung.\n\nMột ngày trước\n• Cập nhật ứng dụng, gọi thử với bạn bè.\n• Đổi tên hiển thị thành tên thật.\n• Sạc thiết bị, chuẩn bị tai nghe.\n\nTrước giờ hẹn 15 phút\n• Camera ngang mắt, ánh sáng từ phía trước.\n• Đóng tab thừa, tắt thông báo.\n• Đặt ghi chú ý chính sát camera. Chỉ ghi từ khoá, tránh đọc.\n\nTrong buổi họp\nNhìn vào camera khi nói ý chính. Chờ một nhịp trước khi trả lời để tránh nói chồng do trễ mạng.\n\nNếu mất kết nối\nVào lại, hoặc nhắn người liên hệ: “Mạng của tôi vừa gián đoạn, tôi sẽ tham gia lại ngay.”\n\nLàm ngay: lưu số hoặc email người liên hệ vào điện thoại.",
+    "en": "A silent microphone should not decide an opportunity you have waited for.\n\nSmall glitches can shake your confidence online. Checking early leaves you free to focus on content.\n\nA day before\n• Update the app and make a test call.\n• Set your display name to your real name.\n• Charge devices and get headphones.\n\nFifteen minutes before\n• Camera at eye level, light from the front.\n• Close extra tabs, mute notifications.\n• Keep keyword notes near the camera; do not read.\n\nDuring the call\nLook at the camera for key points. Wait a beat before answering to avoid overlap from lag.\n\nIf you drop out\nRejoin, or message your contact: “My connection dropped; I am rejoining now.”\n\nDo now: save your contact’s number or email on your phone."
+   },
+   "image": "images/article_a08.jpg",
+   "tag": {
+    "vi": "Chuẩn bị",
+    "en": "Preparation"
+   }
+  },
+  {
+   "id": "a09",
+   "title": {
+    "vi": "Bàn về lương một cách tự tin",
+    "en": "Discussing salary with confidence"
+   },
+   "body": {
+    "vi": "Nhiều người giỏi vẫn ngập ngừng khi nói về tiền. Giá trị công sức của bạn xứng đáng được bàn một cách đàng hoàng.\n\nBàn về lương thoải mái hơn khi bạn đã quyết định giới hạn của mình từ trước.\n\nChuẩn bị ba con số\n• Mức mong muốn.\n• Mức hợp lý để thương lượng.\n• Mức tối thiểu để bạn nhận việc.\n\nCăn cứ\nPhạm vi công việc, kinh nghiệm thật, nhiều nguồn khảo sát thị trường và nhu cầu tài chính của bạn.\n\nCách nói\n“Dựa trên phạm vi công việc, tôi kỳ vọng trong khoảng… Tôi muốn hiểu thêm tổng đãi ngộ.” Nếu còn sớm: “Anh/chị có thể chia sẻ khung dành cho vị trí này không?”\n\nXem cả gói\nGross hay net, thưởng, bảo hiểm, ngày phép, cách làm việc và điều khoản thử việc.\n\nKhi nhận offer, xin văn bản và thời hạn trả lời.\n\nLàm ngay: viết ba con số và lý do cho từng con số.",
+    "en": "Many capable people hesitate to talk about money. The value of your work deserves a proper conversation.\n\nSalary talks feel easier when you have set your limits in advance.\n\nPrepare three numbers\n• Your target.\n• A fair point to negotiate to.\n• The minimum you would accept.\n\nYour basis\nThe role’s scope, your real experience, several market sources and your own financial needs.\n\nWhat to say\n“Given the scope, I expect a range of… I would like to understand the full package.” If it is early: “Could you share the band for this role?”\n\nWeigh the package\nGross or net, bonus, insurance, leave, work arrangement and probation terms.\n\nWith an offer, ask for it in writing and a reply date.\n\nDo now: write your three numbers and a reason for each."
+   },
+   "image": "images/article_a09.jpg",
+   "tag": {
+    "vi": "Kỹ năng trả lời",
+    "en": "Answering skills"
+   }
+  },
+  {
+   "id": "a10",
+   "title": {
+    "vi": "Sau phỏng vấn: nhẹ lòng và học hỏi",
+    "en": "After the interview"
+   },
+   "body": {
+    "vi": "Cánh cửa phòng họp khép lại, và trong đầu bạn chỉ còn những câu “giá như”. Hãy dịu dàng với mình một chút.\n\nSau phỏng vấn, đầu óc thường chỉ nhớ lỗi. Một cách nhìn có cấu trúc giúp bạn công bằng với mình.\n\nTrong một giờ đầu\nGhi lại câu hỏi, câu trả lời tốt, chỗ lúng túng và thông tin mới về công việc.\n\nTrong một ngày\nGửi lời cảm ơn ngắn: cảm ơn thời gian, nhắc một điểm đã trao đổi, khẳng định sự quan tâm nếu bạn thật sự muốn.\n\nTheo dõi\nĐã qua thời hạn hẹn thì hỏi lại lịch sự. Trong lúc chờ, tiếp tục ứng tuyển nơi khác.\n\nNếu không đạt\nBạn được phép buồn. Kết quả còn phụ thuộc ngân sách, ứng viên khác và thay đổi nội bộ. Xin phản hồi, nhưng đừng coi một lần là đánh giá con người mình.\n\nLàm ngay: ghi một điều làm tốt và một điều sẽ luyện trước lần sau.",
+    "en": "The door closes and your head fills with “if only”. Be a little gentle with yourself.\n\nAfter an interview the mind replays mistakes. A structured look keeps you fair to yourself.\n\nWithin an hour\nNote the questions, good answers, shaky spots and new facts about the job.\n\nWithin a day\nSend a short thank-you: thank them, mention one topic and confirm interest if it is real.\n\nFollow up\nIf the promised date passes, ask politely. Meanwhile, keep applying elsewhere.\n\nIf it is a no\nIt is fine to feel disappointed. Budget, other candidates and internal changes also decide. Ask for feedback, but one result is not a verdict on you.\n\nDo now: note one thing done well and one to practise."
+   },
+   "image": "images/article_a10.jpg",
+   "tag": {
+    "vi": "Tâm lý",
+    "en": "Mindset"
+   }
+  }
+ ]
 }

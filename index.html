@@ -29,9 +29,9 @@
 
 
       <nav class="desktop-nav" aria-label="Primary navigation">
-        <button class="nav-tab active" data-tab="read" id="tabRead">Read</button>
-        <button class="nav-tab" data-tab="profiles" id="tabProfiles">Profiles</button>
-        <button class="nav-tab" data-tab="board" id="tabBoard">View Board</button>
+        <button class="nav-tab active" data-tab="read" id="tabRead" data-i18n="read">Insights</button>
+        <button class="nav-tab" data-tab="profiles" id="tabProfiles" data-i18n="profiles">Profiles</button>
+        <button class="nav-tab" data-tab="board" id="tabBoard" data-i18n="board">View Board</button>
       </nav>
 
       <div class="header-actions">
@@ -48,26 +48,28 @@
 
   <main class="app-main">
     <!-- 1. READ (Editorial: Quote + Full Article) -->
-    <section id="viewRead" class="page-view active" aria-label="Read">
+    <section id="viewRead" class="page-view active" aria-label="Insights">
       <div class="read-container">
         <article class="quote-card">
           <span class="quote-mark" aria-hidden="true">“</span>
           <p class="quote-text" id="readQuoteText"></p>
           <div class="card-footer-row">
-            <span class="editorial-kicker" id="readQuoteLabel">Inspiration</span>
-            <button class="pill-btn" id="nextQuoteBtn">Another Quote</button>
+            <span class="editorial-kicker" id="readQuoteLabel" data-i18n="inspiration">Inspiration</span>
+            <button class="pill-btn" id="nextQuoteBtn" data-i18n="anotherQuote">Another Quote</button>
           </div>
         </article>
 
         <div class="editorial-divider" aria-hidden="true"></div>
 
         <article class="article-card">
-          <div class="article-meta" id="readArticleCounter"></div>
+          <img class="article-image" id="readArticleImage" alt="" />
+          <div class="article-content">
+          <div class="article-tag" id="readArticleTag"></div>
           <h1 class="article-title" id="readArticleTitle"></h1>
           <div class="article-body" id="readArticleBody"></div>
           <div class="card-footer-row article-footer">
-            <span class="editorial-kicker" id="readArticleSource">Intangel Journal</span>
-            <button class="pill-btn pill-primary" id="nextArticleBtn">Read Another Article</button>
+            <button class="pill-btn pill-primary" id="nextArticleBtn" data-i18n="anotherArticle">Read Another Article</button>
+          </div>
           </div>
         </article>
       </div>
@@ -78,10 +80,10 @@
       <div id="profilesListScreen">
         <div class="page-head">
           <div>
-            <h1 class="page-title" id="profilesHeading">Profiles</h1>
-            <p class="page-sub" id="profilesSub">Create, customize, and manage interview preparation profiles.</p>
+            <h1 class="page-title" id="profilesHeading" data-i18n="profiles">Profiles</h1>
+            <p class="page-sub" id="profilesSub" data-i18n="profilesSub">Create, customize, and manage interview preparation profiles.</p>
           </div>
-          <button class="pill-btn pill-primary" id="openCreateBtn">+ New Profile</button>
+          <button class="pill-btn pill-primary" id="openCreateBtn" data-i18n="newProfile">+ New Profile</button>
         </div>
 
         <div id="profilesList" class="stack-list"></div>
@@ -94,9 +96,10 @@
 
       <div id="profileEditScreen" hidden>
         <div class="edit-topbar">
-          <button class="pill-btn" id="editBackBtn">← Profiles</button>
+          <button class="pill-btn" id="editBackBtn" data-i18n="backProfiles">← Profiles</button>
           <div class="board-topbar-actions">
-            <button class="pill-btn" id="backToBoardBtn" hidden>Back to View Board</button>
+            <span id="saveStatus" class="save-status" role="status"></span>
+            <button class="pill-btn" id="backToBoardBtn" hidden data-i18n="backBoard">Back to View Board</button>
             <button class="pill-btn pill-primary" id="showOnBoardBtn">Show on View Board</button>
           </div>
         </div>
@@ -104,11 +107,11 @@
         <div class="edit-meta-card">
           <div class="form-grid-2">
             <div>
-              <label class="field-label" for="editTitleInput" id="editTitleLabel">Profile Title</label>
+              <label class="field-label" for="editTitleInput" id="editTitleLabel" data-i18n="profileTitle">Profile Title</label>
               <input class="field-input" id="editTitleInput" />
             </div>
             <div>
-              <label class="field-label" for="editRoleCompany" id="editRoleCompanyLabel">Role &amp; Company</label>
+              <label class="field-label" for="editRoleCompany" id="editRoleCompanyLabel" data-i18n="roleCompany">Role &amp; Company</label>
               <input class="field-input" id="editRoleCompany" disabled />
             </div>
           </div>
@@ -124,7 +127,7 @@
                 <div class="editorial-kicker" id="editBreadcrumb"></div>
                 <h2 class="editor-section-title" id="editSectionTitle"></h2>
               </div>
-              <button class="pill-btn pill-primary" id="addQuestionBtn">+ Question</button>
+              <button class="pill-btn pill-primary" id="addQuestionBtn" data-i18n="addQuestion">+ Question</button>
             </div>
             <div id="editQuestions" class="stack-list"></div>
           </div>
@@ -137,8 +140,8 @@
       <div id="boardListScreen">
         <div class="page-head">
           <div>
-            <h1 class="page-title" id="boardListTitle">View Board</h1>
-            <p class="page-sub" id="boardListSub">Select a profile for live interview reference.</p>
+            <h1 class="page-title" id="boardListTitle" data-i18n="board">View Board</h1>
+            <p class="page-sub" id="boardListSub" data-i18n="boardSub">Select a profile for live interview reference.</p>
           </div>
         </div>
         <div id="boardProfilesList" class="stack-list"></div>
@@ -146,10 +149,10 @@
 
       <div id="boardDisplayScreen" hidden>
         <div class="board-topbar">
-          <button class="pill-btn" id="boardBackToListBtn">← View Board List</button>
+          <button class="pill-btn" id="boardBackToListBtn" data-i18n="boardList">← View Board List</button>
           <div class="board-topbar-actions">
-            <button class="pill-btn" id="boardEditBtn">Edit</button>
-            <button class="pill-btn pill-danger" id="boardRemoveBtn">Remove from View Board</button>
+            <button class="pill-btn" id="boardEditBtn" data-i18n="edit">Edit</button>
+            <button class="pill-btn pill-danger" id="boardRemoveBtn" data-i18n="removeBoard">Remove from View Board</button>
           </div>
         </div>
 
@@ -160,9 +163,9 @@
             <input type="search" id="boardSearch" placeholder="Search questions, keywords..." autocomplete="off" />
           </div>
           <div class="filter-chips">
-            <button class="chip active" data-filter="all" id="filterAll">All</button>
-            <button class="chip" data-filter="important" id="filterImportant">★ Important</button>
-            <button class="chip" data-filter="ready" id="filterReady">✓ Prepared</button>
+            <button class="chip active" data-filter="all" id="filterAll" data-i18n="all">All</button>
+            <button class="chip" data-filter="important" id="filterImportant" data-i18n="important">★ Important</button>
+            <button class="chip" data-filter="ready" id="filterReady" data-i18n="prepared">✓ Prepared</button>
           </div>
         </div>
 
@@ -173,10 +176,15 @@
     </section>
   </main>
 
+  <footer class="site-footer">
+    <p>intangel • Steady light for every step forward. — Part of <a href="https://ntkientn.github.io/webnet" target="_blank" rel="noopener">My WebNet</a></p>
+    <p>© 2026 Kien NT • All rights reserved.</p>
+  </footer>
+
   <nav class="bottom-dock" aria-label="Mobile navigation">
-    <button class="dock-btn active" data-tab="read" id="dockRead"><span>Read</span></button>
-    <button class="dock-btn" data-tab="profiles" id="dockProfiles"><span>Profiles</span></button>
-    <button class="dock-btn" data-tab="board" id="dockBoard"><span>View Board</span></button>
+    <button class="dock-btn active" data-tab="read" id="dockRead"><span data-i18n="read">Insights</span></button>
+    <button class="dock-btn" data-tab="profiles" id="dockProfiles"><span data-i18n="profiles">Profiles</span></button>
+    <button class="dock-btn" data-tab="board" id="dockBoard"><span data-i18n="board">View Board</span></button>
   </nav>
 
   <!-- Full Answer Sheet -->
@@ -187,21 +195,21 @@
       <div class="editorial-kicker" id="sheetBreadcrumb"></div>
       <h2 class="sheet-title" id="sheetQuestion"></h2>
       <div class="sheet-block guidance-block" id="sheetGuidanceBlock" hidden>
-        <div class="block-label" id="sheetGuidanceLabel">Template Guidance</div>
+        <div class="block-label" id="sheetGuidanceLabel" data-i18n="guidance">Template Guidance</div>
         <div id="sheetGuidance"></div>
       </div>
       <div class="sheet-block quick-block">
-        <div class="block-label" id="sheetQuickLabel">Quick Glance</div>
+        <div class="block-label" id="sheetQuickLabel" data-i18n="quick">Quick Glance</div>
         <div id="sheetQuick"></div>
       </div>
       <div class="sheet-block full-block">
-        <div class="block-label" id="sheetFullLabel">Full Answer</div>
+        <div class="block-label" id="sheetFullLabel" data-i18n="full">Full Answer</div>
         <div id="sheetFull" class="pre-line"></div>
       </div>
     </div>
     <div class="sheet-footer">
-      <button class="pill-btn" id="sheetEditBtn">Edit</button>
-      <button class="pill-btn pill-primary" id="sheetCloseBtn">Close</button>
+      <button class="pill-btn" id="sheetEditBtn" data-i18n="edit">Edit</button>
+      <button class="pill-btn pill-primary" id="sheetCloseBtn" data-i18n="close">Close</button>
     </div>
   </aside>
 
@@ -210,29 +218,29 @@
   <aside class="bottom-sheet" id="createSheet" role="dialog" aria-modal="true" hidden>
     <div class="sheet-handle"></div>
     <div class="sheet-scroll">
-      <h3 class="sheet-title" id="createSheetTitle">Create Profile</h3>
+      <h3 class="sheet-title" id="createSheetTitle" data-i18n="createProfile">Create Profile</h3>
       <div class="form-stack">
         <div>
-          <label class="field-label" for="createRole">Role *</label>
+          <label class="field-label" for="createRole" data-i18n="role">Role *</label>
           <input class="field-input" id="createRole" placeholder="Software Project Manager" />
         </div>
         <div>
-          <label class="field-label" for="createCompany">Company *</label>
+          <label class="field-label" for="createCompany" data-i18n="company">Company *</label>
           <input class="field-input" id="createCompany" placeholder="ABC Company" />
         </div>
         <div>
-          <label class="field-label" for="createTitle">Profile Title</label>
+          <label class="field-label" for="createTitle" data-i18n="profileTitle">Profile Title</label>
           <input class="field-input" id="createTitle" />
         </div>
         <div>
-          <label class="field-label" for="createTemplate">Template</label>
+          <label class="field-label" for="createTemplate" data-i18n="template">Template</label>
           <select class="field-input" id="createTemplate"></select>
         </div>
       </div>
     </div>
     <div class="sheet-footer">
-      <button class="pill-btn" id="cancelCreateBtn">Cancel</button>
-      <button class="pill-btn pill-primary" id="confirmCreateBtn">Create</button>
+      <button class="pill-btn" id="cancelCreateBtn" data-i18n="cancel">Cancel</button>
+      <button class="pill-btn pill-primary" id="confirmCreateBtn" data-i18n="create">Create</button>
     </div>
   </aside>
 
@@ -240,11 +248,11 @@
   <div class="sheet-backdrop" id="accountBackdrop" hidden></div>
     <aside class="side-drawer" id="accountDrawer" role="dialog" aria-modal="true" hidden>
     <div>
-      <h3 class="sheet-title">Account</h3>
-      <p class="page-sub">Local MVP mode. Your profiles and edits stay in this browser (<code>localStorage</code>).</p>
+      <h3 class="sheet-title" data-i18n="account">Account</h3>
+      <p class="page-sub" data-i18n="localMode"></p>
 
       <div class="theme-picker">
-        <div class="block-label" id="themePickerLabel">Appearance</div>
+        <div class="block-label" id="themePickerLabel" data-i18n="appearance">Appearance</div>
                 <div class="theme-options" role="radiogroup" aria-label="Color theme">
           <button class="theme-option" data-theme-choice="slate">
             <span class="theme-swatch" style="background: linear-gradient(135deg, #f5f6f8 50%, #254edb 50%);"></span>
@@ -275,11 +283,12 @@
       </div>
     </div>
     <div class="sheet-footer">
-      <button class="pill-btn pill-primary full-width" id="closeAccountBtn">Close</button>
+      <button class="pill-btn pill-primary full-width" id="closeAccountBtn" data-i18n="close">Close</button>
     </div>
   </aside>
 
 
+  <script src="i18n.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -26,6 +26,8 @@ const state = {
 const deepClone = (x) => JSON.parse(JSON.stringify(x));
 const loc = (o) => (o && (o[state.lang] || o.vi || o.en)) || '';
 const esc = (s) => String(s || '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const own = (o) => (o && o[state.lang]) || '';
+const otherLang = (o) => (o && o[state.lang === 'vi' ? 'en' : 'vi']) || '';
 const isPrepared = (q) => Boolean(loc(q.quick).trim() || loc(q.full).trim());
 
 function setSaveStatus(status) {
@@ -33,11 +35,7 @@ function setSaveStatus(status) {
   const el = document.getElementById('saveStatus');
   if (!el) return;
   el.className = `save-status ${status}`;
-  const labels = {
-    vi: { saving: 'Saving…', saved: 'Saved', error: 'Unable to save' },
-    en: { saving: 'Saving…', saved: 'Saved', error: 'Unable to save' }
-  };
-  el.textContent = labels[state.lang][status];
+  el.textContent = t(status === 'error' ? 'saveError' : status);
 }
 
 function writeStoreNow() {
@@ -150,7 +148,7 @@ function boardProfiles() {
 /* ---------- Navigation ---------- */
 function switchTab(tab) {
   if (!flushSave()) {
-    alert(state.lang === 'vi' ? 'Không thể lưu thay đổi hiện tại. Vui lòng thử lại.' : 'Unable to save current changes.');
+    alert(t('cannotSave'));
     return;
   }
   state.activeTab = tab;
@@ -171,15 +169,48 @@ function switchTab(tab) {
   }
 }
 
+function toggleLanguage() {
+  if (!flushSave()) return alert(t('cannotSave'));
+  state.lang = state.lang === 'vi' ? 'en' : 'vi';
+  writeStoreNow();
+  applyStaticI18n();
+  if (state.activeTab === 'read') renderRead();
+  else if (state.activeTab === 'profiles') renderProfilesScreen();
+  else if (state.boardSelectedProfileId && !document.getElementById('boardDisplayScreen').hidden) openBoardDisplay(state.boardSelectedProfileId, state.boardContext);
+  else renderBoardList();
+}
+
 /* ---------- Read ---------- */
 function nextCycleIndex(total, cycle, current) {
-  if (total <= 1) return 0;
-  let pool = cycle.filter((i) => i !== current && i < total);
-  if (!pool.length) pool = Array.from({ length: total }, (_, i) => i).filter((i) => i !== current);
-  const pick = pool[Math.floor(Math.random() * pool.length)];
-  const nextCycle = [...cycle.filter((i) => i !== pick), pick];
-  if (nextCycle.length >= total) return { idx: pick, cycle: [pick] };
-  return { idx: pick, cycle: nextCycle };
+  if (total <= 1) return { idx: 0, cycle: [0] };
+  const all = Array.from({ length: total }, (_, i) => i);
+  let seen = [...new Set([...cycle, current])].filter((i) => i < total);
+  let pool = all.filter((i) => !seen.includes(i));
+  if (!pool.length) { seen = [current]; pool = all.filter((i) => i !== current); }
+  const idx = pool[Math.floor(Math.random() * pool.length)];
+  return { idx, cycle: [...seen, idx] };
+}
+
+// Plain text to layout: first block = lead, "title + lines" = section, "•"/"1." = list.
+function renderArticleBody(text) {
+  const el = (tag, content, cls = '') => Object.assign(document.createElement(tag), { textContent: content, className: cls });
+  const isItem = (line) => /^(•|\d\.)\s/.test(line);
+  const nodes = [];
+  text.split('\n\n').forEach((block, i) => {
+    let lines = block.split('\n');
+    if (i === 0) return nodes.push(el('p', block, 'article-lead'));
+    if (/^(Làm ngay|Do now):/.test(block)) return nodes.push(el('p', block, 'article-action'));
+    if (lines.length > 1 && !isItem(lines[0]) && !/[.:?!]$/.test(lines[0])) {
+      nodes.push(el('h2', lines[0]));
+      lines = lines.slice(1);
+    }
+    if (lines.every(isItem)) {
+      const list = el(/^\d/.test(lines[0]) ? 'ol' : 'ul', '');
+      lines.forEach((line) => list.append(el('li', line.replace(/^(•|\d\.)\s/, ''))));
+      nodes.push(list);
+    } else nodes.push(el('p', lines.join('\n')));
+  });
+  document.getElementById('readArticleBody').replaceChildren(...nodes);
 }
 
 function renderRead() {
@@ -187,9 +218,15 @@ function renderRead() {
   document.getElementById('readQuoteText').textContent = q ? loc(q) : '';
 
   const a = state.articles[state.articleIndex] || state.articles[0];
-  document.getElementById('readArticleCounter').textContent = `${state.articleIndex + 1} / ${state.articles.length}`;
+  const img = document.getElementById('readArticleImage');
+  img.hidden = !a?.image;
+  if (a?.image) {
+    img.onerror = () => { img.onerror = null; img.src = 'images/placeholder.svg'; };
+    img.src = a.image;
+  }
   document.getElementById('readArticleTitle').textContent = a ? loc(a.title) : '';
-  document.getElementById('readArticleBody').textContent = a ? loc(a.body) : '';
+  document.getElementById('readArticleTag').textContent = a?.tag ? loc(a.tag) : '';
+  renderArticleBody(a ? loc(a.body) : '');
 }
 
 /* ---------- Profiles & Trash ---------- */
@@ -211,38 +248,38 @@ function renderProfilesScreen() {
           <div class="muted-label">${esc(p.role)}${p.company ? ' · ' + esc(p.company) : ''}</div>
         </div>
         <div class="badges">
-          ${p.isStarred ? '<span class="badge starred">★ Starred</span>' : ''}
-          <span class="badge ${p.isOnViewBoard ? 'on-board' : ''}">${p.isOnViewBoard ? 'On View Board' : 'Not on View Board'}</span>
+          ${p.isStarred ? `<span class="badge starred">${t('starred')}</span>` : ''}
+          <span class="badge ${p.isOnViewBoard ? 'on-board' : ''}">${t(p.isOnViewBoard ? 'onBoard' : 'notOnBoard')}</span>
         </div>
       </div>
       <div class="row-actions">
-        <button class="btn-secondary btn-sm" data-p-edit="${p.id}">Edit</button>
-        <button class="btn-secondary btn-sm" data-p-star="${p.id}">${p.isStarred ? 'Unstar' : 'Star'}</button>
-        <button class="btn-secondary btn-sm" data-p-dup="${p.id}">Duplicate</button>
-        <button class="btn-secondary btn-sm" data-p-board="${p.id}">${p.isOnViewBoard ? 'Remove from View Board' : 'Show on View Board'}</button>
-        <button class="btn-danger-outline btn-sm" data-p-del="${p.id}">Delete</button>
+        <button class="btn-secondary btn-sm" data-p-edit="${p.id}">${t('edit')}</button>
+        <button class="btn-secondary btn-sm" data-p-star="${p.id}">${t(p.isStarred ? 'unstar' : 'star')}</button>
+        <button class="btn-secondary btn-sm" data-p-dup="${p.id}">${t('duplicate')}</button>
+        <button class="btn-secondary btn-sm" data-p-board="${p.id}">${t(p.isOnViewBoard ? 'removeBoard' : 'showBoard')}</button>
+        <button class="btn-danger-outline btn-sm" data-p-del="${p.id}">${t('del')}</button>
       </div>
     </div>
-  `).join('') || `<div class="card muted-label">No profiles yet.</div>`;
+  `).join('') || `<div class="card muted-label">${t('noProfiles')}</div>`;
 
   const trash = trashedProfiles();
-  document.getElementById('trashSummary').textContent = `Trash (${trash.length})`;
+  document.getElementById('trashSummary').textContent = `${t('trash')} (${trash.length})`;
   document.getElementById('trashList').innerHTML = trash.map((p) => `
     <div class="card profile-row">
       <div><strong>${esc(p.title)}</strong> <span class="muted-label">(${esc(p.role)})</span></div>
       <div class="row-actions">
-        <button class="btn-secondary btn-sm" data-t-restore="${p.id}">Restore</button>
-        <button class="btn-danger-outline btn-sm" data-t-purge="${p.id}">Delete Permanently</button>
+        <button class="btn-secondary btn-sm" data-t-restore="${p.id}">${t('restore')}</button>
+        <button class="btn-danger-outline btn-sm" data-t-purge="${p.id}">${t('purge')}</button>
       </div>
     </div>
-  `).join('') || `<div class="muted-label">Trash is empty.</div>`;
+  `).join('') || `<div class="muted-label">${t('trashEmpty')}</div>`;
 }
 
 function renderProfileEditor(prof) {
   document.getElementById('editTitleInput').value = prof.title;
   document.getElementById('editRoleCompany').value = [prof.role, prof.company].filter(Boolean).join(' – ');
   document.getElementById('backToBoardBtn').hidden = !state.returnedFromEdit;
-  document.getElementById('showOnBoardBtn').textContent = prof.isOnViewBoard ? 'Open on View Board' : 'Show on View Board';
+  document.getElementById('showOnBoardBtn').textContent = t(prof.isOnViewBoard ? 'openOnBoard' : 'showBoard');
 
   const phase = prof.phases.find((p) => p.id === state.editContext.phaseId) || prof.phases[0];
   const section = phase.sections.find((s) => s.id === state.editContext.sectionId) || phase.sections[0];
@@ -266,26 +303,26 @@ function renderProfileEditor(prof) {
   document.getElementById('editQuestions').innerHTML = section.questions.map((q, idx) => `
     <article class="draft-card" data-qid="${q.id}">
       <div class="card-footer-row">
-        <span class="badge ${isPrepared(q) ? 'on-board' : ''}">${isPrepared(q) ? 'Prepared' : 'Draft'}</span>
+        <span class="badge ${isPrepared(q) ? 'on-board' : ''}">${t(isPrepared(q) ? 'isPrepared' : 'draft')}</span>
         <div class="row-actions">
           <button class="btn-secondary btn-sm" data-q-act="star" data-qid="${q.id}">${q.important ? '★' : '☆'}</button>
           <button class="btn-secondary btn-sm" data-q-act="up" data-qid="${q.id}" ${idx === 0 ? 'disabled' : ''}>↑</button>
           <button class="btn-secondary btn-sm" data-q-act="down" data-qid="${q.id}" ${idx === section.questions.length - 1 ? 'disabled' : ''}>↓</button>
-          <button class="btn-danger-outline btn-sm" data-q-act="del" data-qid="${q.id}">Remove</button>
+          <button class="btn-danger-outline btn-sm" data-q-act="del" data-qid="${q.id}">${t('remove')}</button>
         </div>
       </div>
       ${loc(q.guidance) ? `<div class="guidance-note">${esc(loc(q.guidance))}</div>` : ''}
       <div>
-        <label class="field-label">Question</label>
-        <input class="field-input" data-q-field="question" data-qid="${q.id}" value="${esc(loc(q.question))}" />
+        <label class="field-label">${t('question')}</label>
+        <input class="field-input" data-q-field="question" data-qid="${q.id}" value="${esc(own(q.question))}" placeholder="${esc(otherLang(q.question))}" />
       </div>
       <div>
-        <label class="field-label">Quick Glance</label>
-        <textarea class="field-textarea" data-q-field="quick" data-qid="${q.id}">${esc(loc(q.quick))}</textarea>
+        <label class="field-label">${t('quick')}</label>
+        <textarea class="field-textarea" data-q-field="quick" data-qid="${q.id}" placeholder="${esc(otherLang(q.quick))}">${esc(own(q.quick))}</textarea>
       </div>
       <div>
-        <label class="field-label">Full Answer</label>
-        <textarea class="field-textarea" data-q-field="full" data-qid="${q.id}">${esc(loc(q.full))}</textarea>
+        <label class="field-label">${t('full')}</label>
+        <textarea class="field-textarea" data-q-field="full" data-qid="${q.id}" placeholder="${esc(otherLang(q.full))}">${esc(own(q.full))}</textarea>
       </div>
     </article>
   `).join('');
@@ -298,7 +335,7 @@ function renderBoardList() {
   const items = boardProfiles();
   const el = document.getElementById('boardProfilesList');
   if (!items.length) {
-    el.innerHTML = `<div class="card"><h3>Your View Board is empty</h3><p class="page-sub">Go to Profiles and use <strong>Show on View Board</strong> to add a profile.</p></div>`;
+    el.innerHTML = `<div class="card"><h3>${t('boardEmpty')}</h3><p class="page-sub">${t('boardEmptyHint')}</p></div>`;
     return;
   }
   el.innerHTML = items.map((p) => `
@@ -309,12 +346,12 @@ function renderBoardList() {
           <div class="muted-label">${esc(p.role)}${p.company ? ' · ' + esc(p.company) : ''}</div>
         </div>
         <div class="badges">
-          ${p.isStarred ? '<span class="badge starred">★ Starred</span>' : ''}
-          <span class="badge on-board">On View Board</span>
+          ${p.isStarred ? `<span class="badge starred">${t('starred')}</span>` : ''}
+          <span class="badge on-board">${t('onBoard')}</span>
         </div>
       </div>
       <div class="row-actions">
-        <button class="btn-primary btn-sm" data-open-board="${p.id}">Open Board</button>
+        <button class="btn-primary btn-sm" data-open-board="${p.id}">${t('openBoard')}</button>
       </div>
     </div>
   `).join('');
@@ -363,7 +400,7 @@ function openBoardDisplay(profileId, restoreCtx = null) {
         ${lines.length ? `<ul>${lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : `<div class="muted-label">${esc(loc(q.guidance))}</div>`}
       </button>
     `;
-  }).join('') || `<div class="card muted-label">No matching questions.</div>`;
+  }).join('') || `<div class="card muted-label">${t('noMatch')}</div>`;
 }
 
 function closeAllOverlays() {
@@ -375,24 +412,59 @@ function closeAllOverlays() {
 
 /* ---------- Events & Init ---------- */
 async function init() {
-  const [tplRes, artRes] = await Promise.all([fetch('data.json'), fetch('articles.json')]);
-  const tplJson = await tplRes.json();
-  const artJson = await artRes.json();
-  state.templates = tplJson.templates || [];
-  state.quotes = artJson.quotes || [];
-  state.articles = artJson.articles || [];
-
-  migrateToV3(state.templates);
+  try {
+    const [tplRes, artRes] = await Promise.all([fetch('data.json'), fetch('articles.json')]);
+    const tplJson = await tplRes.json();
+    const artJson = await artRes.json();
+    state.templates = tplJson.templates || [];
+    state.quotes = artJson.quotes || [];
+    state.articles = artJson.articles || [];
+    migrateToV3(state.templates);
+  } catch (err) {
+    // Stop before binding events so stored data is never overwritten.
+    console.error(err);
+    document.querySelector('.app-main').innerHTML = '<p role="alert">Không tải được dữ liệu. Dữ liệu đã lưu của bạn vẫn được giữ nguyên, hãy tải lại trang.<br>Unable to load. Your saved data is untouched; please reload.</p>';
+    return;
+  }
+  if (!state.articles[state.articleIndex]) state.articleIndex = 0;
+  if (!state.quotes[state.quoteIndex]) state.quoteIndex = 0;
+  applyStaticI18n();
   bindEvents();
   renderRead();
 }
 
+function handleQuestionAction(act, qid) {
+  const prof = state.profiles.find((p) => p.id === state.editingProfileId);
+  const section = prof?.phases.find((p) => p.id === state.editContext.phaseId)?.sections.find((s) => s.id === state.editContext.sectionId);
+  if (!section) return;
+  const list = section.questions;
+  const i = list.findIndex((q) => q.id === qid);
+  const blank = () => ({ vi: '', en: '' });
+  if (act === 'add') list.push({ id: `q-${Date.now()}`, important: false, question: blank(), guidance: blank(), quick: blank(), full: blank() });
+  else if (i < 0) return;
+  else if (act === 'star') list[i].important = !list[i].important;
+  else if (act === 'del') { if (!confirm(t('confirmRemoveQ'))) return; list.splice(i, 1); }
+  else {
+    const j = act === 'up' ? i - 1 : i + 1;
+    if (j < 0 || j >= list.length) return;
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  prof.updatedAt = new Date().toISOString();
+  writeStoreNow();
+  renderProfilesScreen();
+}
+
 function bindEvents() {
+  document.getElementById('nextArticleBtn').addEventListener('click', () => document.querySelector('.article-card').scrollIntoView());
+  document.querySelector('.brand-lockup').addEventListener('click', (e) => { e.preventDefault(); switchTab('read'); });
+  document.getElementById('addQuestionBtn').addEventListener('click', () => handleQuestionAction('add'));
+  document.getElementById('editQuestions').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-q-act]');
+    if (btn) handleQuestionAction(btn.dataset.qAct, btn.dataset.qid);
+  });
   document.querySelectorAll('[data-tab]').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
   document.getElementById('langToggle').addEventListener('click', () => {
-    state.lang = state.lang === 'vi' ? 'en' : 'vi';
-    writeStoreNow();
-    switchTab(state.activeTab);
+    toggleLanguage();
   });
 
   document.getElementById('accountBtn').addEventListener('click', () => {
@@ -472,7 +544,7 @@ function bindEvents() {
     } else if (id.pDup) {
       const copy = deepClone(prof);
       copy.id = `prof-${Date.now()}`;
-      copy.title = `${prof.title} (Copy)`;
+      copy.title = `${prof.title} (${t('copy')})`;
       copy.isOnViewBoard = false;
       copy.updatedAt = new Date().toISOString();
       state.profiles.unshift(copy);
@@ -495,7 +567,7 @@ function bindEvents() {
       const p = state.profiles.find((x) => x.id === restoreId);
       if (p) { p.deletedAt = null; p.isOnViewBoard = false; p.updatedAt = new Date().toISOString(); writeStoreNow(); renderProfilesScreen(); }
     } else if (purgeId) {
-      if (!confirm(state.lang === 'vi' ? 'Xóa vĩnh viễn profile này?' : 'Permanently delete this profile?')) return;
+      if (!confirm(t('confirmPurge'))) return;
       state.profiles = state.profiles.filter((x) => x.id !== purgeId);
       writeStoreNow(); renderProfilesScreen();
     }
@@ -592,6 +664,7 @@ function bindEvents() {
   });
   document.querySelectorAll('#viewBoard .chip[data-filter]').forEach((c) => c.addEventListener('click', () => {
     state.boardFilter = c.dataset.filter;
+    document.querySelectorAll('#viewBoard .chip').forEach((x) => x.classList.toggle('active', x === c));
     openBoardDisplay(state.boardSelectedProfileId, state.boardContext);
   }));
 

@@ -452,3 +452,54 @@ button { background: none; border: none; cursor: pointer; }
     display: none;
   }
 }
+
+/* Insights: illustrated article */
+.read-container { max-width: 1040px; }
+.quote-card, .editorial-divider { max-width: 66ch; margin-left: auto; margin-right: auto; }
+.editorial-divider { width: 48px; }
+
+/* Quote: full-width editorial band, same width as the article */
+.quote-card, .editorial-divider { max-width: none; }
+.editorial-divider { display: none; }
+.quote-card { position: relative; text-align: center; border: 0; margin-bottom: 24px; padding: 40px clamp(20px, 6vw, 72px) 24px;
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
+.quote-mark { display: block; font-family: var(--font-serif); font-size: 4rem; line-height: .6; color: var(--accent); opacity: .45; }
+.quote-card .quote-text { max-width: none; text-wrap: balance; margin: 4px 0 18px; }
+.quote-card .card-footer-row { justify-content: center; border: 0; padding: 0; }
+.quote-card .editorial-kicker { display: none; }
+
+.article-footer { justify-content: center; }
+.site-footer { text-align: center; padding: 28px 20px; border-top: 1px solid var(--hairline); font-size: .82rem; line-height: 1.8; color: var(--ink-soft); }
+.site-footer a { color: var(--accent); font-weight: 600; }
+@media (max-width: 767px) { .site-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); } }
+
+@media (min-width: 900px) { .article-image { height: auto; min-height: 0; aspect-ratio: 4 / 5; align-self: start; } }
+
+/* Article: full-bleed picture on the left (on top for narrow screens) */
+.article-card { position: relative; overflow: hidden; padding: 0; scroll-margin-top: 90px; }
+.article-image { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.article-image[hidden] { display: none; }
+.article-content { padding: 24px 22px; }
+@media (min-width: 900px) {
+  .article-card { min-height: 520px; }
+  .article-image { position: absolute; top: 0; bottom: 0; left: 0; width: 42%; height: 100%; aspect-ratio: auto; }
+  .article-content { margin-left: 42%; padding: 40px 44px; }
+  .article-image[hidden] + .article-content { margin-left: 0; }
+}
+
+/* Article typography: warm, story-like */
+.article-card { --story: #2f4a40; --story-warm: #9a5a32; }
+:root[data-theme="obsidian"] .article-card { --story: var(--accent); --story-warm: var(--accent); }
+.article-tag { color: var(--story-warm); font-size: .85rem; font-weight: 600; margin-bottom: 10px; }
+.article-card .article-title { color: var(--story); margin: 0 0 24px; text-wrap: balance; }
+.article-body { white-space: normal; font-size: 1.02rem; line-height: 1.4; color: var(--ink-soft); }
+.article-body p { white-space: pre-line; margin: 0 0 12px; }
+.article-body .article-lead { font-size: 1.18rem; font-weight: 600; line-height: 1.4; color: var(--story); border-left: 4px solid var(--story); padding-left: 20px; margin: 0 0 18px; }
+.article-body h2 { font-family: var(--font-serif); font-size: 1.45rem; line-height: 1.3; color: var(--story); margin: 20px 0 6px; }
+.article-body ul, .article-body ol { padding-left: 22px; margin: 0 0 12px; }
+.article-body li { margin-bottom: 2px; }
+.article-body li::marker { color: var(--story-warm); }
+.article-body .article-action { margin: 20px 0 0; padding: 14px 18px; border-radius: 14px; color: var(--ink); background: color-mix(in srgb, var(--story-warm) 11%, var(--surface)); }
+
+/* keep the scrollbar column on every tab so centred layout does not jump */
+html { overflow-y: scroll; }
