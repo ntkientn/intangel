@@ -4,252 +4,281 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Intangel — Prepare with purpose. Speak with confidence.</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Compact Top Header -->
   <header class="app-header">
     <div class="header-inner">
-      <div class="brand-group">
-        <div class="brand-mark" aria-hidden="true">I</div>
-        <button class="profile-trigger" id="headerProfileBtn" aria-label="Quản lý profiles">
-          <span class="profile-trigger-name" id="activeProfileTitle">Software Project Manager</span>
-          <span class="profile-trigger-sub" id="saveStatus">Đã lưu</span>
-        </button>
-      </div>
+      <a class="brand-lockup" href="#read" aria-label="intangel — Steady light for every step forward.">
+        <img
+          class="brand-mark"
+          src="asset/intangel_icon_64x64.png"
+          alt="intangel"
+          width="36"
+          height="36"
+        />
+        <span class="brand-text">
+          <span class="brand-wordmark">intangel</span>
+          <span class="brand-slogan">Steady light for every step forward.</span>
+        </span>
+      </a>
 
-      <!-- Desktop Mode Switcher -->
-      <div class="desktop-mode-switch" role="tablist" aria-label="Chế độ">
-        <button class="mode-btn" data-mode="draft" role="tab" aria-selected="false">Draft</button>
-        <button class="mode-btn active" data-mode="board" role="tab" aria-selected="true">View Board</button>
-      </div>
 
-      <div class="header-meta">
-        <span class="progress-pill" id="progressPill">0/0</span>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <button class="nav-tab active" data-tab="read" id="tabRead">Read</button>
+        <button class="nav-tab" data-tab="profiles" id="tabProfiles">Profiles</button>
+        <button class="nav-tab" data-tab="board" id="tabBoard">View Board</button>
+      </nav>
+
+      <div class="header-actions">
         <button class="lang-toggle" id="langToggle" aria-label="Switch language">VI</button>
+                <button class="account-btn account-icon-btn" id="accountBtn" aria-label="Account" title="Account">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
   <main class="app-main">
-    <!-- ==================== VIEW BOARD MODE ==================== -->
-    <section id="boardView" class="view-section active" aria-label="View Board">
-      <div class="board-toolbar">
-        <div class="search-box">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="search" id="boardSearch" placeholder="Tìm nhanh câu hỏi, từ khóa..." autocomplete="off" />
-          <kbd class="kbd-hint">/</kbd>
-        </div>
+    <!-- 1. READ (Editorial: Quote + Full Article) -->
+    <section id="viewRead" class="page-view active" aria-label="Read">
+      <div class="read-container">
+        <article class="quote-card">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <p class="quote-text" id="readQuoteText"></p>
+          <div class="card-footer-row">
+            <span class="editorial-kicker" id="readQuoteLabel">Inspiration</span>
+            <button class="pill-btn" id="nextQuoteBtn">Another Quote</button>
+          </div>
+        </article>
 
-        <div class="filter-chips" role="group" aria-label="Lọc câu hỏi">
-          <button class="chip active" data-filter="all" id="filterAll">Tất cả</button>
-          <button class="chip" data-filter="important" id="filterImportant">★ Quan trọng</button>
-          <button class="chip" data-filter="ready" id="filterReady">✓ Đã chuẩn bị</button>
-          <button class="chip" data-filter="todo" id="filterTodo">Cần bổ sung</button>
-        </div>
+        <div class="editorial-divider" aria-hidden="true"></div>
+
+        <article class="article-card">
+          <div class="article-meta" id="readArticleCounter"></div>
+          <h1 class="article-title" id="readArticleTitle"></h1>
+          <div class="article-body" id="readArticleBody"></div>
+          <div class="card-footer-row article-footer">
+            <span class="editorial-kicker" id="readArticleSource">Intangel Journal</span>
+            <button class="pill-btn pill-primary" id="nextArticleBtn">Read Another Article</button>
+          </div>
+        </article>
       </div>
-
-      <div class="phase-tabs" id="boardPhaseTabs" role="tablist" aria-label="Interview Phases"></div>
-      <div class="section-pills" id="boardSectionPills" aria-label="Interview Sections"></div>
-
-      <div class="active-context-bar" id="boardContextBar">
-        <span id="boardContextText"></span>
-        <button class="text-btn" id="clearBoardFilterBtn" hidden>Xóa lọc</button>
-      </div>
-
-      <div class="board-grid" id="boardGrid"></div>
     </section>
 
-    <!-- ==================== DRAFT MODE ==================== -->
-    <section id="draftView" class="view-section" aria-label="Draft Mode">
-      <div class="draft-layout">
-        <aside class="draft-sidebar" id="draftSidebar">
-          <div class="sidebar-head">
-            <h2 id="draftSidebarTitle">Cấu trúc phỏng vấn</h2>
-            <span class="meta-text" id="draftProfileName">Software Project Manager</span>
+    <!-- 2. PROFILES -->
+    <section id="viewProfiles" class="page-view" aria-label="Profiles">
+      <div id="profilesListScreen">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title" id="profilesHeading">Profiles</h1>
+            <p class="page-sub" id="profilesSub">Create, customize, and manage interview preparation profiles.</p>
           </div>
-          <div class="draft-nav" id="draftNav"></div>
-        </aside>
-
-        <div class="draft-editor">
-          <div class="editor-header">
-            <div>
-              <div class="meta-text" id="draftBreadcrumb"></div>
-              <h1 class="editor-section-title" id="draftSectionTitle"></h1>
-            </div>
-            <button class="btn-primary" id="addQuestionBtn">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
-              <span id="addQuestionLabel">Thêm câu hỏi</span>
-            </button>
-          </div>
-
-          <div class="draft-questions" id="draftQuestions"></div>
+          <button class="pill-btn pill-primary" id="openCreateBtn">+ New Profile</button>
         </div>
+
+        <div id="profilesList" class="stack-list"></div>
+
+        <details class="trash-box" id="trashBox">
+          <summary class="trash-summary" id="trashSummary">Trash (0)</summary>
+          <div id="trashList" class="stack-list trash-list"></div>
+        </details>
+      </div>
+
+      <div id="profileEditScreen" hidden>
+        <div class="edit-topbar">
+          <button class="pill-btn" id="editBackBtn">← Profiles</button>
+          <div class="board-topbar-actions">
+            <button class="pill-btn" id="backToBoardBtn" hidden>Back to View Board</button>
+            <button class="pill-btn pill-primary" id="showOnBoardBtn">Show on View Board</button>
+          </div>
+        </div>
+
+        <div class="edit-meta-card">
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label" for="editTitleInput" id="editTitleLabel">Profile Title</label>
+              <input class="field-input" id="editTitleInput" />
+            </div>
+            <div>
+              <label class="field-label" for="editRoleCompany" id="editRoleCompanyLabel">Role &amp; Company</label>
+              <input class="field-input" id="editRoleCompany" disabled />
+            </div>
+          </div>
+        </div>
+
+        <div class="draft-layout">
+          <aside class="draft-sidebar">
+            <div id="editNav" class="draft-nav"></div>
+          </aside>
+          <div class="draft-editor">
+            <div class="editor-header">
+              <div>
+                <div class="editorial-kicker" id="editBreadcrumb"></div>
+                <h2 class="editor-section-title" id="editSectionTitle"></h2>
+              </div>
+              <button class="pill-btn pill-primary" id="addQuestionBtn">+ Question</button>
+            </div>
+            <div id="editQuestions" class="stack-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. VIEW BOARD -->
+    <section id="viewBoard" class="page-view" aria-label="View Board">
+      <div id="boardListScreen">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title" id="boardListTitle">View Board</h1>
+            <p class="page-sub" id="boardListSub">Select a profile for live interview reference.</p>
+          </div>
+        </div>
+        <div id="boardProfilesList" class="stack-list"></div>
+      </div>
+
+      <div id="boardDisplayScreen" hidden>
+        <div class="board-topbar">
+          <button class="pill-btn" id="boardBackToListBtn">← View Board List</button>
+          <div class="board-topbar-actions">
+            <button class="pill-btn" id="boardEditBtn">Edit</button>
+            <button class="pill-btn pill-danger" id="boardRemoveBtn">Remove from View Board</button>
+          </div>
+        </div>
+
+        <h1 class="page-title" id="boardActiveTitle"></h1>
+
+        <div class="board-toolbar">
+          <div class="search-box">
+            <input type="search" id="boardSearch" placeholder="Search questions, keywords..." autocomplete="off" />
+          </div>
+          <div class="filter-chips">
+            <button class="chip active" data-filter="all" id="filterAll">All</button>
+            <button class="chip" data-filter="important" id="filterImportant">★ Important</button>
+            <button class="chip" data-filter="ready" id="filterReady">✓ Prepared</button>
+          </div>
+        </div>
+
+        <div class="phase-tabs" id="boardPhaseTabs"></div>
+        <div class="section-pills" id="boardSectionPills"></div>
+        <div class="board-grid" id="boardGrid"></div>
       </div>
     </section>
   </main>
 
-  <!-- ==================== MOBILE BOTTOM DOCK (THUMB ZONE) ==================== -->
-  <nav class="bottom-dock" aria-label="Điều hướng chính">
-    <button class="dock-btn active" data-mode="board" id="dockBoardBtn">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-      <span>Board</span>
-    </button>
-
-    <button class="dock-btn" id="dockSearchBtn">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <span id="dockSearchLabel">Tìm</span>
-    </button>
-
-    <button class="dock-btn" id="dockPhasesBtn">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
-      <span id="dockPhasesLabel">Chủ đề</span>
-    </button>
-
-    <button class="dock-btn" id="dockProfilesBtn">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg>
-      <span id="dockProfilesLabel">Profiles</span>
-    </button>
-
-    <button class="dock-btn" data-mode="draft" id="dockDraftBtn">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-      <span>Draft</span>
-    </button>
+  <nav class="bottom-dock" aria-label="Mobile navigation">
+    <button class="dock-btn active" data-tab="read" id="dockRead"><span>Read</span></button>
+    <button class="dock-btn" data-tab="profiles" id="dockProfiles"><span>Profiles</span></button>
+    <button class="dock-btn" data-tab="board" id="dockBoard"><span>View Board</span></button>
   </nav>
 
-  <!-- ==================== FULL ANSWER SHEET / DRAWER ==================== -->
+  <!-- Full Answer Sheet -->
   <div class="sheet-backdrop" id="answerBackdrop" hidden></div>
-  <aside class="answer-sheet" id="answerSheet" role="dialog" aria-modal="true" aria-labelledby="sheetQuestion" hidden>
-    <div class="sheet-handle" aria-hidden="true"></div>
+  <aside class="answer-sheet" id="answerSheet" role="dialog" aria-modal="true" hidden>
+    <div class="sheet-handle"></div>
     <div class="sheet-scroll">
-      <div class="sheet-meta-row">
-        <span class="badge-phase" id="sheetBreadcrumb"></span>
-        <span class="badge-star" id="sheetStar" hidden>★ Quan trọng</span>
-      </div>
+      <div class="editorial-kicker" id="sheetBreadcrumb"></div>
       <h2 class="sheet-title" id="sheetQuestion"></h2>
-
       <div class="sheet-block guidance-block" id="sheetGuidanceBlock" hidden>
-        <div class="block-label" id="sheetGuidanceLabel">Gợi ý cấu trúc (Template)</div>
-        <div class="sheet-guidance" id="sheetGuidance"></div>
+        <div class="block-label" id="sheetGuidanceLabel">Template Guidance</div>
+        <div id="sheetGuidance"></div>
       </div>
-
       <div class="sheet-block quick-block">
-        <div class="block-label" id="sheetQuickLabel">Quick Glance — Ý chính cá nhân</div>
-        <div class="sheet-quick" id="sheetQuick"></div>
+        <div class="block-label" id="sheetQuickLabel">Quick Glance</div>
+        <div id="sheetQuick"></div>
       </div>
-
       <div class="sheet-block full-block">
-        <div class="block-label" id="sheetFullLabel">Full Answer — Câu trả lời chi tiết</div>
-        <div class="sheet-full" id="sheetFull"></div>
+        <div class="block-label" id="sheetFullLabel">Full Answer</div>
+        <div id="sheetFull" class="pre-line"></div>
       </div>
     </div>
-
     <div class="sheet-footer">
-      <button class="btn-secondary" id="sheetEditBtn">
-        <span id="sheetEditLabel">Sửa trong Draft</span>
-      </button>
-      <button class="btn-primary" id="sheetCloseBtn">
-        <span id="sheetCloseLabel">Đóng</span>
-      </button>
+      <button class="pill-btn" id="sheetEditBtn">Edit</button>
+      <button class="pill-btn pill-primary" id="sheetCloseBtn">Close</button>
     </div>
   </aside>
 
-  <!-- ==================== PROFILE MANAGER SHEET ==================== -->
-  <div class="sheet-backdrop" id="profilesBackdrop" hidden></div>
-  <aside class="bottom-sheet tall-sheet" id="profilesSheet" role="dialog" aria-modal="true" hidden>
-    <div class="sheet-handle" aria-hidden="true"></div>
+  <!-- Create Profile Sheet -->
+  <div class="sheet-backdrop" id="createBackdrop" hidden></div>
+  <aside class="bottom-sheet" id="createSheet" role="dialog" aria-modal="true" hidden>
+    <div class="sheet-handle"></div>
     <div class="sheet-scroll">
-      <div class="sheet-head-row">
-        <h3 class="sheet-mini-title" id="profilesSheetTitle">Quản lý Profiles</h3>
-        <button class="btn-primary btn-sm" id="openCreateProfileBtn">+ Tạo profile</button>
-      </div>
-      <div id="profilesList" class="profiles-list"></div>
-    </div>
-    <div class="sheet-footer">
-      <button class="btn-secondary full-width" id="profilesCloseBtn">Đóng</button>
-    </div>
-  </aside>
-
-  <!-- ==================== CREATE / EDIT PROFILE SHEET ==================== -->
-  <div class="sheet-backdrop" id="createProfileBackdrop" hidden></div>
-  <aside class="bottom-sheet tall-sheet" id="createProfileSheet" role="dialog" aria-modal="true" hidden>
-    <div class="sheet-handle" aria-hidden="true"></div>
-    <div class="sheet-scroll">
-      <h3 class="sheet-mini-title" id="createProfileTitle">Tạo Profile mới</h3>
-      <p class="meta-text" id="createProfileSubtitle">Chỉ cần nhập Role &amp; Company — Intangel tự gán template sẵn dùng.</p>
-
+      <h3 class="sheet-title" id="createSheetTitle">Create Profile</h3>
       <div class="form-stack">
         <div>
-          <label class="field-label" for="inputRole" id="labelRole">Vị trí (Role) *</label>
-          <input class="field-input" id="inputRole" placeholder="VD: Software Project Manager" />
+          <label class="field-label" for="createRole">Role *</label>
+          <input class="field-input" id="createRole" placeholder="Software Project Manager" />
         </div>
-
         <div>
-          <label class="field-label" for="inputCompany" id="labelCompany">Công ty (Company) *</label>
-          <input class="field-input" id="inputCompany" placeholder="VD: ABC Company" />
+          <label class="field-label" for="createCompany">Company *</label>
+          <input class="field-input" id="createCompany" placeholder="ABC Company" />
         </div>
-
         <div>
-          <label class="field-label" for="inputTitle" id="labelTitle">Tên Profile (tự động gợi ý, sửa được)</label>
-          <input class="field-input" id="inputTitle" placeholder="Software Project Manager – ABC Company" />
+          <label class="field-label" for="createTitle">Profile Title</label>
+          <input class="field-input" id="createTitle" />
         </div>
-
         <div>
-          <label class="field-label" for="inputJD" id="labelJD">Job Description / Ghi chú (tùy chọn)</label>
-          <textarea class="field-textarea" id="inputJD" placeholder="Dán JD nếu bạn đã có..."></textarea>
-        </div>
-
-        <div class="template-rec-box" id="templateRecBox">
-          <div class="block-label" id="templateRecLabel">Template được gợi ý</div>
-          <div id="templateRecContent"></div>
+          <label class="field-label" for="createTemplate">Template</label>
+          <select class="field-input" id="createTemplate"></select>
         </div>
       </div>
     </div>
     <div class="sheet-footer">
-      <button class="btn-secondary" id="cancelCreateProfileBtn">Hủy</button>
-      <button class="btn-primary" id="confirmCreateProfileBtn">Tạo &amp; Bắt đầu</button>
+      <button class="pill-btn" id="cancelCreateBtn">Cancel</button>
+      <button class="pill-btn pill-primary" id="confirmCreateBtn">Create</button>
     </div>
   </aside>
 
-  <!-- ==================== MOBILE SEARCH & FILTER SHEET ==================== -->
-  <div class="sheet-backdrop" id="searchBackdrop" hidden></div>
-  <aside class="bottom-sheet" id="searchSheet" role="dialog" aria-modal="true" hidden>
-    <div class="sheet-handle" aria-hidden="true"></div>
-    <div class="sheet-body">
-      <h3 class="sheet-mini-title" id="searchSheetTitle">Tìm nhanh &amp; Lọc</h3>
-      <div class="search-box sheet-search-box">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" id="mobileSearchInput" placeholder="Gõ từ khóa (VD: delay, scope, risk...)" autocomplete="off" />
-      </div>
-      <div class="filter-chips mobile-filter-chips" id="mobileFilterChips">
-        <button class="chip active" data-filter="all">Tất cả</button>
-        <button class="chip" data-filter="important">★ Quan trọng</button>
-        <button class="chip" data-filter="ready">✓ Đã chuẩn bị</button>
-        <button class="chip" data-filter="todo">Cần bổ sung</button>
+  <!-- Account Drawer -->
+  <div class="sheet-backdrop" id="accountBackdrop" hidden></div>
+    <aside class="side-drawer" id="accountDrawer" role="dialog" aria-modal="true" hidden>
+    <div>
+      <h3 class="sheet-title">Account</h3>
+      <p class="page-sub">Local MVP mode. Your profiles and edits stay in this browser (<code>localStorage</code>).</p>
+
+      <div class="theme-picker">
+        <div class="block-label" id="themePickerLabel">Appearance</div>
+                <div class="theme-options" role="radiogroup" aria-label="Color theme">
+          <button class="theme-option" data-theme-choice="slate">
+            <span class="theme-swatch" style="background: linear-gradient(135deg, #f5f6f8 50%, #254edb 50%);"></span>
+            <span>Slate Ink</span>
+          </button>
+          <button class="theme-option" data-theme-choice="espresso">
+            <span class="theme-swatch" style="background: linear-gradient(135deg, #f6f3ee 50%, #b4532a 50%);"></span>
+            <span>Espresso &amp; Sand</span>
+          </button>
+          <button class="theme-option" data-theme-choice="nordic">
+            <span class="theme-swatch" style="background: linear-gradient(135deg, #f4f6f9 50%, #0f766e 50%);"></span>
+            <span>Crisp Nordic</span>
+          </button>
+          <button class="theme-option" data-theme-choice="obsidian">
+            <span class="theme-swatch" style="background: linear-gradient(135deg, #141518 50%, #d4a857 50%);"></span>
+            <span>Obsidian &amp; Champagne</span>
+          </button>
+          <button class="theme-option" data-theme-choice="swiss">
+            <span class="theme-swatch" style="background: linear-gradient(135deg, #faf9f6 50%, #1e3a8a 50%);"></span>
+            <span>Atelier Ivory &amp; Cobalt</span>
+          </button>
+          <button class="theme-option" data-theme-choice="plum">
+            <span class="theme-swatch" style="background: linear-gradient(135deg, #f4f5f7 50%, #6d3b6e 50%);"></span>
+            <span>Botanical Mist &amp; Plum</span>
+          </button>
+        </div>
+
       </div>
     </div>
     <div class="sheet-footer">
-      <button class="btn-secondary" id="mobileSearchReset">Đặt lại</button>
-      <button class="btn-primary" id="mobileSearchDone">Xem kết quả</button>
+      <button class="pill-btn pill-primary full-width" id="closeAccountBtn">Close</button>
     </div>
   </aside>
 
-  <!-- ==================== MOBILE PHASE/SECTION PICKER SHEET ==================== -->
-  <div class="sheet-backdrop" id="navBackdrop" hidden></div>
-  <aside class="bottom-sheet nav-sheet" id="navSheet" role="dialog" aria-modal="true" hidden>
-    <div class="sheet-handle" aria-hidden="true"></div>
-    <div class="sheet-scroll">
-      <h3 class="sheet-mini-title" id="navSheetTitle">Chọn Phase &amp; Section</h3>
-      <div id="mobileNavList" class="mobile-nav-list"></div>
-    </div>
-    <div class="sheet-footer">
-      <button class="btn-primary full-width" id="navSheetClose">Đóng</button>
-    </div>
-  </aside>
 
   <script src="app.js"></script>
 </body>
