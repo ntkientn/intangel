@@ -110,6 +110,7 @@ function normalizeProfile(raw, tpl) {
     role: raw.role || 'Software Project Manager',
     company: raw.company || '',
     templateId: raw.templateId || (tpl ? tpl.id : null),
+    templateVersion: raw.templateVersion,
     isOnViewBoard: Boolean(raw.isOnViewBoard),
     isStarred: Boolean(raw.isStarred),
     deletedAt: raw.deletedAt || null,
@@ -120,7 +121,9 @@ function normalizeProfile(raw, tpl) {
   };
 }
 
-function migrateToV3(templates) {
+function migrateToV3(list) {
+  const legacy = list.find((x) => x.id === 'tpl-spm-v1') || list[0];
+  const templates = [legacy];
   const v3 = localStorage.getItem(STORAGE_V3);
   if (v3) {
     const parsed = JSON.parse(v3);
@@ -474,10 +477,9 @@ function closeAllOverlays() {
 /* ---------- Events & Init ---------- */
 async function init() {
   try {
-    const [tplRes, artRes] = await Promise.all([fetch('data.json'), fetch('articles.json')]);
-    const tplJson = await tplRes.json();
+    const [templates, artRes] = await Promise.all([loadTemplates(), fetch('articles.json')]);
     const artJson = await artRes.json();
-    state.templates = tplJson.templates || [];
+    state.templates = templates;
     state.quotes = artJson.quotes || [];
     state.articles = artJson.articles || [];
     migrateToV3(state.templates);
@@ -518,6 +520,7 @@ function handleQuestionAction(act, qid, tag) {
 }
 
 function bindEvents() {
+  document.getElementById('createTemplate').addEventListener('change', renderTemplatePreview);
   document.getElementById('nextArticleBtn').addEventListener('click', () => document.querySelector('.article-card').scrollIntoView());
   document.querySelector('.brand-lockup').addEventListener('click', (e) => { e.preventDefault(); switchTab('read'); });
   document.getElementById('addQuestionBtn').addEventListener('click', () => handleQuestionAction('add'));
@@ -556,7 +559,8 @@ function bindEvents() {
   document.getElementById('openCreateBtn').addEventListener('click', () => {
     closeAllOverlays();
     const sel = document.getElementById('createTemplate');
-    sel.innerHTML = state.templates.map((t) => `<option value="${t.id}">${esc(loc(t.name))}</option>`).join('');
+    sel.innerHTML = state.templates.map((x) => `<option value="${esc(x.file)}">${esc(templateLabel(x))}</option>`).join('');
+    renderTemplatePreview();
     document.getElementById('createRole').value = 'Software Project Manager';
     document.getElementById('createCompany').value = '';
     document.getElementById('createTitle').value = 'Software Project Manager';
@@ -577,10 +581,10 @@ function bindEvents() {
     const role = document.getElementById('createRole').value.trim();
     const company = document.getElementById('createCompany').value.trim();
     if (!role || !company) return;
-    const tpl = state.templates.find((t) => t.id === document.getElementById('createTemplate').value) || state.templates[0];
+    const tpl = state.templates.find((t) => t.file === document.getElementById('createTemplate').value) || state.templates[0];
     const prof = normalizeProfile({
       title: document.getElementById('createTitle').value.trim() || `${role} – ${company}`,
-      role, company, templateId: tpl.id,
+      role, company, templateId: tpl.id, templateVersion: tpl.version,
       isOnViewBoard: false, isStarred: false, deletedAt: null,
       phases: deepClone(tpl.phases)
     }, tpl);

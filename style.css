@@ -603,3 +603,10 @@ html { overflow-y: scroll; }
   .board-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .board-nav { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow-y: auto; padding-right: 4px; }
 }
+
+/* template structure preview */
+.template-preview { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--hairline); border-radius: 14px; background: var(--subtle); font-size: .86rem; }
+.preview-total { font-weight: 700; }
+.preview-phase { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; font-weight: 700; color: var(--accent); }
+.template-preview ul { list-style: none; padding: 0; margin: 4px 0 0; }
+.template-preview li { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; border-bottom: 1px solid var(--hairline); }
