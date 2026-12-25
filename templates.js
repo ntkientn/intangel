@@ -22,11 +22,19 @@ const templateLabel = (tpl) => `${loc(tpl.name)}${tpl.version ? ` · v${tpl.vers
 function renderTemplatePreview() {
   const file = document.getElementById('createTemplate').value;
   const tpl = state.templates.find((x) => x.file === file) || state.templates[0];
+  document.getElementById('templatePreview').innerHTML = structureHtml(tpl.phases, tpl.version);
+}
+
+function structureHtml(phases, version, clickable = false) {
   const count = (sections) => sections.reduce((sum, s) => sum + s.questions.length, 0);
-  const groups = tpl.phases.flatMap((p) => p.sections);
-  document.getElementById('templatePreview').innerHTML = `
-    <p class="preview-total">${tpl.version ? `v${esc(tpl.version)} · ` : ''}${tpl.phases.length} phases · ${groups.length} ${t('groupCount')} · ${count(groups)} ${t('questions')}</p>
-    ${tpl.phases.map((p) => `
+  const groups = phases.flatMap((p) => p.sections);
+  const row = (p, s) => {
+    const inner = `<span>${esc(loc(s.title))}</span><b>${s.questions.length}</b>`;
+    return clickable ? `<li><button class="preview-go" data-go-p="${p.id}" data-go-s="${s.id}">${inner}</button></li>` : `<li>${inner}</li>`;
+  };
+  return `
+    <p class="preview-total">${version ? `v${esc(version)} · ` : ''}${phases.length} phases · ${groups.length} ${t('groupCount')} · ${count(groups)} ${t('questions')}</p>
+    ${phases.map((p) => `
       <div class="preview-phase"><span>${esc(loc(p.title))}</span><span>${p.sections.length} ${t('groupCount')} · ${count(p.sections)} ${t('questions')}</span></div>
-      <ul>${p.sections.map((s) => `<li><span>${esc(loc(s.title))}</span><b>${s.questions.length}</b></li>`).join('')}</ul>`).join('')}`;
+      <ul>${p.sections.map((s) => row(p, s)).join('')}</ul>`).join('')}`;
 }

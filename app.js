@@ -276,10 +276,10 @@ function renderProfilesScreen() {
   }
 
   const list = document.getElementById('profilesList');
-  list.innerHTML = activeProfiles().map(profileCard).join('') || `<div class="card muted-label">${t('noProfiles')}</div>`;
+  list.innerHTML = activeProfiles().map((p) => profileCard(p)).join('') || `<div class="card muted-label">${t('noProfiles')}</div>`;
 
   const trash = trashedProfiles();
-  document.getElementById('trashSummary').textContent = `${t('trash')} (${trash.length})`;
+  document.getElementById('trashSummary').innerHTML = `${ICONS.del}<span>${t('trash')} (${trash.length})</span><small>${t('tapToView')}</small>`;
   document.getElementById('trashList').innerHTML = trash.map((p) => `
     <div class="card profile-row">
       <div><strong>${esc(p.title)}</strong> <span class="muted-label">(${esc(p.role)})</span></div>
@@ -291,12 +291,80 @@ function renderProfilesScreen() {
   `).join('') || `<div class="muted-label">${t('trashEmpty')}</div>`;
 }
 
+function openDialog(html) {
+  const d = document.createElement('dialog');
+  d.className = 'app-dialog';
+  d.innerHTML = `${html}<button class="btn-secondary dialog-close" data-close>${t('close')}</button>`;
+  d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+  d.addEventListener('close', () => d.remove());
+  document.body.append(d);
+  d.showModal();
+  return d;
+}
+
+// Preview a profile's real structure; tapping a group jumps to it.
+function previewProfile(prof, fromBoard) {
+  const d = openDialog(`<h3 class="sheet-title">${esc(prof.title)}</h3><div class="template-preview">${structureHtml(prof.phases, prof.templateVersion, true)}</div>`);
+  d.addEventListener('click', (e) => {
+    const go = e.target.closest('[data-go-s]');
+    if (!go) return;
+    const context = { phaseId: go.dataset.goP, sectionId: go.dataset.goS, questionId: null };
+    d.close();
+    if (fromBoard) return openBoardDisplay(prof.id, context);
+    state.editingProfileId = prof.id;
+    state.editContext = context;
+    state.returnedFromEdit = false;
+    renderProfilesScreen();
+  });
+}
+
+function confirmPurge(prof) {
+  const items = prof.phases.reduce((n, p) => n + p.sections.reduce((m, s) => m + s.questions.length, 0), 0);
+  const d = openDialog(`<h3 class="sheet-title">${esc(prof.title)}</h3><p>${items} ${t('questions')}</p><p>${t('purgeWarn')}</p>
+    <input class="field-input" data-word autocomplete="off" aria-label="${t('purgeWord')}" />
+    <button class="btn-danger-outline" data-purge disabled>${t('purge')}</button>`);
+  const plain = (v) => v.trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  d.querySelector('[data-word]').addEventListener('input', (e) => { d.querySelector('[data-purge]').disabled = plain(e.target.value) !== t('purgeWord'); });
+  d.querySelector('[data-purge]').addEventListener('click', () => {
+    state.profiles = state.profiles.filter((x) => x.id !== prof.id);
+    d.close(); writeStoreNow(); renderProfilesScreen();
+  });
+}
+
 const ICONS = {
+  eye: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
   dup: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg>',
   del: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13"/></svg>'
 };
 
-function profileCard(p) {
+function boardCard(p) {
+  const total = p.phases.reduce((n, ph) => n + ph.sections.reduce((m, s) => m + s.questions.length, 0), 0);
+  const starLabel = t(p.isStarred ? 'unstar' : 'star');
+  return `
+    <article class="card profile-card board-card ${p.isStarred ? 'is-starred' : ''}" data-open-board="${p.id}" role="button" tabindex="0">
+      <div class="profile-card-head">
+        <h3>${esc(p.title)}</h3>
+        <button class="star-btn" data-p-star="${p.id}" aria-pressed="${p.isStarred}" aria-label="${starLabel}" title="${starLabel}">${p.isStarred ? '★' : '☆'}</button>
+      </div>
+      <p class="profile-role">${esc(p.role)}${p.company ? ' · ' + esc(p.company) : ''}</p>
+      <p class="profile-meta">${total} ${t('questions')}</p>
+      <div class="card-actions">
+        <button class="icon-btn" data-p-preview="${p.id}" aria-label="${t('preview')}" title="${t('preview')}">${ICONS.eye}</button>
+        <button class="icon-btn danger" data-p-board="${p.id}" aria-label="${t('removeBoard')}" title="${t('removeBoard')}">✕</button>
+      </div>
+    </article>`;
+}
+
+function confirmUnboard(prof) {
+  const d = openDialog(`<h3 class="sheet-title">${esc(prof.title)}</h3><p>${t('confirmUnboard')}</p><button class="btn-danger-outline" data-unboard>${t('removeBoard')}</button>`);
+  d.querySelector('[data-unboard]').addEventListener('click', () => {
+    prof.isOnViewBoard = false;
+    prof.updatedAt = new Date().toISOString();
+    d.close(); writeStoreNow(); renderBoardList();
+  });
+}
+
+function profileCard(p, onBoard = false) {
   const questions = p.phases.flatMap((ph) => ph.sections.flatMap((sec) => sec.questions));
   const date = p.updatedAt ? new Date(p.updatedAt).toLocaleDateString(state.lang === 'vi' ? 'vi-VN' : 'en-GB') : '';
   const starLabel = t(p.isStarred ? 'unstar' : 'star');
@@ -310,11 +378,12 @@ function profileCard(p) {
       <p class="profile-role">${esc(p.role)}${p.company ? ' · ' + esc(p.company) : ''}</p>
       <p class="profile-meta">${questions.length} ${t('questions')}${date ? `<br>${t('updated')} ${date}` : ''}</p>
       <div class="card-actions">
-        <button class="btn-primary btn-sm" data-p-edit="${p.id}">${t('edit')}</button>
+        ${onBoard ? `<button class="btn-primary btn-sm" data-open-board="${p.id}">${t('openBoard')}</button>` : `<button class="btn-primary btn-sm" data-p-edit="${p.id}">${t('edit')}</button>`}
         <button class="btn-secondary btn-sm" data-p-board="${p.id}">${t(p.isOnViewBoard ? 'removeBoard' : 'showBoard')}</button>
         <span class="icon-group">
-          <button class="icon-btn" data-p-dup="${p.id}" aria-label="${t('duplicate')}" title="${t('duplicate')}">${ICONS.dup}</button>
-          <button class="icon-btn danger" data-p-del="${p.id}" aria-label="${t('del')}" title="${t('del')}">${ICONS.del}</button>
+          <button class="icon-btn" data-p-preview="${p.id}" aria-label="${t('preview')}" title="${t('preview')}">${ICONS.eye}</button>
+          ${onBoard ? '' : `<button class="icon-btn" data-p-dup="${p.id}" aria-label="${t('duplicate')}" title="${t('duplicate')}">${ICONS.dup}</button>
+          <button class="icon-btn danger" data-p-del="${p.id}" aria-label="${t('del')}" title="${t('del')}">${ICONS.del}</button>`}
         </span>
       </div>
     </article>`;
@@ -377,27 +446,12 @@ function renderBoardList() {
   document.getElementById('boardDisplayScreen').hidden = true;
   const items = boardProfiles();
   const el = document.getElementById('boardProfilesList');
+  document.getElementById('boardCount').textContent = `${state.profiles.filter((p) => p.isOnViewBoard && !p.deletedAt).length} ${t('profileCount')}`;
   if (!items.length) {
     el.innerHTML = `<div class="card"><h3>${t('boardEmpty')}</h3><p class="page-sub">${t('boardEmptyHint')}</p></div>`;
     return;
   }
-  el.innerHTML = items.map((p) => `
-    <div class="card profile-row">
-      <div class="profile-row-top">
-        <div>
-          <h3>${esc(p.title)}</h3>
-          <div class="muted-label">${esc(p.role)}${p.company ? ' · ' + esc(p.company) : ''}</div>
-        </div>
-        <div class="badges">
-          ${p.isStarred ? `<span class="badge starred">${t('starred')}</span>` : ''}
-          <span class="badge on-board">${t('onBoard')}</span>
-        </div>
-      </div>
-      <div class="row-actions">
-        <button class="btn-primary btn-sm" data-open-board="${p.id}">${t('openBoard')}</button>
-      </div>
-    </div>
-  `).join('');
+  el.innerHTML = items.map(boardCard).join('');
 }
 
 function openBoardDisplay(profileId, restoreCtx = null) {
@@ -596,9 +650,10 @@ function bindEvents() {
 
   // Profile list & Trash actions
   document.getElementById('profilesList').addEventListener('click', (e) => {
-    const id = e.target.closest('[data-p-edit],[data-p-star],[data-p-dup],[data-p-board],[data-p-del]')?.dataset;
-    const prof = state.profiles.find((p) => p.id === (id?.pEdit || id?.pStar || id?.pDup || id?.pBoard || id?.pDel));
+    const id = e.target.closest('[data-p-edit],[data-p-star],[data-p-dup],[data-p-board],[data-p-del],[data-p-preview]')?.dataset;
+    const prof = state.profiles.find((p) => p.id === (id?.pEdit || id?.pStar || id?.pDup || id?.pBoard || id?.pDel || id?.pPreview));
     if (!prof) return;
+    if (id.pPreview) return previewProfile(prof, false);
     if (id.pEdit) {
       state.editingProfileId = prof.id;
       state.editContext = { phaseId: prof.phases[0].id, sectionId: prof.phases[0].sections[0].id, questionId: null };
@@ -634,9 +689,8 @@ function bindEvents() {
       const p = state.profiles.find((x) => x.id === restoreId);
       if (p) { p.deletedAt = null; p.isOnViewBoard = false; p.updatedAt = new Date().toISOString(); writeStoreNow(); renderProfilesScreen(); }
     } else if (purgeId) {
-      if (!confirm(t('confirmPurge'))) return;
-      state.profiles = state.profiles.filter((x) => x.id !== purgeId);
-      writeStoreNow(); renderProfilesScreen();
+      const p = state.profiles.find((x) => x.id === purgeId);
+      if (p) confirmPurge(p);
     }
   });
 
@@ -711,9 +765,19 @@ function bindEvents() {
   });
 
   // Board List -> Board Display -> Edit (context preserved)
+  document.getElementById('boardProfilesList').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target.matches('[data-open-board]')) openBoardDisplay(e.target.dataset.openBoard);
+  });
   document.getElementById('boardProfilesList').addEventListener('click', (e) => {
-    const id = e.target.closest('[data-open-board]')?.dataset.openBoard;
-    if (id) openBoardDisplay(id);
+    const data = e.target.closest('[data-open-board],[data-p-star],[data-p-board],[data-p-preview]')?.dataset;
+    const prof = state.profiles.find((p) => p.id === (data?.openBoard || data?.pStar || data?.pBoard || data?.pPreview));
+    if (!prof) return;
+    if (data.openBoard) return openBoardDisplay(prof.id);
+    if (data.pPreview) return previewProfile(prof, true);
+    if (data.pBoard) return confirmUnboard(prof);
+    prof.isStarred = !prof.isStarred;
+    prof.updatedAt = new Date().toISOString();
+    writeStoreNow(); renderBoardList();
   });
   document.getElementById('boardBackToListBtn').addEventListener('click', renderBoardList);
   document.getElementById('boardRemoveBtn').addEventListener('click', () => {
