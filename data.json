@@ -1,279 +1,3007 @@
 {
-  "templates": [
+ "templates": [
+  {
+   "id": "tpl-spm-v1",
+   "name": {
+    "vi": "Software PM — Competency & Business Interview",
+    "en": "Software PM — Competency & Business Interview"
+   },
+   "roleKeywords": [
+    "project manager",
+    "software pm",
+    "pm",
+    "delivery manager",
+    "scrum master"
+   ],
+   "description": {
+    "vi": "3 giai đoạn · 23 nhóm · 117 mục",
+    "en": "3 phases · 23 groups · 117 items"
+   },
+   "phases": [
     {
-      "id": "tpl-spm",
-      "name": {
-        "vi": "Software Project Manager Template",
-        "en": "Software Project Manager Template"
-      },
-      "roleKeywords": ["project manager", "software pm", "pm", "delivery manager", "scrum master"],
-      "description": {
-        "vi": "Bộ khung 3 Phases · 12 Sections dùng sẵn cho phỏng vấn Software Project Manager.",
-        "en": "Ready-to-use 3 Phases · 12 Sections framework for Software Project Manager interviews."
-      },
-      "phases": [
+     "id": "pre",
+     "title": {
+      "vi": "Trước phỏng vấn",
+      "en": "Before Interview"
+     },
+     "short": {
+      "vi": "1. Trước",
+      "en": "1. Before"
+     },
+     "sections": [
+      {
+       "id": "pre-01",
+       "title": {
+        "vi": "Tìm hiểu công ty",
+        "en": "Company Research"
+       },
+       "questions": [
         {
-          "id": "p1",
-          "title": { "vi": "Phase 1 · Khởi đầu & Nền tảng", "en": "Phase 1 · Foundation & Opening" },
-          "short": { "vi": "1. Khởi đầu", "en": "1. Opening" },
-          "sections": [
-            {
-              "id": "s1",
-              "title": { "vi": "Giới thiệu bản thân", "en": "Self Introduction" },
-              "questions": [
-                {
-                  "id": "q1-1",
-                  "important": true,
-                  "question": {
-                    "vi": "Hãy giới thiệu ngắn gọn về bản thân và kinh nghiệm của bạn?",
-                    "en": "Tell me about yourself and your PM experience."
-                  },
-                  "guidance": {
-                    "vi": "Gợi ý cấu trúc Present – Past – Future: vai trò hiện tại → kinh nghiệm nổi bật phù hợp JD → định hướng đóng góp.",
-                    "en": "Use Present – Past – Future: current role → relevant past delivery → how you'll contribute here."
-                  },
-                  "quick": { "vi": "", "en": "" },
-                  "full": { "vi": "", "en": "" }
-                }
-              ]
-            },
-            {
-              "id": "s2",
-              "title": { "vi": "Động lực & Mức độ phù hợp", "en": "Motivation & Fit" },
-              "questions": [
-                {
-                  "id": "q2-1",
-                  "important": false,
-                  "question": {
-                    "vi": "Tại sao bạn ứng tuyển vị trí Project Manager tại công ty?",
-                    "en": "Why are you interested in this PM role?"
-                  },
-                  "guidance": {
-                    "vi": "Kết nối 2 điểm mạnh của bạn với bài toán thực tế của công ty/dự án.",
-                    "en": "Connect two of your strengths directly to the company's delivery context."
-                  },
-                  "quick": { "vi": "", "en": "" },
-                  "full": { "vi": "", "en": "" }
-                }
-              ]
-            },
-            {
-              "id": "s3",
-              "title": { "vi": "Phương pháp luận (Agile/Waterfall/Hybrid)", "en": "Methodologies" },
-              "questions": [
-                {
-                  "id": "q3-1",
-                  "important": true,
-                  "question": {
-                    "vi": "Bạn chọn Agile, Waterfall hay Hybrid cho dự án như thế nào?",
-                    "en": "How do you choose between Agile, Waterfall, and Hybrid?"
-                  },
-                  "guidance": {
-                    "vi": "So sánh dựa trên mức độ rõ ràng của yêu cầu, mô hình hợp đồng (Fixed-Price vs T&M) và rủi ro thay đổi.",
-                    "en": "Frame your choice by requirement clarity, contract model (Fixed-Price vs T&M), and change frequency."
-                  },
-                  "quick": { "vi": "", "en": "" },
-                  "full": { "vi": "", "en": "" }
-                }
-              ]
-            },
-            {
-              "id": "s4",
-              "title": { "vi": "Lập kế hoạch & Ước lượng", "en": "Planning & Estimation" },
-              "questions": [
-                {
-                  "id": "q4-1",
-                  "important": false,
-                  "question": {
-                    "vi": "Bạn ước lượng thời gian và nguồn lực cho dự án mới như thế nào?",
-                    "en": "How do you estimate timeline and effort for a new project?"
-                  },
-                  "guidance": {
-                    "vi": "Đề cập cách chia WBS/Epic cùng Tech Lead & QA, kỹ thuật ước lượng (PERT/Planning Poker) và buffer rủi ro.",
-                    "en": "Cover WBS breakdown with Tech Lead & QA, estimation method (PERT/Poker), and contingency buffers."
-                  },
-                  "quick": { "vi": "", "en": "" },
-                  "full": { "vi": "", "en": "" }
-                }
-              ]
-            }
-          ]
+         "id": "pre-01-01",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Tổng hợp bức tranh tổng quan dựa trên dữ kiện: lịch sử, quy mô, địa điểm, ban lãnh đạo và bối cảnh kinh doanh hiện tại.",
+          "en": "Build a fact-based overview of the company, its history, size, locations, leadership, and current business context."
+         },
+         "full": {
+          "vi": "Sử dụng nguồn đáng tin cậy như website công ty, báo cáo thường niên và tin tức uy tín. Chỉ ghi nhận thông tin liên quan đến vị trí; phân biệt dữ kiện đã xác minh với giả định.",
+          "en": "Use reliable sources such as the company website, annual reports, and credible news. Capture only facts relevant to the role; distinguish verified information from assumptions."
+         },
+         "question": {
+          "vi": "Tổng quan công ty",
+          "en": "Company Overview"
+         },
+         "v": 4,
+         "tags": [
+          "Research"
+         ]
         },
         {
-          "id": "p2",
-          "title": { "vi": "Phase 2 · Thực thi & Xử lý tình huống", "en": "Phase 2 · Execution & Challenges" },
-          "short": { "vi": "2. Thực thi", "en": "2. Execution" },
-          "sections": [
-            {
-              "id": "s5",
-              "title": { "vi": "Quản lý tiến độ & Dự án trễ", "en": "Schedule & Delays" },
-              "questions": [
-                {
-                  "id": "q5-1",
-                  "important": true,
-                  "question": {
-                    "vi": "Bạn xử lý thế nào khi dự án bị trễ tiến độ?",
-                    "en": "How do you handle a delayed project?"
-                  },
-                  "guidance": {
-                    "vi": "Đi theo 4 bước: Tìm root cause → Kiểm tra critical path → Đề xuất 2–3 phương án trade-off → Báo cáo minh bạch sớm.",
-                    "en": "4-step flow: diagnose root cause → review critical path → present 2–3 trade-off options → communicate early."
-                  },
-                  "quick": { "vi": "", "en": "" },
-                  "full": { "vi": "", "en": "" }
-                }
-              ]
-            },
-            {
-              "id": "s6",
-              "title": { "vi": "Kiểm soát Scope Creep", "en": "Scope Creep Control" },
-              "questions": [
-                {
-                  "id": "q6-1",
-                  "important": true,
-                  "question": {
-                    "vi": "Khách hàng liên tục thêm yêu cầu giữa chừng, bạn xử lý ra sao?",
-                    "en": "How do you handle constant scope changes from clients?"
-                  },
-                  "guidance": {
-                    "vi": "Nhấn mạnh việc đánh giá tác động (time/cost/risk), đề xuất swap scope hoặc Change Request thay vì từ chối cứng.",
-                    "en": "Focus on impact assessment (time/cost/risk), scope swap options, or formal Change Requests."
-                  },
-                  "quick": { "vi": "", "en": "" },
-                  "full": { "vi": "", "en": "" }
-                }
-              ]
-            },
-            {
-              "id": "s7",
-              "title": { "vi": "Quản lý rủi ro & Vấn đề", "en": "Risk & Issue Management" },
-              "questions": [
-                {
-                  "id": "q7-1",
-                  "important": false,
-                  "question": {
-                    "vi": "Bạn quản lý rủi ro dự án như thế nào để tránh khủng hoảng phút chót?",
-                    "en": "How do you manage project risks proactively?"
-                  },
-                  "guidance": {
-                    "vi": "Nêu tần suất rà soát Risk Register, ưu tiên top rủi ro xác suất × tác động cao và người phụ trách (owner).",
-                    "en": "Explain Risk Register cadence, high probability × impact prioritization, and mitigation owners."
-                  },
-                  "quick": { "vi": "", "en": "" },
-                  "full": { "vi": "", "en": "" }
-                }
-              ]
-            },
-            {
-              "id": "s8",
-              "title": { "vi": "Chất lượng & Kiểm thử (QA/QC)", "en": "Quality & Testing" },
-              "questions": [
-                {
-                  "id": "q8-1",
-                  "important": false,
-                  "question": {
-                    "vi": "Bạn đảm bảo chất lượng sản phẩm thế nào khi deadline gấp?",
-                    "en": "How do you protect product quality under tight deadlines?"
-                  },
-                  "guidance": {
-                    "vi": "Nêu Definition of Done, ưu tiên kiểm thử luồng chính và nguyên tắc thương lượng scope thay vì bỏ QA.",
-                    "en": "Mention Definition of Done, critical-flow testing, and negotiating scope rather than cutting QA."
-                  },
-                  "quick": { "vi": "", "en": "" },
-                  "full": { "vi": "", "en": "" }
-                }
-              ]
-            }
-          ]
+         "id": "pre-01-02",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Tìm hiểu sản phẩm, dịch vụ chính, khách hàng và vấn đề mà công ty giải quyết.",
+          "en": "Understand the company's key products, services, customers, and the problems they solve."
+         },
+         "full": {
+          "vi": "Xác định giải pháp chính, người dùng mục tiêu, giá trị mang lại, điểm khác biệt và mức độ trưởng thành của sản phẩm. Với vị trí Software PM, lưu ý vai trò của công nghệ trong các giải pháp đó.",
+          "en": "Identify major offerings, target users, value propositions, differentiators, and product maturity. For a software PM role, note how technology supports these offerings."
+         },
+         "question": {
+          "vi": "Sản phẩm & dịch vụ",
+          "en": "Products & Services"
+         },
+         "v": 4,
+         "tags": [
+          "Research"
+         ]
         },
         {
-          "id": "p3",
-          "title": { "vi": "Phase 3 · Lãnh đạo, Stakeholder & Kết thúc", "en": "Phase 3 · Leadership & Closing" },
-          "short": { "vi": "3. Stakeholder", "en": "3. Closing" },
-          "sections": [
-            {
-              "id": "s9",
-              "title": { "vi": "Giao tiếp Stakeholder khó tính", "en": "Difficult Stakeholders" },
-              "questions": [
-                {
-                  "id": "q9-1",
-                  "important": true,
-                  "question": {
-                    "vi": "Bạn xoa dịu khách hàng đang không hài lòng như thế nào?",
-                    "en": "How do you de-escalate an unhappy client?"
-                  },
-                  "guidance": {
-                    "vi": "Lắng nghe không phòng thủ → bám sát dữ liệu thực tế → đưa kế hoạch khắc phục kèm mốc thời gian cụ thể.",
-                    "en": "Listen non-defensively → align on facts → propose a dated recovery plan."
-                  },
-                  "quick": { "vi": "", "en": "" },
-                  "full": { "vi": "", "en": "" }
-                }
-              ]
-            },
-            {
-              "id": "s10",
-              "title": { "vi": "Quản lý đội ngũ & Xung đột", "en": "Team & Conflict" },
-              "questions": [
-                {
-                  "id": "q10-1",
-                  "important": false,
-                  "question": {
-                    "vi": "Bạn xử lý mâu thuẫn giữa Dev và QA hoặc giữa các thành viên như thế nào?",
-                    "en": "How do you resolve conflicts within your team?"
-                  },
-                  "guidance": {
-                    "vi": "Nghe riêng từng bên → kéo về mục tiêu chung của sản phẩm → thống nhất quy ước/Acceptance Criteria.",
-                    "en": "Listen privately → refocus on shared product goals → agree on clear Acceptance Criteria."
-                  },
-                  "quick": { "vi": "", "en": "" },
-                  "full": { "vi": "", "en": "" }
-                }
-              ]
-            },
-            {
-              "id": "s11",
-              "title": { "vi": "Chỉ số & Báo cáo (Metrics)", "en": "Metrics & Reporting" },
-              "questions": [
-                {
-                  "id": "q11-1",
-                  "important": false,
-                  "question": {
-                    "vi": "Bạn theo dõi những chỉ số nào để biết dự án đang khỏe mạnh?",
-                    "en": "Which metrics do you track to monitor project health?"
-                  },
-                  "guidance": {
-                    "vi": "Chọn 3 nhóm chỉ số cốt lõi: Tiến độ/Chi phí, Chất lượng (bug leakage/severity), và Luồng công việc (blockers).",
-                    "en": "Highlight 3 groups: Schedule/Cost, Quality (leakage/severity), and Flow (aging blockers)."
-                  },
-                  "quick": { "vi": "", "en": "" },
-                  "full": { "vi": "", "en": "" }
-                }
-              ]
-            },
-            {
-              "id": "s12",
-              "title": { "vi": "Câu hỏi ngược lại nhà tuyển dụng", "en": "Questions for Interviewer" },
-              "questions": [
-                {
-                  "id": "q12-1",
-                  "important": true,
-                  "question": {
-                    "vi": "Bạn có câu hỏi nào dành cho chúng tôi không?",
-                    "en": "Do you have any questions for us?"
-                  },
-                  "guidance": {
-                    "vi": "Hỏi về kỳ vọng 90 ngày đầu, thách thức delivery hiện tại và cách phối hợp PM–PO–Tech Lead.",
-                    "en": "Ask about 90-day success, current delivery bottlenecks, and PM–PO–Tech Lead collaboration."
-                  },
-                  "quick": { "vi": "", "en": "" },
-                  "full": { "vi": "", "en": "" }
-                }
-              ]
-            }
-          ]
+         "id": "pre-01-03",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Tìm hiểu cách công ty tạo ra giá trị và tạo doanh thu.",
+          "en": "Understand how the company creates value and generates revenue."
+         },
+         "full": {
+          "vi": "Xác định phân khúc khách hàng, nguồn doanh thu, mô hình giá/thương mại và các nhóm chi phí chính nếu có thông tin. Xem xét delivery performance và product quality ảnh hưởng thế nào đến kết quả kinh doanh.",
+          "en": "Identify customer segments, revenue streams, pricing or commercial model, and major cost drivers where information is available. Consider how delivery performance and product quality may affect business results."
+         },
+         "question": {
+          "vi": "Mô hình kinh doanh & doanh thu",
+          "en": "Business Model & Revenue"
+         },
+         "v": 4,
+         "tags": [
+          "Research"
+         ]
+        },
+        {
+         "id": "pre-01-04",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Đánh giá bối cảnh ngành, đối thủ, xu hướng khách hàng và vị thế thị trường của công ty.",
+          "en": "Assess the industry landscape, competitors, customer trends, and the company's market position."
+         },
+         "full": {
+          "vi": "Xác định đối thủ chính, xu hướng thị trường, thay đổi về quy định/công nghệ và thế mạnh cũng như điểm dễ tổn thương của công ty. Tránh khẳng định thị phần khi không có nguồn xác thực.",
+          "en": "Identify major competitors, market trends, regulatory or technology shifts, and the company's apparent strengths and vulnerabilities. Avoid unsupported claims about market share."
+         },
+         "question": {
+          "vi": "Ngành & vị thế thị trường",
+          "en": "Industry & Market Position"
+         },
+         "v": 4,
+         "tags": [
+          "Research"
+         ]
+        },
+        {
+         "id": "pre-01-05",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Tìm hiểu ưu tiên chiến lược và các lĩnh vực công ty có thể đầu tư hoặc thay đổi.",
+          "en": "Understand the company's strategic priorities and likely areas of investment or change."
+         },
+         "full": {
+          "vi": "Tìm hiểu mục tiêu được công bố, kế hoạch mở rộng, sáng kiến số hóa, ra mắt sản phẩm, M&A hoặc cải tiến vận hành. Liên hệ chiến lược phù hợp với tác động có thể có lên dự án và vai trò PM.",
+          "en": "Look for stated goals, expansion plans, digital initiatives, product launches, acquisitions, or operational improvements. Translate relevant strategy into potential implications for projects and the PM role."
+         },
+         "question": {
+          "vi": "Chiến lược & định hướng",
+          "en": "Company Strategy & Direction"
+         },
+         "v": 4,
+         "tags": [
+          "Research"
+         ]
+        },
+        {
+         "id": "pre-01-06",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Tìm hiểu môi trường công nghệ và ưu tiên chuyển đổi số của công ty.",
+          "en": "Understand the company's technology environment and digital transformation priorities."
+         },
+         "full": {
+          "vi": "Nghiên cứu các sáng kiến công nghệ, nền tảng, tích hợp, năng lực dữ liệu, ứng dụng AI và engineering practice được công bố. Không suy đoán architecture hoặc tech stack nếu chưa xác minh.",
+          "en": "Research publicly available technology initiatives, platforms, integrations, data capabilities, AI adoption, and engineering practices. Do not assume a specific architecture or stack unless verified."
+         },
+         "question": {
+          "vi": "Bối cảnh công nghệ & số hóa",
+          "en": "Technology & Digital Landscape"
+         },
+         "v": 4,
+         "tags": [
+          "Research"
+         ]
+        },
+        {
+         "id": "pre-01-07",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Tìm hiểu giá trị công bố, phong cách làm việc và các dấu hiệu về môi trường công ty.",
+          "en": "Identify the company's stated values, working style, and signals about its environment."
+         },
+         "full": {
+          "vi": "Tham khảo giá trị chính thức, chia sẻ của lãnh đạo, đánh giá nhân viên và thông tin phỏng vấn một cách thận trọng. Tìm tín hiệu về collaboration, ownership, decision-making, learning và cách làm việc; xác minh thêm trong buổi phỏng vấn.",
+          "en": "Use official values, leadership communication, employee reviews, and interview information cautiously. Look for signals about collaboration, ownership, decision-making, learning, and work arrangements; validate them during the interview."
+         },
+         "question": {
+          "vi": "Văn hóa & môi trường làm việc",
+          "en": "Company Culture & Working Environment"
+         },
+         "v": 4,
+         "tags": [
+          "Research"
+         ]
+        },
+        {
+         "id": "pre-01-08",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Cập nhật diễn biến gần đây và xác định thách thức kinh doanh liên quan đến vị trí.",
+          "en": "Review recent developments and identify business challenges relevant to the role."
+         },
+         "full": {
+          "vi": "Review thông báo mới, cập nhật tài chính/vận hành, diễn biến khách hàng, thay đổi lãnh đạo và nguồn tin đáng tin cậy. Chuẩn bị nhận định trung lập và câu hỏi có chiều sâu; không trình bày suy đoán như sự thật.",
+          "en": "Review recent announcements, financial or operational updates, customer developments, leadership changes, and credible media coverage. Prepare neutral observations and thoughtful questions rather than presenting speculation as fact."
+         },
+         "question": {
+          "vi": "Tin mới & thách thức kinh doanh",
+          "en": "Recent News & Business Challenges"
+         },
+         "v": 4,
+         "tags": [
+          "Research"
+         ]
         }
-      ]
+       ]
+      },
+      {
+       "id": "pre-02",
+       "title": {
+        "vi": "Phân tích vị trí & độ phù hợp",
+        "en": "Role & Fit Analysis"
+       },
+       "questions": [
+        {
+         "id": "pre-02-01",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Phân tích JD thành trách nhiệm, năng lực yêu cầu, kinh nghiệm và kết quả kỳ vọng.",
+          "en": "Break the JD into responsibilities, required capabilities, experience, and expected outcomes."
+         },
+         "full": {
+          "vi": "Tách yêu cầu bắt buộc khỏi tiêu chí ưu tiên. Xác định trách nhiệm delivery, domain knowledge, kỳ vọng stakeholder, phạm vi leadership, technical depth và kết quả đo lường. Ghi nhận nội dung mơ hồ hoặc mâu thuẫn cần làm rõ.",
+          "en": "Separate must-have requirements from preferred qualifications. Identify delivery responsibilities, domain knowledge, stakeholder expectations, leadership scope, technical depth, and measurable outcomes. Clarify ambiguous or conflicting statements."
+         },
+         "question": {
+          "vi": "Phân tích JD",
+          "en": "Analyze Job Description"
+         },
+         "v": 4,
+         "tags": [
+          "Research"
+         ]
+        },
+        {
+         "id": "pre-02-02",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Đối chiếu kinh nghiệm và năng lực thực tế với yêu cầu của vị trí.",
+          "en": "Compare your verified experience and capabilities with the role requirements."
+         },
+         "full": {
+          "vi": "Đối chiếu từng yêu cầu chính với bằng chứng từ công việc đã làm. Phân loại thành phù hợp mạnh, kinh nghiệm có thể chuyển đổi, gap một phần hoặc gap đáng kể. Không phóng đại kinh nghiệm; chuẩn bị cách giải thích trung thực.",
+          "en": "Map each major requirement to evidence from your work. Classify it as strong match, transferable experience, partial gap, or significant gap. Do not overstate experience; prepare an honest explanation for gaps."
+         },
+         "question": {
+          "vi": "Đánh giá độ phù hợp & skill gap",
+          "en": "Assess Personal Fit & Skill Gaps"
+         },
+         "v": 4,
+         "tags": [
+          "Positioning"
+         ]
+        },
+        {
+         "id": "pre-02-03",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Xác định hình ảnh thành công có thể được kỳ vọng ở vị trí, đặc biệt trong những tháng đầu.",
+          "en": "Determine what success is likely to look like in the role, especially during the first months."
+         },
+         "full": {
+          "vi": "Suy luận các khía cạnh thành công từ JD và bối cảnh công ty: delivery predictability, niềm tin stakeholder, hiệu quả team, quality, business outcome hoặc process improvement. Đánh dấu giả định và chuẩn bị xác minh với interviewer.",
+          "en": "Infer likely success dimensions from the JD and company context: delivery predictability, stakeholder confidence, team effectiveness, quality, business outcomes, or process improvement. Mark assumptions and prepare to validate them with the interviewer."
+         },
+         "question": {
+          "vi": "Xác định kỳ vọng thành công",
+          "en": "Identify Key Success Expectations"
+         },
+         "v": 4,
+         "tags": [
+          "Positioning"
+         ]
+        },
+        {
+         "id": "pre-02-04",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Chọn ví dụ cụ thể chứng minh mức độ phù hợp với các yêu cầu quan trọng nhất.",
+          "en": "Select concrete examples that demonstrate your fit for the role's most important requirements."
+         },
+         "full": {
+          "vi": "Chuẩn bị một số project story, quyết định, deliverable và kết quả tiêu biểu. Với mỗi ví dụ, làm rõ bối cảnh, trách nhiệm cá nhân, hành động, trade-off, phối hợp và kết quả. Chỉ dùng số liệu chính xác khi có thể xác minh.",
+          "en": "Prepare a small set of project stories, decisions, deliverables, and outcomes. For each, clarify context, your responsibility, actions, trade-offs, collaboration, and results. Use accurate metrics only when verifiable."
+         },
+         "question": {
+          "vi": "Chuẩn bị bằng chứng liên quan",
+          "en": "Prepare Relevant Evidence"
+         },
+         "v": 4,
+         "tags": [
+          "Positioning"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "pre-03",
+       "title": {
+        "vi": "Định vị & chiến lược",
+        "en": "Positioning & Strategy"
+       },
+       "questions": [
+        {
+         "id": "pre-03-01",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Xác định giá trị bạn có thể mang lại cho vị trí và bằng chứng hỗ trợ.",
+          "en": "Define the value you can bring to this role and support it with relevant evidence."
+         },
+         "full": {
+          "vi": "Xây dựng thông điệp định vị ngắn gọn, kết nối kinh nghiệm, thế mạnh và nhu cầu nhà tuyển dụng. Hỗ trợ từng luận điểm bằng dự án, quyết định hoặc kết quả; tránh nhận định chung như chăm chỉ nếu không có bằng chứng.",
+          "en": "Create a concise positioning statement connecting your experience, strengths, and the employer's needs. Support each key claim with a project, decision, or outcome; avoid generic claims such as being hardworking without evidence."
+         },
+         "question": {
+          "vi": "Xác định Value Proposition & bằng chứng",
+          "en": "Define Value Proposition & Supporting Evidence"
+         },
+         "v": 4,
+         "tags": [
+          "Positioning"
+         ]
+        },
+        {
+         "id": "pre-03-02",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Chọn thành tựu thể hiện kết quả delivery hoặc tác động kinh doanh có ý nghĩa.",
+          "en": "Select achievements that demonstrate meaningful delivery or business impact."
+         },
+         "full": {
+          "vi": "Ưu tiên thành tựu liên quan đến vị trí. Trình bày baseline/thách thức, đóng góp cá nhân, kết quả và ý nghĩa. Phân biệt đóng góp cá nhân với kết quả chung của team và tránh nhận công quá mức.",
+          "en": "Prioritize achievements relevant to the target role. Explain the baseline or challenge, your contribution, the result, and why it mattered. Distinguish personal contribution from team results and avoid overstating causality."
+         },
+         "question": {
+          "vi": "Làm nổi bật thành tựu & tác động",
+          "en": "Highlight Key Achievements & Business Impact"
+         },
+         "v": 4,
+         "tags": [
+          "Positioning"
+         ]
+        },
+        {
+         "id": "pre-03-03",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Dự đoán những băn khoăn hợp lý về hồ sơ và chuẩn bị cách phản hồi minh bạch.",
+          "en": "Anticipate reasonable concerns about your profile and prepare transparent responses."
+         },
+         "full": {
+          "vi": "Xem xét gap kinh nghiệm, thời gian làm việc ngắn, chuyển hướng nghề nghiệp, thiếu domain exposure, career break hoặc khác biệt về kinh nghiệm. Chuẩn bị giải thích ngắn gọn dựa trên sự thật, bài học, kỹ năng chuyển đổi và hành động đã thực hiện. Không phòng thủ hoặc bịa lý do.",
+          "en": "Consider gaps, short tenures, career transitions, limited domain exposure, employment breaks, or experience differences. Prepare concise explanations based on facts, lessons, transferable skills, and actions taken. Do not become defensive or invent justifications."
+         },
+         "question": {
+          "vi": "Xử lý các điểm có thể gây lo ngại",
+          "en": "Address Potential Concerns"
+         },
+         "v": 4,
+         "tags": [
+          "Positioning"
+         ]
+        },
+        {
+         "id": "pre-03-04",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Làm rõ vì sao vị trí phù hợp với định hướng nghề nghiệp và kỳ vọng của bạn ở cơ hội tiếp theo.",
+          "en": "Clarify why this role is relevant to your career direction and what you expect from the next opportunity."
+         },
+         "full": {
+          "vi": "Suy nghĩ về động lực, trách nhiệm mong muốn, định hướng nghề nghiệp, mục tiêu học hỏi, phong cách quản lý và môi trường làm việc. Phân biệt ưu tiên thực sự với mong muốn có thể thương lượng. Chuẩn bị trao đổi tự nhiên khi interviewer đánh giá mức độ phù hợp hai chiều.",
+          "en": "Reflect on motivation, preferred responsibilities, career direction, learning goals, management style, and working environment. Separate genuine priorities from preferences that are negotiable. Prepare to discuss them naturally when the interviewer explores mutual fit."
+         },
+         "question": {
+          "vi": "Động lực & kỳ vọng nghề nghiệp",
+          "en": "Define Career Motivation & Expectations"
+         },
+         "v": 4,
+         "tags": [
+          "Role Fit"
+         ]
+        },
+        {
+         "id": "pre-03-05",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Xác định kỳ vọng thu nhập thực tế, khoảng chấp nhận và cơ sở thương lượng.",
+          "en": "Define a realistic compensation expectation, acceptable range, and negotiation rationale."
+         },
+         "full": {
+          "vi": "Nghiên cứu mặt bằng thị trường nếu có thể và xem xét tổng đãi ngộ, phạm vi vai trò, seniority, phúc lợi và giới hạn cá nhân. Xác định mức mục tiêu, khoảng chấp nhận và điều kiện không thể thỏa hiệp cho riêng mình. Chuẩn bị cơ sở thương lượng dựa trên giá trị vị trí và bằng chứng, không chỉ dựa vào chi phí cá nhân.",
+          "en": "Research market context where possible and consider total compensation, role scope, seniority, benefits, and personal constraints. Define target, acceptable range, and walk-away conditions privately. Prepare a rationale based on role value and evidence, not personal expenses alone."
+         },
+         "question": {
+          "vi": "Lương kỳ vọng & chiến lược thương lượng",
+          "en": "Prepare Salary Expectations & Negotiation Strategy"
+         },
+         "v": 4,
+         "tags": [
+          "Salary"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "pre-04",
+       "title": {
+        "vi": "Hậu cần & chuẩn bị cuối",
+        "en": "Logistics & Final Prep"
+       },
+       "questions": [
+        {
+         "id": "pre-04-01",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Xác nhận ngày giờ, múi giờ, địa điểm hoặc meeting link, người tham gia và đầu mối liên hệ.",
+          "en": "Confirm the interview date, time zone, location or meeting link, participants, and contact person."
+         },
+         "full": {
+          "vi": "Kiểm tra thư mời và xác nhận nếu có điểm chưa rõ. Với phỏng vấn online, kiểm tra nền tảng và thông tin truy cập. Với phỏng vấn trực tiếp, xác nhận địa chỉ, hướng dẫn đến nơi, gửi xe/thủ tục khách và đầu mối liên hệ khi trễ.",
+          "en": "Check the invitation and reconfirm any ambiguity. For online interviews, verify the platform and access details. For onsite interviews, confirm address, arrival instructions, parking or visitor procedures, and a contact in case of delay."
+         },
+         "question": {
+          "vi": "Xác nhận lịch phỏng vấn",
+          "en": "Confirm Interview Details"
+         },
+         "v": 4,
+         "tags": [
+          "Logistics"
+         ]
+        },
+        {
+         "id": "pre-04-02",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Tìm hiểu hình thức, các vòng, thời lượng và trọng tâm đánh giá có thể có.",
+          "en": "Clarify the interview format, stages, expected duration, and likely assessment focus."
+         },
+         "full": {
+          "vi": "Review trao đổi với recruiter và thông tin quy trình hiện có. Xác định buổi phỏng vấn thiên về behavioral, technical, case-based, managerial hay kết hợp. Ghi rõ nội dung đã xác nhận và điểm còn chưa chắc chắn.",
+          "en": "Review recruiter communication and available process information. Understand whether the session is behavioral, technical, case-based, managerial, or mixed. Note what is confirmed versus what remains uncertain."
+         },
+         "question": {
+          "vi": "Hiểu quy trình phỏng vấn",
+          "en": "Understand Interview Process"
+         },
+         "v": 4,
+         "tags": [
+          "Logistics"
+         ]
+        },
+        {
+         "id": "pre-04-03",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Chuẩn bị môi trường phỏng vấn ổn định và các tài liệu cần thiết.",
+          "en": "Prepare a reliable interview environment and all materials you may need."
+         },
+         "full": {
+          "vi": "Với phỏng vấn online, kiểm tra audio, camera, network, ánh sáng, background và quyền truy cập meeting. Chuẩn bị CV, JD, portfolio, ghi chú và phương thức liên hệ dự phòng. Với phỏng vấn trực tiếp, chuẩn bị tài liệu và phương án di chuyển.",
+          "en": "For online sessions, test audio, camera, network, lighting, background, and meeting access. Prepare the CV, JD, portfolio, notes, and a backup contact method. For onsite sessions, prepare documents and practical travel arrangements."
+         },
+         "question": {
+          "vi": "Chuẩn bị thiết bị & tài liệu",
+          "en": "Prepare Interview Setup & Materials"
+         },
+         "v": 4,
+         "tags": [
+          "Logistics"
+         ]
+        },
+        {
+         "id": "pre-04-04",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Đảm bảo CV và hồ sơ nghề nghiệp chính xác, nhất quán với kinh nghiệm sẽ trao đổi.",
+          "en": "Ensure your CV and professional profiles are accurate and consistent with the experience you will discuss."
+         },
+         "full": {
+          "vi": "Review mốc thời gian, chức danh, trách nhiệm, công nghệ, mô tả dự án và thành tựu. Sẵn sàng giải thích mọi thông tin quan trọng. Loại bỏ điểm không nhất quán và chuẩn bị bối cảnh cho nội dung có thể được hỏi.",
+          "en": "Review dates, titles, responsibilities, technologies, project descriptions, and achievements. Be ready to explain every material claim. Remove inconsistencies and prepare context for items likely to attract questions."
+         },
+         "question": {
+          "vi": "Rà soát CV & hồ sơ nghề nghiệp",
+          "en": "Review CV & Professional Profile"
+         },
+         "v": 4,
+         "tags": [
+          "Logistics"
+         ]
+        },
+        {
+         "id": "pre-04-05",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Hoàn tất phần review cuối cùng có trọng tâm và chuẩn bị trạng thái bình tĩnh trước phỏng vấn.",
+          "en": "Complete a focused final review and prepare yourself to enter the interview calmly."
+         },
+         "full": {
+          "vi": "Review positioning, project story chính, câu hỏi có thể gặp, câu hỏi dành cho nhà tuyển dụng và logistics. Ưu tiên một số talking point có giá trị cao thay vì cố học thuộc mọi thứ. Dành đủ thời gian nghỉ ngơi và tham gia/đến sớm.",
+          "en": "Review your positioning, key project stories, likely questions, questions for the employer, and logistics. Prioritize a few high-value talking points rather than trying to memorize everything. Leave enough time to rest and join or arrive early."
+         },
+         "question": {
+          "vi": "Chuẩn bị lần cuối",
+          "en": "Final Interview Preparation"
+         },
+         "v": 4,
+         "tags": [
+          "Logistics"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dur",
+     "title": {
+      "vi": "Trong phỏng vấn",
+      "en": "During Interview"
+     },
+     "short": {
+      "vi": "2. Trong",
+      "en": "2. During"
+     },
+     "sections": [
+      {
+       "id": "dur-01",
+       "title": {
+        "vi": "Mở đầu & giới thiệu",
+        "en": "Opening & Introduction"
+       },
+       "questions": [
+        {
+         "id": "dur-01-01",
+         "type": "Gesture",
+         "important": false,
+         "quick": {
+          "vi": "Chào hỏi chuyên nghiệp; gọi tên interviewer nếu biết, mỉm cười tự nhiên và duy trì giao tiếp bằng mắt phù hợp.",
+          "en": "Greet the interviewer professionally; use their name if known, smile naturally, and establish comfortable eye contact."
+         },
+         "full": {
+          "vi": "Bắt đầu bằng lời chào rõ ràng, thái độ bình tĩnh và tự tin. Điều chỉnh mức độ trang trọng theo interviewer. Tránh quá suồng sã, thể hiện cảm xúc thái quá hoặc vội vàng đi ngay vào phần giới thiệu.",
+          "en": "Start with a clear greeting and a calm, confident manner. Follow the interviewer's lead on formality. Avoid overly casual language, exaggerated enthusiasm, or rushing into your pitch."
+         },
+         "question": {
+          "vi": "Chào hỏi chuyên nghiệp",
+          "en": "Professional Greeting"
+         },
+         "v": 4,
+         "tags": [
+          "Communication"
+         ]
+        },
+        {
+         "id": "dur-01-02",
+         "type": "Gesture",
+         "important": false,
+         "quick": {
+          "vi": "Trò chuyện mở đầu ngắn gọn, thân thiện, đúng ngữ cảnh; ghi nhận thời gian của interviewer.",
+          "en": "Keep the opening exchange brief, warm, and relevant; acknowledge the interviewer's time."
+         },
+         "full": {
+          "vi": "Phản hồi tự nhiên với những câu xã giao ngắn. Có thể đề cập ngắn đến buổi gặp, bối cảnh chung hoặc cảm ơn cơ hội phỏng vấn. Không cố gắng kéo dài chủ đề cá nhân hoặc để phần xã giao chiếm thời gian phỏng vấn.",
+          "en": "Respond naturally to brief small talk. A short comment about the meeting, shared context, or appreciation for the opportunity is sufficient. Do not force personal topics or let small talk consume interview time."
+         },
+         "question": {
+          "vi": "Tạo thiện cảm ban đầu",
+          "en": "Build Initial Rapport"
+         },
+         "v": 4,
+         "tags": [
+          "Communication"
+         ]
+        },
+        {
+         "id": "dur-01-03",
+         "type": "Gesture",
+         "important": false,
+         "quick": {
+          "vi": "Lắng nghe không ngắt lời, ghi nhận ý chính và xác nhận lại câu hỏi khi cần.",
+          "en": "Listen without interrupting, acknowledge key points, and clarify the question before answering when needed."
+         },
+         "full": {
+          "vi": "Thể hiện sự tập trung qua tư thế, phản hồi xác nhận ngắn và câu hỏi làm rõ phù hợp. Nếu câu hỏi có nhiều ý, hãy xác định cấu trúc trước khi trả lời. Không trả lời khi chưa hiểu rõ interviewer đang muốn đánh giá điều gì.",
+          "en": "Demonstrate attention through posture, concise acknowledgements, and relevant clarification. If a question has multiple parts, briefly structure them before answering. Do not start answering before understanding what is being assessed."
+         },
+         "question": {
+          "vi": "Lắng nghe chủ động",
+          "en": "Active Listening & Engagement"
+         },
+         "v": 4,
+         "tags": [
+          "Communication"
+         ]
+        },
+        {
+         "id": "dur-01-04",
+         "type": "Say",
+         "important": false,
+         "quick": {
+          "vi": "Giới thiệu vị thế nghề nghiệp, kinh nghiệm liên quan, thế mạnh chính và mức độ phù hợp trong khoảng 60--90 giây.",
+          "en": "Introduce your current professional identity, relevant experience, core strengths, and fit for the role in about 60--90 seconds."
+         },
+         "full": {
+          "vi": "Trình bày theo trình tự ngắn gọn: (1) nền tảng nghề nghiệp, (2) kinh nghiệm dự án và delivery liên quan, (3) thế mạnh kết nối business với technology, và (4) lý do vị trí này phù hợp với bước phát triển tiếp theo. Ưu tiên thông tin liên quan JD. Đây là phần giới thiệu, không phải kể lại toàn bộ CV theo trình tự thời gian.",
+          "en": "Use a concise sequence: (1) professional background, (2) relevant project and delivery experience, (3) strengths connecting business and technology, and (4) why this role is a logical next step. Prioritize evidence relevant to the job description. This is an introduction, not a full chronological biography."
+         },
+         "question": {
+          "vi": "Tôi là ai, đã làm gì liên quan, mạnh ở đâu và vì sao phù hợp",
+          "en": "Who I am, relevant experience, my strengths and why I fit"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Tự giới thiệu chuyên nghiệp",
+          "en": "Professional Self-Introduction"
+         },
+         "tags": [
+          "Positioning"
+         ]
+        },
+        {
+         "id": "dur-01-05",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Theo nhịp điều phối của interviewer, xác nhận đã sẵn sàng và chuyển tự nhiên sang phần trao đổi chính.",
+          "en": "Follow the interviewer's lead, confirm readiness, and transition smoothly into the main discussion."
+         },
+         "full": {
+          "vi": "Sau phần chào hỏi và giới thiệu, thể hiện bạn đã sẵn sàng và để interviewer điều phối bước tiếp theo. Nếu quy trình chưa rõ, hỏi ngắn gọn về cấu trúc buổi phỏng vấn.",
+          "en": "Once introductions are complete, signal readiness and let the interviewer set the next step. If the process is unclear, ask briefly how the session will be structured."
+         },
+         "question": {
+          "vi": "Chuyển vào nội dung phỏng vấn",
+          "en": "Transition into the Interview"
+         },
+         "v": 4,
+         "tags": [
+          "Communication"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "dur-02",
+       "title": {
+        "vi": "Sự nghiệp & kinh nghiệm",
+        "en": "Career & Experience"
+       },
+       "questions": [
+        {
+         "id": "dur-02-01",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Kết nối quá trình phát triển nghề nghiệp với vị trí ứng tuyển; nhấn mạnh các bước chuyển đổi, phạm vi trách nhiệm và kết quả liên quan.",
+          "en": "Connect career progression to the role; highlight relevant transitions, scope, and outcomes."
+         },
+         "full": {
+          "vi": "Cấu trúc câu trả lời thành ba phần: nền tảng chuyên môn, quá trình chuyển sang quản lý dự án/sản phẩm, và kinh nghiệm phù hợp nhất với vị trí. Chọn một vài loại dự án tiêu biểu thay vì liệt kê mọi công ty. Làm rõ phạm vi trách nhiệm đã phát triển như thế nào và kết quả bạn đóng góp.",
+          "en": "Structure the answer in three parts: professional foundation, transition into project/product delivery, and experience most relevant to this role. Select a few representative project types rather than listing every employer. Explain what changed in your responsibility and what outcomes you helped deliver."
+         },
+         "question": {
+          "vi": "Anh/chị có thể tóm tắt hành trình nghề nghiệp và việc những kinh nghiệm đó đã chuẩn bị cho vị trí Project Manager này như thế nào không?",
+          "en": "Could you walk me through your career journey and how it has prepared you for this Project Manager role?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Tổng quan sự nghiệp",
+          "en": "Career Overview"
+         },
+         "tags": [
+          "Positioning"
+         ]
+        },
+        {
+         "id": "dur-02-02",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Chọn một trường hợp phù hợp; trình bày bối cảnh, vai trò, trách nhiệm, đóng góp và kết quả có thể kiểm chứng.",
+          "en": "Choose one relevant case; explain context, your role, key responsibilities, contribution, and measurable outcome."
+         },
+         "full": {
+          "vi": "Chọn dự án tương đồng về domain, mô hình delivery, quy mô hoặc độ phức tạp. Làm rõ mục tiêu kinh doanh, thành phần đội ngũ, cách triển khai, quyền hạn ra quyết định, thách thức chính và kết quả. Phân biệt đóng góp cá nhân với kết quả chung của đội ngũ.",
+          "en": "Select a case that matches the role's domain, delivery model, scale, or complexity. Clarify the business objective, team composition, delivery approach, your decision authority, key challenges, and outcome. Distinguish your own contribution from the team's collective result."
+         },
+         "question": {
+          "vi": "Dự án hoặc khách hàng nào thể hiện rõ nhất kinh nghiệm phù hợp của anh/chị với vị trí này?",
+          "en": "Which project or client engagement best demonstrates your experience for this role?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Kinh nghiệm công ty & dự án liên quan",
+          "en": "Relevant Company & Project Experience"
+         },
+         "tags": [
+          "Behavioral"
+         ]
+        },
+        {
+         "id": "dur-02-03",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Dùng STAR: bối cảnh, thách thức, hành động cá nhân và kết quả/bài học.",
+          "en": "Use STAR: situation, challenge, actions personally taken, and outcome/learning."
+         },
+         "full": {
+          "vi": "Chọn một thách thức thực tế có tác động đáng kể, chẳng hạn yêu cầu chưa rõ, áp lực delivery, thiếu nguồn lực, phụ thuộc kỹ thuật hoặc xung đột stakeholder. Trình bày cách bạn chẩn đoán tình hình, ưu tiên, ra quyết định, truyền đạt trade-off và theo dõi việc phục hồi. Nêu kết quả và điều bạn sẽ cải thiện ở lần sau.",
+          "en": "Choose a genuine challenge with meaningful stakes, such as unclear requirements, delivery pressure, resource constraints, technical dependencies, or stakeholder conflict. Explain how you diagnosed the situation, prioritized, made decisions, communicated trade-offs, and tracked recovery. Include the outcome and what you would improve next time."
+         },
+         "question": {
+          "vi": "Hãy chia sẻ về một dự án đặc biệt khó khăn mà anh/chị từng quản lý và cách anh/chị xử lý.",
+          "en": "Tell me about a particularly challenging project you managed and how you handled it."
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Dự án nhiều thách thức",
+          "en": "Challenging Project Experience"
+         },
+         "tags": [
+          "Behavioral"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "dur-03",
+       "title": {
+        "vi": "Khởi tạo & tích hợp dự án",
+        "en": "Project Initiation & Integration"
+       },
+       "questions": [
+        {
+         "id": "dur-03-01",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Làm rõ mục tiêu kinh doanh, kết quả kỳ vọng, ranh giới phạm vi, stakeholder, giả định, ràng buộc và cơ chế quản trị.",
+          "en": "Clarify business objectives, expected outcomes, scope boundaries, stakeholders, assumptions, constraints, and governance."
+         },
+         "full": {
+          "vi": "Giải thích cách xác nhận nhu cầu kinh doanh, xác định sponsor và người ra quyết định, xác lập phạm vi cấp cao và tiêu chí thành công, ghi nhận giả định/ràng buộc, thống nhất governance và cơ chế escalation. Có thể đề cập Project Charter hoặc tài liệu khởi tạo tương đương khi phù hợp.",
+          "en": "Explain how you validate the business need, identify the sponsor and decision-makers, define high-level scope and success criteria, capture assumptions and constraints, and agree on governance and escalation paths. Mention a project charter or equivalent initiation document where appropriate."
+         },
+         "question": {
+          "vi": "Anh/chị thiết lập nền tảng rõ ràng như thế nào khi bắt đầu một dự án phần mềm mới?",
+          "en": "How do you establish a clear foundation when starting a new software project?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Khởi tạo dự án",
+          "en": "Project Initiation"
+         },
+         "tags": [
+          "PMP"
+         ]
+        },
+        {
+         "id": "dur-03-02",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Chuyển mục tiêu kinh doanh thành kết quả đo lường được và đạt đồng thuận rõ ràng giữa các stakeholder.",
+          "en": "Translate business goals into measurable outcomes and obtain explicit stakeholder alignment."
+         },
+         "full": {
+          "vi": "Phân biệt output bàn giao với outcome kinh doanh. Thống nhất tiêu chí đo lường phù hợp về scope, schedule, budget, quality, adoption, mức độ sẵn sàng vận hành hoặc business value. Xác nhận owner, cách đo, baseline và thời điểm review.",
+          "en": "Separate delivery outputs from business outcomes. Agree on measurable criteria for scope, schedule, budget, quality, adoption, operational readiness, or business value as relevant. Confirm ownership, measurement method, baseline, and review points."
+         },
+         "question": {
+          "vi": "Anh/chị xác định và thống nhất tiêu chí thành công của dự án với các stakeholder chính như thế nào?",
+          "en": "How do you define and align project success criteria with key stakeholders?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Tiêu chí thành công của dự án",
+          "en": "Project Success Criteria"
+         },
+         "tags": [
+          "PMP"
+         ]
+        },
+        {
+         "id": "dur-03-03",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Tích hợp scope, schedule, cost, resources, quality, risks, communications, dependencies và governance.",
+          "en": "Integrate scope, schedule, cost, resources, quality, risks, communications, dependencies, and governance."
+         },
+         "full": {
+          "vi": "Trình bày cách đồng bộ WBS, milestones, giả định nguồn lực, ngân sách, hoạt động chất lượng, risk response, nhịp giao tiếp và dependency bên ngoài. Giải thích cách kế hoạch tích hợp trở thành baseline để theo dõi và kiểm soát thay đổi, thay vì chỉ là tài liệu tĩnh.",
+          "en": "Describe how you align work breakdown, milestones, resource assumptions, budget, quality activities, risk responses, communication cadence, and external dependencies. Explain how the integrated plan becomes a baseline for tracking and controlled change rather than a static document."
+         },
+         "question": {
+          "vi": "Anh/chị tích hợp các kế hoạch thành phần thành một kế hoạch delivery thống nhất như thế nào?",
+          "en": "How do you bring different project plans together into one coherent delivery plan?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Lập kế hoạch & tích hợp",
+          "en": "Project Planning & Integration"
+         },
+         "tags": [
+          "PMP"
+         ]
+        },
+        {
+         "id": "dur-03-04",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Xác định vai trò, quyền quyết định, ngưỡng phê duyệt, báo cáo, escalation và thẩm quyền thay đổi.",
+          "en": "Define roles, decision rights, approval thresholds, reporting, escalation, and change authority."
+         },
+         "full": {
+          "vi": "Làm rõ trách nhiệm của sponsor, product/business owner, PM, technical lead và team. Thiết lập cơ chế ra quyết định, giới hạn phê duyệt, điều kiện escalation và decision log. Điều chỉnh governance theo quy mô, rủi ro, hợp đồng và cơ cấu tổ chức.",
+          "en": "Explain how you clarify sponsor, product/business owner, PM, technical leads, and team responsibilities. Establish decision forums, approval limits, escalation triggers, and decision logs. Adapt governance to project size, risk, contract, and organizational structure."
+         },
+         "question": {
+          "vi": "Anh/chị thiết lập cơ chế quản trị dự án và bảo đảm quyết định được đưa ra đúng cấp như thế nào?",
+          "en": "How do you establish project governance and make sure decisions are made at the right level?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Governance & ra quyết định",
+          "en": "Project Governance & Decision-Making"
+         },
+         "tags": [
+          "Leadership"
+         ]
+        },
+        {
+         "id": "dur-03-05",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Lập bản đồ dependency, owner, thời hạn cần thiết, tiêu chí sẵn sàng, tác động và hướng escalation.",
+          "en": "Map dependency owners, required dates, readiness criteria, impacts, and escalation paths."
+         },
+         "full": {
+          "vi": "Nhận diện dependency nội bộ và bên ngoài từ giai đoạn planning, sau đó cập nhật liên tục. Ghi nhận bên cung cấp, bên tiếp nhận, deliverable, due date, tiêu chí nghiệm thu/sẵn sàng và hậu quả nếu trễ. Review dependency trọng yếu định kỳ và thống nhất phương án dự phòng.",
+          "en": "Identify internal and external dependencies during planning and refine them continuously. Record provider, receiver, expected deliverable, due date, acceptance/readiness criteria, and consequence of delay. Review critical dependencies regularly and agree contingency options."
+         },
+         "question": {
+          "vi": "Anh/chị nhận diện và quản lý dependency giữa các team, vendor hoặc workstream như thế nào?",
+          "en": "How do you identify and manage dependencies across teams, vendors, or workstreams?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Dependency của dự án",
+          "en": "Project Dependencies"
+         },
+         "tags": [
+          "PMP"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "dur-04",
+       "title": {
+        "vi": "Scope & Requirements",
+        "en": "Scope & Requirements Management"
+       },
+       "questions": [
+        {
+         "id": "dur-04-01",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Xác định stakeholder, mục tiêu kinh doanh, nhu cầu người dùng, ràng buộc, giả định và acceptance criteria.",
+          "en": "Identify stakeholders, business goals, user needs, constraints, assumptions, and acceptance criteria."
+         },
+         "full": {
+          "vi": "Trình bày cách sử dụng workshop, phỏng vấn, review tài liệu, process mapping, prototype và các buổi clarification. Xác nhận owner của yêu cầu, mức ưu tiên, dependency, non-functional requirements và acceptance criteria. Kiểm tra sự thống nhất giữa business và engineering.",
+          "en": "Explain discovery workshops, interviews, document reviews, process mapping, prototypes, and clarification sessions as appropriate. Confirm requirement ownership, priority, dependencies, non-functional needs, and acceptance criteria. Validate shared understanding with business and engineering."
+         },
+         "question": {
+          "vi": "Anh/chị làm thế nào để bảo đảm yêu cầu được hiểu rõ trước khi team bắt đầu phát triển?",
+          "en": "How do you make sure project requirements are understood before the team starts development?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Khai thác requirements",
+          "en": "Requirements Discovery"
+         },
+         "tags": [
+          "Delivery"
+         ]
+        },
+        {
+         "id": "dur-04-02",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Xác định in-scope, out-of-scope, deliverables, assumptions, constraints và ranh giới nghiệm thu.",
+          "en": "Define in-scope, out-of-scope, deliverables, assumptions, constraints, and acceptance boundaries."
+         },
+         "full": {
+          "vi": "Mô tả cách chuyển yêu cầu thành deliverables, features hoặc work packages. Làm rõ exclusions và assumptions, lấy phê duyệt phù hợp, duy trì traceability từ nhu cầu kinh doanh đến bàn giao. Sử dụng WBS hoặc cấu trúc backlog phù hợp mô hình delivery.",
+          "en": "Describe how requirements are translated into deliverables, features, or work packages. Make exclusions and assumptions visible, obtain appropriate approval, and maintain traceability from business need to delivery. Use a WBS or backlog structure suited to the delivery model."
+         },
+         "question": {
+          "vi": "Anh/chị xác định phạm vi dự án và làm rõ ranh giới phạm vi với stakeholder như thế nào?",
+          "en": "How do you define project scope and make boundaries clear to stakeholders?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Xác định scope",
+          "en": "Scope Definition"
+         },
+         "tags": [
+          "Delivery"
+         ]
+        },
+        {
+         "id": "dur-04-03",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Làm rõ yêu cầu, đánh giá tác động, áp dụng change control và thống nhất ưu tiên hoặc trade-off.",
+          "en": "Clarify the request, assess impact, use change control, and agree on priority or trade-offs."
+         },
+         "full": {
+          "vi": "Không tự động từ chối yêu cầu. Tìm hiểu business value và urgency, đánh giá tác động đến scope, schedule, cost, quality và risk; sau đó đưa ra lựa chọn: thay thế scope ưu tiên thấp, điều chỉnh timeline/budget, chia phase hoặc defer. Lấy phê duyệt và cập nhật baseline/backlog.",
+          "en": "Avoid rejecting requests automatically. Understand the business value and urgency, assess impact on scope, schedule, cost, quality, and risk, then present options: replace lower-priority scope, extend timeline/budget, phase delivery, or defer the request. Obtain approval and update baselines/backlog."
+         },
+         "question": {
+          "vi": "Anh/chị sẽ xử lý thế nào khi stakeholder liên tục bổ sung yêu cầu sau khi phạm vi đã được thống nhất?",
+          "en": "What would you do if stakeholders kept adding requirements after the scope had been agreed?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Scope Creep",
+          "en": "Scope Creep"
+         },
+         "tags": [
+          "Situational"
+         ]
+        },
+        {
+         "id": "dur-04-04",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "So sánh business value, urgency, risk, dependency, effort và cam kết với stakeholder.",
+          "en": "Compare business value, urgency, risk, dependencies, effort, and stakeholder commitments."
+         },
+         "full": {
+          "vi": "Trình bày tiêu chí và quy trình ra quyết định, không ưu tiên chỉ vì stakeholder nào gây áp lực lớn nhất. Có thể dùng MoSCoW, value-versus-effort, cost of delay hoặc weighted scoring. Minh bạch trade-off và bảo đảm product/business owner có thẩm quyền phê duyệt ưu tiên khi cần.",
+          "en": "Explain the criteria and decision process rather than relying on the loudest stakeholder. Techniques may include MoSCoW, value-versus-effort, cost of delay, or weighted scoring. Make trade-offs transparent and ensure the accountable product/business owner approves priority where required."
+         },
+         "question": {
+          "vi": "Anh/chị ưu tiên các yêu cầu cạnh tranh nhau như thế nào khi thời gian hoặc nguồn lực bị giới hạn?",
+          "en": "How do you prioritize competing requirements when time or resources are limited?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Ưu tiên requirements",
+          "en": "Requirements Prioritization"
+         },
+         "tags": [
+          "Delivery"
+         ]
+        },
+        {
+         "id": "dur-04-05",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Duy trì traceability, review bằng chứng, mời đúng người phê duyệt và ghi nhận nghiệm thu chính thức.",
+          "en": "Maintain traceability, review evidence, involve the right approver, and record formal acceptance."
+         },
+         "full": {
+          "vi": "Liên kết yêu cầu với deliverables và bằng chứng kiểm thử. Xác nhận acceptance criteria trước khi triển khai, tổ chức review/demo, theo dõi defect và gap, lấy phê duyệt từ stakeholder có thẩm quyền. Phân biệt hoàn thành nội bộ với nghiệm thu của khách hàng.",
+          "en": "Link requirements to deliverables and test evidence. Confirm acceptance criteria before implementation, arrange reviews or demos, track defects and gaps, and obtain approval from the authorized stakeholder. Distinguish internal completion from customer acceptance."
+         },
+         "question": {
+          "vi": "Anh/chị bảo đảm deliverables hoàn thành đáp ứng phạm vi và acceptance criteria đã thống nhất như thế nào?",
+          "en": "How do you ensure completed deliverables meet the agreed scope and acceptance criteria?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Xác nhận & nghiệm thu scope",
+          "en": "Scope Validation & Acceptance"
+         },
+         "tags": [
+          "Delivery"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "dur-05",
+       "title": {
+        "vi": "Tiến độ, nguồn lực & chi phí",
+        "en": "Schedule, Resource & Cost Management"
+       },
+       "questions": [
+        {
+         "id": "dur-05-01",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Phân rã công việc, ước lượng effort/duration, xác định dependency, kiểm tra capacity và nhận diện critical path.",
+          "en": "Decompose work, estimate effort/duration, map dependencies, validate capacity, and identify the critical path."
+         },
+         "full": {
+          "vi": "Trình bày cách xây dựng schedule từ deliverables hoặc backlog, huy động người thực hiện tham gia estimate, tính đến review/testing/rework và dependency bên ngoài, đồng thời kiểm tra nguồn lực khả dụng. Sử dụng milestone và mức độ chi tiết phù hợp; công khai estimate và assumptions.",
+          "en": "Explain how you build the schedule from deliverables or backlog, involve people doing the work in estimation, account for review/testing/rework and external dependencies, and validate resource availability. Use milestones and a suitable level of detail; keep estimates and assumptions visible."
+         },
+         "question": {
+          "vi": "Anh/chị xây dựng lịch trình thực tế cho một dự án software delivery như thế nào?",
+          "en": "How do you build a realistic project schedule for a software delivery project?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Xây dựng tiến độ",
+          "en": "Schedule Development"
+         },
+         "tags": [
+          "Delivery"
+         ]
+        },
+        {
+         "id": "dur-05-02",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Xác minh forecast, tìm nguyên nhân gốc và tác động critical path, sau đó đưa ra phương án recovery.",
+          "en": "Verify the forecast, identify root causes and critical-path impact, then present recovery options."
+         },
+         "full": {
+          "vi": "Xác minh tiến độ thực tế và phần việc còn lại trước khi điều chỉnh ngày. Xác định nguyên nhân do scope tăng, estimate, capacity, blocker, defect hay dependency. Đánh giá các lựa chọn như sắp xếp lại công việc, tháo gỡ blocker, bổ sung capacity nếu khả thi, giảm/de-scope phần giá trị thấp hoặc chia phase. Truyền đạt forecast và quyết định cần thiết sớm.",
+          "en": "Confirm actual progress and remaining work before changing dates. Identify whether the cause is scope growth, estimation, capacity, blockers, defects, or dependency. Assess options such as resequencing, removing blockers, adding capacity where viable, reducing/de-scoping lower-value work, or phasing delivery. Communicate the forecast and decision required early."
+         },
+         "question": {
+          "vi": "Anh/chị sẽ làm gì khi một milestone của dự án có nguy cơ bị trễ?",
+          "en": "What steps would you take when a project milestone is at risk of being delayed?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Dự án trễ tiến độ",
+          "en": "Schedule Delay"
+         },
+         "tags": [
+          "Situational"
+         ]
+        },
+        {
+         "id": "dur-05-03",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Đối chiếu kỹ năng và availability với nhu cầu; tính đến allocation, nghỉ phép, onboarding và công việc cạnh tranh.",
+          "en": "Match skills and availability to demand; account for allocation, leave, onboarding, and competing work."
+         },
+         "full": {
+          "vi": "Giải thích cách xác định role/kỹ năng cần thiết, xác nhận availability với functional/resource manager, tính đến allocation một phần và công việc ngoài dự án, đồng thời cập nhật capacity khi ưu tiên thay đổi. Phát hiện sớm quá tải và thiếu kỹ năng; thương lượng scope hoặc timeline thay vì giả định nguồn lực luôn sẵn có.",
+          "en": "Explain how you identify required roles and skills, validate availability with functional/resource managers, account for partial allocation and non-project work, and revisit capacity as priorities change. Surface overload and skill gaps early; negotiate scope or timing rather than assuming unlimited capacity."
+         },
+         "question": {
+          "vi": "Anh/chị lập kế hoạch và quản lý capacity của team cho các hoạt động dự án như thế nào?",
+          "en": "How do you plan and manage team capacity across project activities?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Kế hoạch nguồn lực & capacity",
+          "en": "Resource & Capacity Planning"
+         },
+         "tags": [
+          "Delivery"
+         ]
+        },
+        {
+         "id": "dur-05-04",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Duy trì góc nhìn tổng thể về milestone, capacity, dependency, risk và decision; ưu tiên theo business impact.",
+          "en": "Maintain a portfolio-level view of milestones, capacity, dependencies, risks, and decisions; prioritize by business impact."
+         },
+         "full": {
+          "vi": "Dùng góc nhìn tổng hợp để phát hiện xung đột và ngoại lệ, sau đó đi sâu vào từng dự án khi cần. Ưu tiên dựa trên business value, cam kết hợp đồng, urgency, risk và hậu quả nếu trễ. Khi capacity không đủ, trình bày lựa chọn và trade-off cho người có thẩm quyền quyết định.",
+          "en": "Use a consolidated view to identify conflicts and exceptions, then drill into individual projects as needed. Prioritize based on business value, contractual commitments, urgency, risk, and consequences of delay. When capacity is insufficient, present options and trade-offs to the accountable decision-maker."
+         },
+         "question": {
+          "vi": "Anh/chị quản lý ưu tiên và nguồn lực như thế nào khi phụ trách nhiều dự án cùng lúc?",
+          "en": "How do you manage priorities and resources when you are responsible for multiple projects at the same time?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Quản lý nhiều dự án",
+          "en": "Managing Multiple Projects"
+         },
+         "tags": [
+          "Behavioral"
+         ]
+        },
+        {
+         "id": "dur-05-05",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "So sánh actual và forecast với baseline; phân tích nguyên nhân variance và đề xuất phương án điều chỉnh.",
+          "en": "Compare actuals and forecast against baseline; analyze variance drivers and propose corrective options."
+         },
+         "full": {
+          "vi": "Trình bày cost baseline, giả định effort/nguồn lực, actual effort hoặc spend, estimate to complete và forecast at completion. Phân tích scope change, rework, productivity, rate và delay. Với Fixed Price, chú trọng scope/change và effort phát sinh; với Time & Materials, chú trọng minh bạch effort, ưu tiên và giá trị bàn giao. Không đánh đổi chất lượng và kết quả khách hàng chỉ để giảm chi phí ngắn hạn.",
+          "en": "Explain the cost baseline, effort/resource assumptions, actual effort or spend, estimate to complete, and forecast at completion. Investigate scope changes, rework, productivity, rates, and delays. For Fixed Price, emphasize scope/change and effort exposure; for Time & Materials, emphasize effort transparency, prioritization, and value delivered. Protect quality and customer outcomes."
+         },
+         "question": {
+          "vi": "Anh/chị theo dõi ngân sách dự án và xử lý thế nào khi chi phí thực tế lệch so với kế hoạch?",
+          "en": "How do you monitor project budget and respond when actual costs differ from the plan?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Ngân sách & kiểm soát chi phí",
+          "en": "Budget & Cost Control"
+         },
+         "tags": [
+          "Delivery"
+         ]
+        },
+        {
+         "id": "dur-05-06",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Báo cáo theo baseline đã thống nhất, tập trung vào status, trend, risk, decision và action.",
+          "en": "Report against agreed baselines using concise status, trends, risks, decisions, and actions."
+         },
+         "full": {
+          "vi": "Điều chỉnh báo cáo theo đối tượng. Bao gồm forecast milestone, scope, budget/effort, quality, risk/issue chính, change, quyết định cần thiết và recovery action. Dùng dữ liệu và xu hướng, không chỉ liệt kê hoạt động. Escalate các ngoại lệ trọng yếu kèm tác động và đề xuất.",
+          "en": "Tailor reporting to the audience. Include milestone forecast, scope, budget/effort, quality, key risks/issues, changes, decisions needed, and recovery actions. Use evidence and trends, not activity lists alone. Escalate material exceptions with impact and a recommendation."
+         },
+         "question": {
+          "vi": "Anh/chị truyền đạt tình trạng và hiệu quả dự án cho management và khách hàng như thế nào?",
+          "en": "How do you communicate project health and performance to management and clients?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Báo cáo hiệu suất dự án",
+          "en": "Project Performance Reporting"
+         },
+         "tags": [
+          "Delivery"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "dur-06",
+       "title": {
+        "vi": "Risk, Issue & Change",
+        "en": "Risk, Issue & Change Management"
+       },
+       "questions": [
+        {
+         "id": "dur-06-01",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Review assumptions, requirements, technology, people, vendor, dependency, security và ràng buộc bên ngoài.",
+          "en": "Review assumptions, requirements, technology, people, vendors, dependencies, security, and external constraints."
+         },
+         "full": {
+          "vi": "Kết hợp workshop với team, ý kiến chuyên gia, lessons learned, trao đổi architecture, review dependency và tín hiệu delivery. Ghi nhận nguyên nhân, sự kiện không chắc chắn, tác động, owner, probability và response. Review lại risk khi bối cảnh dự án thay đổi.",
+          "en": "Combine team workshops, expert input, lessons learned, architecture discussions, dependency reviews, and ongoing delivery signals. Record cause, uncertain event, impact, owner, probability, and response. Revisit risks as the project context changes."
+         },
+         "question": {
+          "vi": "Anh/chị nhận diện rủi ro sớm như thế nào, đặc biệt trong một dự án phần mềm phức tạp?",
+          "en": "How do you identify project risks early, especially in a complex software project?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Nhận diện rủi ro",
+          "en": "Risk Identification"
+         },
+         "tags": [
+          "PMP"
+         ]
+        },
+        {
+         "id": "dur-06-02",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Đánh giá probability, impact, urgency, proximity và exposure; chỉ định owner và response có thể thực hiện.",
+          "en": "Assess probability, impact, urgency, proximity, and exposure; assign owners and actionable responses."
+         },
+         "full": {
+          "vi": "Giải thích cách đánh giá định tính hoặc định lượng phù hợp. Chọn chiến lược như avoid, mitigate, transfer, accept hoặc exploit/enhance đối với opportunity. Xác định trigger, response owner, due date, contingency và residual risk.",
+          "en": "Explain qualitative or quantitative assessment appropriate to the risk. Select strategies such as avoid, mitigate, transfer, accept, or exploit/enhance for opportunities. Define trigger conditions, response owner, due date, contingency, and residual risk."
+         },
+         "question": {
+          "vi": "Anh/chị đánh giá rủi ro dự án và quyết định response phù hợp như thế nào?",
+          "en": "How do you assess project risks and decide which response is appropriate?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Đánh giá & ứng phó rủi ro",
+          "en": "Risk Assessment & Response"
+         },
+         "tags": [
+          "PMP"
+         ]
+        },
+        {
+         "id": "dur-06-03",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Khoanh vùng tác động, xác minh dữ kiện và owner, đánh giá phương án, truyền thông và theo dõi resolution.",
+          "en": "Contain impact, establish facts and ownership, evaluate options, communicate, and track resolution."
+         },
+         "full": {
+          "vi": "Phân biệt hành động khoanh vùng tức thời với xử lý nguyên nhân gốc. Đánh giá tác động đến người dùng, scope, schedule, cost, quality và compliance. Chỉ định owner chịu trách nhiệm, thống nhất recovery plan và checkpoint, truyền thông minh bạch, ghi nhận decision và lesson.",
+          "en": "Distinguish immediate containment from root-cause resolution. Assess impact on users, scope, schedule, cost, quality, and compliance. Assign an accountable owner, agree a recovery plan and checkpoints, communicate transparently, and document decisions and lessons."
+         },
+         "question": {
+          "vi": "Anh/chị xử lý thế nào khi một issue nghiêm trọng đã ảnh hưởng đến delivery của dự án?",
+          "en": "How do you handle a critical issue that is already affecting project delivery?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Giải quyết issue",
+          "en": "Issue Resolution"
+         },
+         "tags": [
+          "Situational"
+         ]
+        },
+        {
+         "id": "dur-06-04",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Ghi nhận change, đánh giá tác động tổng thể, lấy đúng phê duyệt và cập nhật kế hoạch/stakeholder.",
+          "en": "Log the change, assess integrated impact, obtain the right approval, and update plans and stakeholders."
+         },
+         "full": {
+          "vi": "Làm rõ change request và lý do. Đánh giá tác động đến scope, schedule, cost, quality, resources, risks, contracts và benefits. Trình bày lựa chọn cùng khuyến nghị cho người có thẩm quyền. Sau khi được duyệt, cập nhật baseline, backlog, tài liệu và truyền thông liên quan.",
+          "en": "Clarify the change request and rationale. Assess impact on scope, schedule, cost, quality, resources, risks, contracts, and benefits. Present options and recommendation to the authorized decision-maker. Once approved, update relevant baselines, backlog, documentation, and communication."
+         },
+         "question": {
+          "vi": "Anh/chị đánh giá và kiểm soát các thay đổi có thể ảnh hưởng đến baseline dự án đã phê duyệt như thế nào?",
+          "en": "How do you evaluate and control changes that may affect the approved project baseline?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Kiểm soát thay đổi",
+          "en": "Change Control"
+         },
+         "tags": [
+          "PMP"
+         ]
+        },
+        {
+         "id": "dur-06-05",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Escalate theo threshold, urgency, authority và impact; cung cấp dữ kiện, lựa chọn, khuyến nghị và deadline quyết định.",
+          "en": "Escalate based on thresholds, urgency, authority, and impact; bring facts, options, recommendation, and decision deadline."
+         },
+         "full": {
+          "vi": "Escalate khi vấn đề vượt thẩm quyền, đe dọa mục tiêu đã thống nhất, cần can thiệp liên chức năng hoặc có thể nghiêm trọng hơn nếu chậm xử lý. Nêu sự việc, tác động, hành động đã thực hiện, lựa chọn, khuyến nghị, owner và thời điểm cần quyết định. Escalation không đồng nghĩa chuyển toàn bộ trách nhiệm lên cấp trên.",
+          "en": "Escalate when the issue exceeds your authority, threatens agreed objectives, requires cross-functional intervention, or may become materially worse if delayed. State what happened, impact, actions taken, options, recommendation, owner, and latest decision point. Escalation is not simply passing responsibility upward."
+         },
+         "question": {
+          "vi": "Khi nào anh/chị escalation một risk hoặc issue, và cần cung cấp những thông tin gì?",
+          "en": "When do you escalate a project risk or issue, and what information do you provide?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Escalation",
+          "en": "Escalation"
+         },
+         "tags": [
+          "Leadership"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "dur-07",
+       "title": {
+        "vi": "Chất lượng, giám sát & kiểm soát",
+        "en": "Quality, Monitoring & Control"
+       },
+       "questions": [
+        {
+         "id": "dur-07-01",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Thống nhất quality standard, acceptance criteria, non-functional expectation, ownership và hoạt động verification.",
+          "en": "Agree quality standards, acceptance criteria, non-functional expectations, ownership, and verification activities."
+         },
+         "full": {
+          "vi": "Làm rõ quality từ góc độ business và technical: tính đúng chức năng, usability, performance, security, reliability, maintainability và compliance khi phù hợp. Xác định cách verification, owner của từng hoạt động và bằng chứng cần có để nghiệm thu.",
+          "en": "Clarify quality from both business and technical perspectives: functional correctness, usability, performance, security, reliability, maintainability, and compliance as relevant. Define how quality will be verified, who owns each activity, and what evidence is required for acceptance."
+         },
+         "question": {
+          "vi": "Anh/chị xác định kỳ vọng chất lượng và hoạt động quality cho dự án phần mềm như thế nào?",
+          "en": "How do you define quality expectations and quality activities for a software project?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Lập kế hoạch chất lượng",
+          "en": "Quality Planning"
+         },
+         "tags": [
+          "Delivery"
+         ]
+        },
+        {
+         "id": "dur-07-02",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Triage theo severity và impact, đánh giá release risk, thống nhất fix/defer và bảo vệ người dùng.",
+          "en": "Triage by severity and impact, assess release risk, agree fix/deferral decisions, and protect users."
+         },
+         "full": {
+          "vi": "Xác định severity, workflow bị ảnh hưởng, pattern nguyên nhân, regression risk và test coverage còn lại. Phối hợp engineering và business owner để quyết định fix, defer, mitigate hoặc dừng release. Làm rõ residual risk và lấy quyết định go/no-go từ đúng cấp.",
+          "en": "Establish defect severity, affected workflows, root-cause patterns, regression risk, and remaining test coverage. Work with engineering and business owners to decide whether to fix, defer, mitigate, or stop release. Make residual risk explicit and obtain the appropriate go/no-go decision."
+         },
+         "question": {
+          "vi": "Anh/chị xử lý thế nào khi testing phát hiện nhiều defect ngay trước thời điểm release?",
+          "en": "How do you respond when testing reveals a high number of defects close to release?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Vấn đề chất lượng & defect",
+          "en": "Quality Issues & Defects"
+         },
+         "tags": [
+          "Situational"
+         ]
+        },
+        {
+         "id": "dur-07-03",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Chọn chỉ số gắn với mục tiêu delivery: độ tin cậy milestone, throughput, defect, budget/effort, risk và acceptance.",
+          "en": "Select indicators tied to delivery goals: milestone predictability, throughput, defects, budget/effort, risks, and acceptance."
+         },
+         "full": {
+          "vi": "Chọn một nhóm nhỏ chỉ số có ý nghĩa với mô hình delivery. Kết hợp leading và lagging indicators; diễn giải xu hướng trong bối cảnh thay vì tối ưu một metric riêng lẻ. Làm rõ cách chỉ số kích hoạt việc điều tra, ra quyết định hoặc corrective action.",
+          "en": "Choose a small set of meaningful indicators for the delivery model. Combine leading and lagging indicators; interpret trends and context rather than optimizing a metric in isolation. Explain how indicators trigger investigation, decisions, or corrective actions."
+         },
+         "question": {
+          "vi": "Anh/chị sử dụng những chỉ số nào để theo dõi dự án phần mềm có đang tiến triển đúng kỳ vọng?",
+          "en": "Which indicators do you use to monitor whether a software project is progressing as expected?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Giám sát hiệu suất dự án",
+          "en": "Monitoring Project Performance"
+         },
+         "tags": [
+          "Delivery"
+         ]
+        },
+        {
+         "id": "dur-07-04",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "So sánh actual performance với baseline và forecast; xác định nguyên nhân, phương án, owner và hiệu quả kỳ vọng.",
+          "en": "Compare actual performance with baseline and forecast; identify causes, options, owners, and expected effects."
+         },
+         "full": {
+          "vi": "Xác định threshold hoặc warning signal, xác minh dữ liệu và phân biệt dao động tạm thời với xu hướng kéo dài. Tìm nguyên nhân gốc và chọn hành động tương xứng. Theo dõi xem action có cải thiện forecast hoặc giảm tái diễn không; cập nhật stakeholder và kế hoạch.",
+          "en": "Define thresholds or warning signals, validate data, and distinguish a temporary fluctuation from a persistent trend. Identify root causes and select proportionate actions. Track whether the action changes the forecast or reduces recurrence; update stakeholders and plans."
+         },
+         "question": {
+          "vi": "Anh/chị quyết định khi nào dự án cần corrective action thay vì tiếp tục theo kế hoạch hiện tại như thế nào?",
+          "en": "How do you decide when a project needs corrective action rather than continuing with the current plan?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Hành động khắc phục & phòng ngừa",
+          "en": "Corrective & Preventive Actions"
+         },
+         "tags": [
+          "Technical"
+         ]
+        },
+        {
+         "id": "dur-07-05",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Review acceptance, critical defect, testing, security/operations readiness, rollback, support và approval.",
+          "en": "Review acceptance, critical defects, testing, security/operations readiness, rollback, support, and approval."
+         },
+         "full": {
+          "vi": "Dựa trên release criteria và bằng chứng đã thống nhất. Xác nhận business acceptance, test result, mức độ nghiêm trọng của defect còn mở, deployment plan, data migration, monitoring, support owner, rollback/contingency và stakeholder sign-off. Làm rõ residual risk và người có thẩm quyền go/no-go.",
+          "en": "Use agreed release criteria and evidence. Confirm business acceptance, test results, severity of open defects, deployment plan, data migration, monitoring, support ownership, rollback/contingency, and stakeholder sign-off. Make residual risks and go/no-go authority explicit."
+         },
+         "question": {
+          "vi": "Anh/chị xác định một bản release phần mềm đã sẵn sàng go-live như thế nào?",
+          "en": "How do you determine whether a software release is ready to go live?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Sẵn sàng Go/No-Go",
+          "en": "Go/No-Go Readiness"
+         },
+         "tags": [
+          "Technical"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "dur-08",
+       "title": {
+        "vi": "Đóng dự án & Lessons Learned",
+        "en": "Project Closure & Lessons Learned"
+       },
+       "questions": [
+        {
+         "id": "dur-08-01",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Xác nhận acceptance, nghĩa vụ còn lại, handover, documentation, đóng tài chính/hợp đồng và sign-off.",
+          "en": "Confirm acceptance, outstanding obligations, handover, documentation, financial/contract closure, and sign-off."
+         },
+         "full": {
+          "vi": "Trình bày cách xác minh deliverables và acceptance, đóng hoặc chuyển giao open item, hoàn tất operational handover, lưu trữ hồ sơ, đối soát budget/nghĩa vụ hợp đồng, giải phóng nguồn lực và lấy phê duyệt closure chính thức.",
+          "en": "Explain how you verify deliverables and acceptance, close or transfer open items, complete operational handover, archive project records, reconcile budget/contract obligations, release resources, and obtain formal closure approval."
+         },
+         "question": {
+          "vi": "Anh/chị bảo đảm dự án được đóng chính thức và đầy đủ như thế nào?",
+          "en": "How do you ensure a project is formally and properly closed?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Đóng dự án",
+          "en": "Project Closure"
+         },
+         "tags": [
+          "PMP"
+         ]
+        },
+        {
+         "id": "dur-08-02",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Xác nhận ownership, runbook, knowledge transfer, access, monitoring, support model và known issue.",
+          "en": "Confirm ownership, runbooks, knowledge transfer, access, monitoring, support model, and known issues."
+         },
+         "full": {
+          "vi": "Phối hợp xác định yêu cầu handover từ sớm. Bảo đảm sẵn sàng documentation, thông tin architecture/configuration, quy trình deployment/rollback, monitoring/alerting, đầu mối support, access control, limitation đã biết và training. Lấy xác nhận từ team tiếp nhận.",
+          "en": "Coordinate handover requirements early. Ensure documentation, architecture/configuration information, deployment and rollback procedures, monitoring/alerting, support contacts, access controls, known limitations, and training are ready. Obtain receiving-team acknowledgement."
+         },
+         "question": {
+          "vi": "Anh/chị chuẩn bị giải pháp phần mềm để bàn giao cho đội vận hành hoặc support như thế nào?",
+          "en": "How do you prepare a software solution for handover to the operations or support team?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Bàn giao vận hành",
+          "en": "Operational Handover"
+         },
+         "tags": [
+          "PMP"
+         ]
+        },
+        {
+         "id": "dur-08-03",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Ghi nhận bằng chứng, nguyên nhân, tác động và cải tiến có thể hành động; chỉ định owner và theo dõi.",
+          "en": "Capture specific evidence, causes, impacts, and actionable improvements; assign owners and follow through."
+         },
+         "full": {
+          "vi": "Thu thập feedback trong suốt dự án, không chỉ khi kết thúc. Trao đổi điều gì hiệu quả, điều gì chưa hiệu quả, vì sao và cần thay đổi gì. Chuyển findings thành cải tiến cụ thể có owner và due date; chia sẻ kiến thức có thể tái sử dụng qua kênh phù hợp của tổ chức.",
+          "en": "Collect feedback throughout the project, not only at closure. Discuss what worked, what did not, why, and what should change. Convert findings into actionable improvements with owners and due dates; share reusable knowledge through appropriate organizational channels."
+         },
+         "question": {
+          "vi": "Anh/chị ghi nhận lessons learned và bảo đảm chúng cải thiện các dự án sau như thế nào?",
+          "en": "How do you capture lessons learned and make sure they improve future projects?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Lessons Learned",
+          "en": "Lessons Learned"
+         },
+         "tags": [
+          "PMP"
+         ]
+        },
+        {
+         "id": "dur-08-04",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "So sánh benefits dự kiến với adoption, kết quả vận hành, feedback stakeholder và thước đo đã thống nhất.",
+          "en": "Compare intended benefits with actual adoption, operational results, stakeholder feedback, and agreed measures."
+         },
+         "full": {
+          "vi": "Phân biệt hoàn thành delivery với benefits realization. Review KPI đã thống nhất, adoption, thay đổi quy trình, feedback khách hàng/người dùng và hiệu quả vận hành. Xác định benefit chưa đạt, yếu tố bên ngoài và owner sau dự án cần tiếp tục đo lường.",
+          "en": "Distinguish delivery completion from benefits realization. Review agreed KPIs, adoption, process changes, customer/user feedback, and operational performance. Identify benefits not yet realized, external factors, and any post-project owner needed to continue measurement."
+         },
+         "question": {
+          "vi": "Anh/chị đánh giá dự án có tạo ra business value như kỳ vọng hay không như thế nào?",
+          "en": "How do you evaluate whether the project delivered the intended business value?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Đánh giá kết quả dự án",
+          "en": "Project Outcome Evaluation"
+         },
+         "tags": [
+          "Business"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "dur-09",
+       "title": {
+        "vi": "Agile & Delivery",
+        "en": "Agile & Delivery Management"
+       },
+       "questions": [
+        {
+         "id": "dur-09-01",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Xem xét uncertainty, độ biến động yêu cầu, compliance, contract, availability của stakeholder và delivery constraints.",
+          "en": "Consider uncertainty, requirement volatility, compliance, contract, stakeholder availability, and delivery constraints."
+         },
+         "full": {
+          "vi": "Giải thích Agile, predictive hoặc hybrid là lựa chọn theo bối cảnh. Đánh giá uncertainty của sản phẩm, nhu cầu integration, ràng buộc pháp lý, cam kết cố định, mức độ hợp tác của khách hàng và maturity của team. Giải thích lựa chọn và điều chỉnh governance, không áp dụng framework một cách máy móc.",
+          "en": "Explain that Agile, predictive, or hybrid is a contextual choice. Assess product uncertainty, integration needs, regulatory constraints, fixed commitments, customer collaboration, and team maturity. Justify the approach and adapt governance without applying a framework mechanically."
+         },
+         "question": {
+          "vi": "Anh/chị quyết định mô hình delivery nào phù hợp với một dự án như thế nào?",
+          "en": "How do you decide which delivery approach is suitable for a project?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Cách triển khai Agile",
+          "en": "Agile Delivery Approach"
+         },
+         "tags": [
+          "Agile"
+         ]
+        },
+        {
+         "id": "dur-09-02",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Đồng bộ sprint goal, backlog ưu tiên, capacity, dependency và lịch sử delivery của team.",
+          "en": "Align sprint goal, prioritized backlog, capacity, dependencies, and the team's delivery history."
+         },
+         "full": {
+          "vi": "Trình bày sự phối hợp giữa Product Owner, team và vai trò Scrum Master/PM tùy mô hình. Bảo đảm backlog item đủ rõ, capacity tính đến nghỉ phép/support work, dependency được hiển thị và sprint goal nhất quán. Team cần ownership đối với forecast; tránh áp đặt cam kết tùy tiện.",
+          "en": "Explain the collaboration between Product Owner, team, and Scrum Master/PM role as applicable. Ensure backlog items are sufficiently understood, capacity accounts for leave/support work, dependencies are visible, and the sprint goal is coherent. The team should own its forecast; avoid imposing arbitrary commitments."
+         },
+         "question": {
+          "vi": "Anh/chị hỗ trợ Agile team planning sprint và đưa ra cam kết thực tế như thế nào?",
+          "en": "How do you help an Agile team plan a sprint and make a realistic commitment?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Sprint Planning & cam kết",
+          "en": "Sprint Planning & Commitment"
+         },
+         "tags": [
+          "Agile"
+         ]
+        },
+        {
+         "id": "dur-09-03",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Phát hiện sớm, hiểu blocker, bảo vệ sprint goal và thương lượng lại scope minh bạch.",
+          "en": "Surface the issue early, understand blockers, protect the goal, and renegotiate scope transparently."
+         },
+         "full": {
+          "vi": "Sử dụng visibility hằng ngày và trao đổi trực tiếp với team để hiểu gap. Tháo gỡ impediment, làm rõ dependency và phối hợp Product Owner về lựa chọn scope mà không hy sinh quality. Truyền đạt tác động và đưa phần việc chưa hoàn thành về backlog để refinement đúng cách.",
+          "en": "Use daily visibility and direct team discussion to understand the gap. Remove impediments, clarify dependencies, and collaborate with the Product Owner on scope options without compromising quality. Communicate implications and carry unfinished work through proper backlog refinement."
+         },
+         "question": {
+          "vi": "Anh/chị xử lý thế nào khi team có khả năng không đạt sprint goal?",
+          "en": "How do you respond when a team is unlikely to achieve its sprint goal?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Tiến độ Sprint & blocker",
+          "en": "Sprint Progress & Blockers"
+         },
+         "tags": [
+          "Agile"
+         ]
+        },
+        {
+         "id": "dur-09-04",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Dùng metrics để hiểu team và forecast, không dùng để xếp hạng cá nhân hoặc tạo target máy móc.",
+          "en": "Use metrics for team insight and forecasting, not individual performance ranking or artificial targets."
+         },
+         "full": {
+          "vi": "Đề cập các chỉ số phù hợp như throughput, cycle time, lead time, predictability, escaped defects và mức độ đạt sprint goal. Giải thích bối cảnh và xu hướng. Tránh so sánh velocity giữa các team hoặc xem story point là thước đo productivity.",
+          "en": "Discuss relevant measures such as throughput, cycle time, lead time, predictability, escaped defects, and sprint goal achievement. Explain context and trends. Avoid comparing velocity across teams or treating story points as productivity."
+         },
+         "question": {
+          "vi": "Anh/chị sử dụng Agile metrics nào và tránh lạm dụng chúng như thế nào?",
+          "en": "Which Agile metrics do you use, and how do you avoid misusing them?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Chỉ số Agile",
+          "en": "Agile Metrics"
+         },
+         "tags": [
+          "Agile"
+         ]
+        },
+        {
+         "id": "dur-09-05",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Phân biệt cam kết hợp đồng với flexibility trong triển khai; ưu tiên, sắp xếp và validate theo từng increment.",
+          "en": "Separate contractual commitments from implementation flexibility; prioritize, sequence, and validate incrementally."
+         },
+         "full": {
+          "vi": "Làm rõ contractual baseline nhưng vẫn sử dụng iterative planning, demo, validation sớm và change control minh bạch. Thương lượng trade-off scope trong ranh giới đã thống nhất và xử lý mọi thay đổi hợp đồng theo đúng quy trình.",
+          "en": "Explain how to establish a clear contractual baseline while using iterative planning, demos, early validation, and transparent change control. Negotiate scope trade-offs within agreed boundaries and document any contractual change through the proper process."
+         },
+         "question": {
+          "vi": "Anh/chị áp dụng Agile như thế nào khi dự án có scope, budget hoặc deadline cố định theo hợp đồng?",
+          "en": "How do you apply Agile practices when a project has fixed contractual scope, budget, or deadlines?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Agile trong dự án fixed-scope/hợp đồng",
+          "en": "Agile in Fixed-Scope or Contractual Projects"
+         },
+         "tags": [
+          "Agile"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "dur-10",
+       "title": {
+        "vi": "Lãnh đạo & quản lý đội ngũ",
+        "en": "Leadership & Team Management"
+       },
+       "questions": [
+        {
+         "id": "dur-10-01",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Đồng bộ outcome chung, làm rõ ownership, thống nhất working agreement và điều chỉnh communication.",
+          "en": "Align on shared outcomes, clarify ownership, establish working agreements, and adapt communication."
+         },
+         "full": {
+          "vi": "Trình bày cách tạo mục tiêu chung, làm rõ trách nhiệm và điểm giao tiếp, thống nhất team norm và duy trì transparency. Điều chỉnh cách quản lý theo thế mạnh/phong cách từng người nhưng vẫn giữ accountability và delivery expectation.",
+          "en": "Explain how you create a shared goal, clarify responsibilities and interfaces, agree team norms, and maintain transparency. Adapt your approach to individual strengths and working styles while preserving accountability and delivery expectations."
+         },
+         "question": {
+          "vi": "Anh/chị lãnh đạo một team cross-functional với vai trò, ưu tiên và phong cách làm việc khác nhau như thế nào?",
+          "en": "How do you lead a cross-functional team with different roles, priorities, and working styles?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Dẫn dắt đội đa chức năng",
+          "en": "Leading a Cross-Functional Team"
+         },
+         "tags": [
+          "Leadership"
+         ]
+        },
+        {
+         "id": "dur-10-02",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Tìm nguyên nhân, làm rõ kỳ vọng, tháo gỡ blocker, thống nhất hành động cải thiện và bảo vệ delivery.",
+          "en": "Understand the cause, clarify expectations, remove blockers, agree improvement actions, and protect delivery."
+         },
+         "full": {
+          "vi": "Bắt đầu bằng trao đổi riêng dựa trên dữ kiện. Kiểm tra độ rõ của task, estimate, dependency, workload, kỹ năng và động lực. Thống nhất output và checkpoint cụ thể; hỗ trợ hoặc điều chỉnh công việc khi hợp lý. Nếu tình trạng tiếp diễn, thực hiện quy trình performance của tổ chức và chuẩn bị phương án bảo vệ delivery.",
+          "en": "Start with a private, fact-based conversation. Check task clarity, estimation, dependencies, workload, skills, and motivation. Agree specific outputs and checkpoints; provide support or adjust work where justified. If the pattern continues, follow the organization's performance process and prepare delivery contingencies."
+         },
+         "question": {
+          "vi": "Anh/chị xử lý thế nào với thành viên liên tục không hoàn thành cam kết?",
+          "en": "How would you handle a team member who repeatedly fails to meet commitments?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Thành viên làm việc chưa hiệu quả",
+          "en": "Underperforming Team Member"
+         },
+         "tags": [
+          "Behavioral"
+         ]
+        },
+        {
+         "id": "dur-10-03",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Lắng nghe từng phía, tìm vấn đề cốt lõi, đưa team về mục tiêu chung và thống nhất action cụ thể.",
+          "en": "Hear each perspective, identify the underlying issue, refocus on shared goals, and agree specific actions."
+         },
+         "full": {
+          "vi": "Xử lý xung đột sớm và trao đổi riêng khi phù hợp. Tách dữ kiện khỏi giả định, tìm hiểu lợi ích/ràng buộc và điều phối giải pháp dựa trên mục tiêu dự án cùng nguyên tắc đã thống nhất. Làm rõ ownership và follow up; chỉ escalation khi vượt thẩm quyền hoặc có hành vi nghiêm trọng.",
+          "en": "Address the conflict early and privately where appropriate. Separate facts from assumptions, understand interests and constraints, and facilitate a solution based on project goals and agreed principles. Clarify ownership and follow up; escalate only when the issue exceeds your authority or involves serious misconduct."
+         },
+         "question": {
+          "vi": "Anh/chị giải quyết xung đột giữa các thành viên đang ảnh hưởng đến tiến độ dự án như thế nào?",
+          "en": "How do you resolve conflict between team members that is affecting project progress?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Xung đột trong đội",
+          "en": "Team Conflict"
+         },
+         "tags": [
+          "Behavioral"
+         ]
+        },
+        {
+         "id": "dur-10-04",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Giao outcome kèm authority, boundary, support, checkpoint và kỳ vọng escalation rõ ràng.",
+          "en": "Delegate outcomes with clear authority, boundaries, support, checkpoints, and escalation expectations."
+         },
+         "full": {
+          "vi": "Ghép trách nhiệm với năng lực và authority. Xác định output, ranh giới quyết định, dependency, support và checkpoint. Tránh micromanagement nhưng không đồng nhất trao quyền với việc không follow up. PM vẫn chịu trách nhiệm về coordination và transparency ở cấp dự án.",
+          "en": "Match responsibility to capability and authority. Define expected output, decision boundaries, dependencies, support available, and review points. Avoid micromanagement, but do not confuse empowerment with absence of follow-up. The PM remains accountable for project-level coordination and transparency."
+         },
+         "question": {
+          "vi": "Anh/chị phân quyền công việc nhưng vẫn duy trì accountability đối với kết quả dự án như thế nào?",
+          "en": "How do you delegate work while maintaining accountability for project outcomes?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Ủy quyền & trách nhiệm",
+          "en": "Delegation & Accountability"
+         },
+         "tags": [
+          "Leadership"
+         ]
+        },
+        {
+         "id": "dur-10-05",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Kết nối công việc với mục tiêu, ghi nhận đóng góp, giảm trở ngại, quản lý workload và lắng nghe team.",
+          "en": "Connect work to purpose, recognize contributions, remove friction, manage workload, and listen to the team."
+         },
+         "full": {
+          "vi": "Tìm hiểu điều tạo động lực và trở ngại của team. Làm rõ ưu tiên/tiến độ, ghi nhận đóng góp có ý nghĩa, bảo vệ focus, xử lý quá tải và tạo môi trường an toàn để nêu vấn đề. Không chỉ dựa vào hoạt động giao lưu hoặc lời động viên.",
+          "en": "Understand what motivates the team and what creates friction. Make priorities and progress visible, recognize meaningful contributions, protect focus, address overload, and create a safe way to raise concerns. Avoid relying only on social activities or motivational language."
+         },
+         "question": {
+          "vi": "Anh/chị duy trì động lực và sự gắn kết của team trong một dự án nhiều áp lực như thế nào?",
+          "en": "How do you maintain team motivation and engagement during a demanding project?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Động lực & gắn kết đội ngũ",
+          "en": "Motivation & Team Engagement"
+         },
+         "tags": [
+          "Leadership"
+         ]
+        },
+        {
+         "id": "dur-10-06",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Chọn điểm cụ thể, đáng tin; giải thích tác động, hành động cải thiện và bằng chứng tiến bộ.",
+          "en": "Be specific and credible; explain impact, actions taken, and evidence of progress."
+         },
+         "full": {
+          "vi": "Chọn điểm phát triển thực tế nhưng không làm suy yếu yêu cầu cốt lõi của vị trí. Tránh biến điểm mạnh thành điểm yếu hoặc trả lời chung chung. Giải thích khi nào điểm yếu xuất hiện, cách bạn nhận ra, hành vi/quy trình đã thay đổi và cách đánh giá tiến bộ. Ví dụ có thể là điều chỉnh giao tiếp với stakeholder hoặc cân bằng sự đồng cảm với accountability rõ ràng.",
+          "en": "Choose a genuine development area that does not undermine a core requirement of the role. Avoid disguised strengths or generic answers. Explain when the weakness appears, how you recognized it, what behavior or process you changed, and how you assess progress. Possible areas include adapting stakeholder communication or balancing empathy with clear accountability."
+         },
+         "question": {
+          "vi": "Một khía cạnh trong năng lực lãnh đạo mà anh/chị đang chủ động cải thiện là gì?",
+          "en": "What is one area of your leadership that you are actively working to improve?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Điểm yếu lãnh đạo & tự cải thiện",
+          "en": "Leadership Weakness & Self-Improvement"
+         },
+         "tags": [
+          "Behavioral"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "dur-11",
+       "title": {
+        "vi": "Stakeholder & giao tiếp",
+        "en": "Stakeholder Management & Communication"
+       },
+       "questions": [
+        {
+         "id": "dur-11-01",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Mapping influence, interest, expectation, decision authority và cách communication phù hợp.",
+          "en": "Map influence, interest, expectations, decision authority, and preferred communication."
+         },
+         "full": {
+          "vi": "Xác định stakeholder nội bộ/bên ngoài, lợi ích, mức ảnh hưởng, tác động và vai trò trong decision/acceptance. Điều chỉnh tần suất, hình thức, mức độ chi tiết và escalation theo nhu cầu cũng như risk của dự án.",
+          "en": "Identify internal and external stakeholders, their interests, influence, impact, and role in decisions or acceptance. Tailor engagement frequency, format, detail, and escalation according to their needs and the project's risk."
+         },
+         "question": {
+          "vi": "Anh/chị xác định stakeholder chính và quyết định cách engagement với từng bên như thế nào?",
+          "en": "How do you identify key stakeholders and decide how to engage with each of them?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Nhận diện & gắn kết stakeholder",
+          "en": "Stakeholder Identification & Engagement"
+         },
+         "tags": [
+          "Business"
+         ]
+        },
+        {
+         "id": "dur-11-02",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Làm rõ lợi ích cốt lõi, so sánh tác động, điều phối trade-off và lấy quyết định từ người có trách nhiệm.",
+          "en": "Surface underlying interests, compare impacts, facilitate trade-offs, and secure an accountable decision."
+         },
+         "full": {
+          "vi": "Lắng nghe từng stakeholder, phân biệt lập trường được nêu với nhu cầu bên dưới. Dùng mục tiêu chung và dữ liệu để so sánh phương án. Làm rõ hệ quả, điều phối đồng thuận khi có thể và escalation xung đột ưu tiên chưa giải quyết được đến đúng người ra quyết định.",
+          "en": "Listen to each stakeholder and distinguish stated positions from underlying needs. Use shared objectives and evidence to compare options. Make consequences explicit, facilitate agreement where possible, and escalate unresolved priority conflicts to the appropriate decision-maker."
+         },
+         "question": {
+          "vi": "Anh/chị xử lý thế nào khi các stakeholder có kỳ vọng hoặc ưu tiên mâu thuẫn?",
+          "en": "How do you handle stakeholders who have conflicting expectations or priorities?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Kỳ vọng stakeholder mâu thuẫn",
+          "en": "Conflicting Stakeholder Expectations"
+         },
+         "tags": [
+          "Situational"
+         ]
+        },
+        {
+         "id": "dur-11-03",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Hiểu mục tiêu business và ràng buộc kỹ thuật; đánh giá trade-off và đưa ra lựa chọn khả thi.",
+          "en": "Understand business intent and technical constraints; assess trade-offs and present feasible options."
+         },
+         "full": {
+          "vi": "Không mặc định đứng về phía nào. Làm rõ business outcome, technical concern, assumptions và bằng chứng. Đánh giá scope, schedule, cost, quality và risk. Tìm phương án như chia phase, đơn giản hóa hoặc đổi ưu tiên. Trình bày trade-off để đúng cấp có thẩm quyền quyết định; sau đó cập nhật plan và ownership.",
+          "en": "Do not automatically side with either party. Clarify the business outcome, technical concern, assumptions, and evidence. Assess scope, schedule, cost, quality, and risk. Explore alternatives such as phasing, simplifying, or reprioritizing. Present trade-offs and let the authorized parties decide; then update the plan and ownership."
+         },
+         "question": {
+          "vi": "Anh/chị xử lý thế nào khi khách hàng yêu cầu một tính năng nhưng engineering team lo ngại về tính khả thi?",
+          "en": "How would you handle a disagreement between a customer requesting a feature and an engineering team concerned about feasibility?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Bất đồng giữa khách hàng & kỹ thuật",
+          "en": "Customer & Engineering Disagreement"
+         },
+         "tags": [
+          "Situational"
+         ]
+        },
+        {
+         "id": "dur-11-04",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Truyền thông sớm, chịu trách nhiệm về dữ kiện, giải thích tác động, đưa lựa chọn và thống nhất bước tiếp theo.",
+          "en": "Communicate early, own the facts, explain impact, offer options, and agree next steps."
+         },
+         "full": {
+          "vi": "Tránh để khách hàng bất ngờ và tránh giải thích theo hướng phòng thủ. Trình bày dữ kiện đã xác minh, nguyên nhân gap, tác động, hành động đã thực hiện và lựa chọn thực tế. Làm rõ điều gì có thể/không thể kiểm soát. Ghi nhận decision và thực hiện đúng cam kết.",
+          "en": "Avoid surprises and defensive explanations. Present verified facts, what caused the gap, impact, actions already taken, and realistic options. Be clear about what is and is not controllable. Record decisions and follow through on commitments."
+         },
+         "question": {
+          "vi": "Anh/chị trao đổi với khách hàng như thế nào khi dự án không thể đáp ứng một kỳ vọng quan trọng?",
+          "en": "How do you communicate with a customer when the project cannot meet an important expectation?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Giao tiếp khó với khách hàng",
+          "en": "Difficult Customer Communication"
+         },
+         "tags": [
+          "Communication"
+         ]
+        },
+        {
+         "id": "dur-11-05",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Bắt đầu bằng business impact, status, decision cần thiết, options và recommendation; giữ detail để tham chiếu.",
+          "en": "Lead with business impact, status, decision needed, options, and recommendation; keep detail available."
+         },
+         "full": {
+          "vi": "Cấu trúc communication theo điều audience quan tâm: outcome, variance trọng yếu, exposure, decision và hệ quả. Dùng visual/summary ngắn gọn, phân biệt facts với forecast và tránh technical detail không ảnh hưởng đến quyết định.",
+          "en": "Structure communication around what matters to the audience: outcomes, material variances, exposure, decisions, and consequences. Use concise visuals or summaries, distinguish facts from forecasts, and avoid unnecessary technical detail unless it changes the decision."
+         },
+         "question": {
+          "vi": "Anh/chị truyền đạt thông tin dự án phức tạp cho senior management hoặc executive như thế nào?",
+          "en": "How do you communicate complex project information to senior management or executives?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Giao tiếp với lãnh đạo",
+          "en": "Executive Communication"
+         },
+         "tags": [
+          "Communication"
+         ]
+        },
+        {
+         "id": "dur-11-06",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Đáng tin cậy, minh bạch, nhất quán, phản hồi kịp thời và rõ ràng về cam kết/risk.",
+          "en": "Be reliable, transparent, consistent, responsive, and explicit about commitments and risks."
+         },
+         "full": {
+          "vi": "Xây dựng trust bằng communication có nhịp ổn định, cam kết thực tế, escalation sớm, lắng nghe chủ động và follow-through. Thừa nhận uncertainty và sai sót thay vì che giấu. Điều chỉnh cách giao tiếp theo stakeholder nhưng không thay đổi sự thật cốt lõi.",
+          "en": "Build trust through predictable communication, realistic commitments, early escalation, active listening, and follow-through. Acknowledge uncertainty and mistakes rather than hiding them. Adapt communication to stakeholder needs without changing the underlying facts."
+         },
+         "question": {
+          "vi": "Anh/chị xây dựng và duy trì niềm tin với stakeholder trong suốt dự án như thế nào?",
+          "en": "How do you build and maintain trust with stakeholders throughout a project?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Xây dựng niềm tin với stakeholder",
+          "en": "Building Stakeholder Trust"
+         },
+         "tags": [
+          "Behavioral"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "dur-12",
+       "title": {
+        "vi": "Hiểu biết Product & Business",
+        "en": "Product & Business Understanding"
+       },
+       "questions": [
+        {
+         "id": "dur-12-01",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Kết nối delivery decision với business objective, benefit đo lường được và ưu tiên thay đổi.",
+          "en": "Connect delivery decisions to business objectives, measurable benefits, and changing priorities."
+         },
+         "full": {
+          "vi": "Hiểu business problem, target user, outcome kỳ vọng và success measure. Review lại khi ưu tiên và quyết định change. Đặt câu hỏi với công việc tiêu tốn effort nhưng không hỗ trợ outcome đã thống nhất; mời business owner tham gia khi cần trade-off về value.",
+          "en": "Understand the business problem, target users, expected outcomes, and success measures. Revisit them during prioritization and change decisions. Challenge work that consumes effort without supporting agreed outcomes, and involve the business owner when value trade-offs are required."
+         },
+         "question": {
+          "vi": "Anh/chị bảo đảm dự án luôn phù hợp với business value dự kiến như thế nào?",
+          "en": "How do you make sure the project remains aligned with its intended business value?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Hiểu giá trị kinh doanh",
+          "en": "Understanding Business Value"
+         },
+         "tags": [
+          "Business"
+         ]
+        },
+        {
+         "id": "dur-12-02",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Cân bằng cam kết release với usability, maintainability, technical debt, adoption và roadmap priority.",
+          "en": "Balance release commitments with usability, maintainability, technical debt, adoption, and roadmap priorities."
+         },
+         "full": {
+          "vi": "Giải thích khác biệt giữa bàn giao một project outcome xác định và phát triển product theo thời gian. Phối hợp product/business owner để minh bạch trade-off, bảo vệ quality/maintainability thiết yếu và tránh chỉ tối ưu cho milestone ngắn hạn.",
+          "en": "Explain the difference between delivering a defined project outcome and evolving a product over time. Work with product/business owners to make trade-offs visible, protect essential quality and maintainability, and avoid optimizing only for a short-term milestone."
+         },
+         "question": {
+          "vi": "Anh/chị cân bằng cam kết delivery của dự án với nhu cầu dài hạn của sản phẩm như thế nào?",
+          "en": "How do you balance project delivery commitments with the longer-term needs of a product?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Góc nhìn Product và Project",
+          "en": "Product vs Project Perspective"
+         },
+         "tags": [
+          "Business"
+         ]
+        },
+        {
+         "id": "dur-12-03",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Làm rõ problem/outcome, khảo sát phương án, xác nhận feasibility và xác định acceptance.",
+          "en": "Clarify the problem and outcome, explore options, validate feasibility, and define acceptance."
+         },
+         "full": {
+          "vi": "Điều phối trao đổi giữa business và technical stakeholder. Làm rõ user, process, constraints, data, integration và non-functional needs. Phối hợp architect/SME đánh giá options và risks, sau đó validate giải pháp theo business value và acceptance criteria.",
+          "en": "Facilitate discussion between business and technical stakeholders. Clarify users, process, constraints, data, integrations, and non-functional needs. Work with architects/SMEs to assess options and risks, then validate the proposed solution against business value and acceptance criteria."
+         },
+         "question": {
+          "vi": "Anh/chị chuyển một nhu cầu business thành giải pháp khả thi cho delivery team như thế nào?",
+          "en": "How do you translate a business need into a solution that is feasible for the delivery team?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Business requirements & tính khả thi",
+          "en": "Business Requirements & Feasibility"
+         },
+         "tags": [
+          "Business"
+         ]
+        },
+        {
+         "id": "dur-12-04",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Xác định outcome metric như adoption, task success, operational efficiency, customer feedback và business impact.",
+          "en": "Define outcome metrics such as adoption, task success, operational efficiency, customer feedback, and business impact."
+         },
+         "full": {
+          "vi": "Bắt đầu từ problem và thay đổi hành vi kỳ vọng. Chọn baseline và post-release measure, xác định data source/owner và thống nhất thời gian review. Kết hợp quantitative metric với feedback user/customer; phân biệt correlation với impact đã được chứng minh.",
+          "en": "Start with the problem and expected behavior change. Select a baseline and post-release measures, identify data sources and owners, and agree a review period. Combine quantitative metrics with user/customer feedback; distinguish correlation from demonstrated impact."
+         },
+         "question": {
+          "vi": "Anh/chị đo lường một feature hoặc solution đã release có thành công hay không như thế nào?",
+          "en": "How would you measure whether a delivered feature or solution is successful after release?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Đo lường kết quả sản phẩm/dự án",
+          "en": "Measuring Product or Project Outcomes"
+         },
+         "tags": [
+          "Business"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "dur-13",
+       "title": {
+        "vi": "Kiến thức kỹ thuật & giải quyết vấn đề",
+        "en": "Technical Knowledge & Problem Solving"
+       },
+       "questions": [
+        {
+         "id": "dur-13-01",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Cho thấy technical literacy hỗ trợ clarification, trao đổi estimate, nhận diện dependency và quản lý risk ra sao.",
+          "en": "Show how technical literacy improves clarification, estimation discussions, dependency awareness, and risk management."
+         },
+         "full": {
+          "vi": "Giải thích hiểu biết về SDLC, architecture concepts, testing, deployment và integration giúp bạn đặt câu hỏi tốt hơn và điều phối decision như thế nào. Nhấn mạnh PM hỗ trợ quyết định kỹ thuật có cơ sở nhưng không thay thế specialist hoặc nhận chuyên môn vượt quá kinh nghiệm thực tế.",
+          "en": "Explain how understanding SDLC, architecture concepts, testing, deployment, and integrations helps you ask better questions and facilitate decisions. Emphasize that a PM enables sound technical decisions but does not replace specialists or claim expertise beyond their experience."
+         },
+         "question": {
+          "vi": "Nền tảng kỹ thuật hỗ trợ anh/chị quản lý dự án phần mềm hiệu quả như thế nào?",
+          "en": "How does your technical background help you manage software projects effectively?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Hiểu biết kỹ thuật của PM",
+          "en": "Technical Understanding for a PM"
+         },
+         "tags": [
+          "Technical"
+         ]
+        },
+        {
+         "id": "dur-13-02",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Minh bạch về giới hạn kinh nghiệm, làm rõ outcome/constraint, huy động SME, đánh giá feasibility/risk và tạo checkpoint validation.",
+          "en": "Be transparent, clarify outcomes and constraints, involve SMEs, assess feasibility/risk, and create validation checkpoints."
+         },
+         "full": {
+          "vi": "Không phóng đại chuyên môn. Làm rõ business goal, technical requirement, acceptance criteria, năng lực team và dependency. Huy động architect/specialist đánh giá feasibility và risk. Xác định proof point, checkpoint và ownership. PM chịu trách nhiệm coordination delivery; technical expert chịu trách nhiệm đánh giá chuyên môn sâu.",
+          "en": "Do not overstate expertise. Clarify business goals, technical requirements, acceptance criteria, team capability, and dependencies. Engage architects or specialists to assess feasibility and risks. Define proof points, checkpoints, and ownership. The PM remains accountable for delivery coordination while technical experts own specialist judgments."
+         },
+         "question": {
+          "vi": "Anh/chị quản lý một lĩnh vực kỹ thuật mà bản thân chưa có kinh nghiệm trực tiếp như thế nào?",
+          "en": "How do you manage a technical area where you do not have direct experience?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Quản lý bất định kỹ thuật",
+          "en": "Managing Technical Uncertainty"
+         },
+         "tags": [
+          "Situational"
+         ]
+        },
+        {
+         "id": "dur-13-03",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Làm rõ tác động, đánh giá risk và cost of delay, thống nhất allocation bền vững với product/engineering.",
+          "en": "Make impact visible, assess risk and cost of delay, and agree a sustainable allocation with product/engineering."
+         },
+         "full": {
+          "vi": "Không xem mọi technical debt có mức độ như nhau. Phối hợp engineering xác định tác động đến reliability, security, maintainability và delivery. Định lượng hệ quả khi có thể và đưa ra lựa chọn như remediation có mục tiêu, incremental refactoring hoặc allocation capacity theo kế hoạch. Đồng bộ với product/business priority.",
+          "en": "Avoid treating all technical debt equally. Work with engineering to identify reliability, security, maintainability, and delivery impacts. Quantify consequences where possible and present options such as targeted remediation, incremental refactoring, or planned capacity allocation. Align with product/business priorities."
+         },
+         "question": {
+          "vi": "Anh/chị xử lý technical debt như thế nào khi nó cạnh tranh với việc phát triển feature mới?",
+          "en": "How do you handle technical debt when it competes with new feature delivery?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Technical Debt",
+          "en": "Technical Debt"
+         },
+         "tags": [
+          "Technical"
+         ]
+        },
+        {
+         "id": "dur-13-04",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Mapping system, interface, data ownership, environment, dependency, security và end-to-end testing.",
+          "en": "Map systems, interfaces, data ownership, environments, dependencies, security, and end-to-end testing."
+         },
+         "full": {
+          "vi": "Xác định system/owner, interface contract, data flow, authentication/security, environment readiness, vendor dependency, failure handling và monitoring. Lập kế hoạch integration testing sớm và validate business scenario end-to-end, không chỉ từng component riêng lẻ.",
+          "en": "Identify systems and owners, interface contracts, data flows, authentication/security, environment readiness, vendor dependencies, failure handling, and monitoring. Plan integration testing early and validate end-to-end business scenarios, not only individual components."
+         },
+         "question": {
+          "vi": "Anh/chị lưu ý những gì khi quản lý dự án có nhiều system integration?",
+          "en": "What do you consider when managing a project with multiple system integrations?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Tích hợp hệ thống & dependency",
+          "en": "System Integration & Dependencies"
+         },
+         "tags": [
+          "Technical"
+         ]
+        },
+        {
+         "id": "dur-13-05",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Định nghĩa problem bằng dữ liệu, cùng chuyên gia tìm nguyên nhân, kiểm chứng giả thuyết và xác nhận corrective action.",
+          "en": "Define the problem with evidence, investigate causes with experts, test hypotheses, and verify corrective action."
+         },
+         "full": {
+          "vi": "Xác định phạm vi, tần suất, tác động và bằng chứng có thể tái hiện. Điều phối investigation có cấu trúc với specialist liên quan; phân biệt symptom với cause và tránh blame. Thống nhất thử nghiệm/corrective action, owner và success measure. Xác minh tần suất tái diễn hoặc tác động đã giảm.",
+          "en": "Establish scope, frequency, impact, and reproducible evidence. Facilitate structured investigation with relevant specialists; distinguish symptoms from causes and avoid blame. Agree experiments or corrective actions, owners, and success measures. Verify that recurrence or impact has reduced."
+         },
+         "question": {
+          "vi": "Anh/chị tiếp cận một vấn đề kỹ thuật hoặc delivery tái diễn nhưng chưa rõ nguyên nhân gốc như thế nào?",
+          "en": "How do you approach a recurring technical or delivery problem when the root cause is unclear?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Giải quyết root cause",
+          "en": "Root-Cause Problem Solving"
+         },
+         "tags": [
+          "Technical"
+         ]
+        },
+        {
+         "id": "dur-13-06",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Xác định yêu cầu từ sớm, huy động security/compliance owner, tích hợp control vào delivery và lưu bằng chứng.",
+          "en": "Identify applicable requirements early, involve security/compliance owners, include controls in delivery, and retain evidence."
+         },
+         "full": {
+          "vi": "Không giả định PM tự xác định technical control. Xác định policy, regulation, data classification, access requirement và review gate áp dụng. Huy động security, legal, compliance và architecture specialist; đưa hoạt động/bằng chứng bắt buộc vào plan và release criteria.",
+          "en": "Do not assume the PM independently defines technical controls. Identify applicable policies, regulations, data classifications, access requirements, and review gates. Involve security, legal, compliance, and architecture specialists; include required activities and evidence in the plan and release criteria."
+         },
+         "question": {
+          "vi": "Anh/chị bảo đảm các yêu cầu security và compliance được xem xét trong quá trình software delivery như thế nào?",
+          "en": "How do you make sure security and compliance considerations are addressed during software delivery?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Nhận thức bảo mật & tuân thủ",
+          "en": "Security & Compliance Awareness"
+         },
+         "tags": [
+          "Technical"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "dur-14",
+       "title": {
+        "vi": "Phù hợp, kỳ vọng & kết thúc",
+        "en": "Mutual Fit, Expectations & Closing"
+       },
+       "questions": [
+        {
+         "id": "dur-14-01",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Kết nối động lực thực tế, định hướng nghề nghiệp, phạm vi role và giá trị bạn có thể đóng góp.",
+          "en": "Connect genuine motivation, career direction, role scope, and the value you can contribute."
+         },
+         "full": {
+          "vi": "Giải thích điều bạn muốn đóng góp và phát triển, dựa trên trách nhiệm thực tế của role. Tránh chỉ trích công ty hiện tại/trước đây. Thể hiện động lực đến từ công việc, môi trường và định hướng chứ không chỉ chức danh.",
+          "en": "Explain what you want to contribute and develop, using the role's actual responsibilities. Avoid criticizing a current or previous employer. Show that your motivation is based on the work, environment, and direction rather than title alone."
+         },
+         "question": {
+          "vi": "Điều gì khiến anh/chị quan tâm nhất đến vị trí này và vì sao anh/chị cân nhắc thay đổi công việc vào thời điểm hiện tại?",
+          "en": "What interests you most about this role and why are you considering a move now?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Động lực ứng tuyển",
+          "en": "Motivation for the Role"
+         },
+         "tags": [
+          "Positioning"
+         ]
+        },
+        {
+         "id": "dur-14-02",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Nêu yếu tố cụ thể đã xác minh về công ty và kết nối với kinh nghiệm, mối quan tâm của bạn.",
+          "en": "Reference specific, verified company factors and connect them to your experience and interests."
+         },
+         "full": {
+          "vi": "Chuẩn bị 2--3 lý do riêng của công ty, chẳng hạn product/domain, customer segment, engineering environment, business direction hoặc delivery challenge. Giải thích vì sao các yếu tố đó có ý nghĩa với bạn và kinh nghiệm của bạn có thể đóng góp thế nào. Tránh lời khen chung chung có thể dùng cho mọi công ty.",
+          "en": "Prepare two or three company-specific reasons, such as product/domain, customer segment, engineering environment, business direction, or delivery challenges. Explain why these matter to you and how your experience could contribute. Avoid generic praise that could apply to any company."
+         },
+         "question": {
+          "vi": "Vì sao anh/chị muốn làm việc tại công ty chúng tôi?",
+          "en": "Why do you want to work for our company?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Vì sao chọn công ty này",
+          "en": "Why This Company"
+         },
+         "tags": [
+          "Positioning"
+         ]
+        },
+        {
+         "id": "dur-14-03",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Tìm hiểu bối cảnh trước, đánh giá delivery và quan hệ, thống nhất ưu tiên rồi triển khai cải tiến có mục tiêu.",
+          "en": "Learn context first, assess delivery and relationships, align priorities, then implement targeted improvements."
+         },
+         "full": {
+          "vi": "Chia câu trả lời thành ba giai đoạn: 30 ngày đầu tìm hiểu con người, quy trình, khách hàng, công cụ và tình trạng dự án; 30 ngày tiếp theo đánh giá scope, schedule, resources, risks, quality và communication; 30 ngày cuối triển khai một số cải tiến đã thống nhất. Tránh hứa thay đổi lớn khi chưa hiểu bối cảnh.",
+          "en": "Structure the answer in three stages: first 30 days to understand people, process, customers, tools, and project status; next 30 days to assess scope, schedule, resources, risks, quality, and communication; final 30 days to implement a small number of agreed improvements. Avoid promising major changes before understanding the context."
+         },
+         "question": {
+          "vi": "Ưu tiên của anh/chị trong 90 ngày đầu tiên ở vị trí này sẽ là gì?",
+          "en": "What would your priorities be during your first 90 days in this role?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "90 ngày đầu tiên",
+          "en": "First 90 Days"
+         },
+         "tags": [
+          "Role Fit"
+         ]
+        },
+        {
+         "id": "dur-14-04",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Làm rõ outcome, KPI, trách nhiệm delivery, decision authority và thách thức chính.",
+          "en": "Clarify outcomes, KPIs, delivery responsibilities, decision authority, and key challenges."
+         },
+         "full": {
+          "vi": "Hỏi về outcome kỳ vọng, project portfolio, trách nhiệm với khách hàng, reporting line, mức tự chủ về scope/resources/escalation và thách thức trước mắt. Lắng nghe sự tương xứng giữa accountability và authority. Đây cũng là cơ hội làm rõ nhu cầu quan trọng nhất của nhà tuyển dụng.",
+          "en": "Ask about expected outcomes, project portfolio, customer responsibilities, reporting line, autonomy over scope/resources/escalation, and the biggest near-term challenges. Listen for alignment between accountability and authority. This is also a chance to clarify what the employer needs most."
+         },
+         "question": {
+          "vi": "Thành công của người đảm nhiệm vị trí này trong 3--6 tháng đầu sẽ được đánh giá như thế nào?",
+          "en": "What would success look like for the person in this role during the first three to six months?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Kỳ vọng vai trò & thước đo thành công",
+          "en": "Role Expectations & Success Measures"
+         },
+         "tags": [
+          "Role Fit"
+         ]
+        },
+        {
+         "id": "dur-14-05",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Tìm hiểu decision-making, collaboration, feedback, autonomy, accountability và cách phối hợp cross-functional.",
+          "en": "Explore decision-making, collaboration, feedback, autonomy, accountability, and cross-functional practices."
+         },
+         "full": {
+          "vi": "Hỏi ví dụ cụ thể thay vì chỉ dựa vào tuyên bố văn hóa. Tìm hiểu cách team giải quyết bất đồng, feedback, ra quyết định, xử lý workload và cân bằng autonomy với accountability. Đánh giá môi trường có hỗ trợ cách bạn làm việc hiệu quả hay không.",
+          "en": "Ask for concrete examples rather than relying only on culture statements. Explore how teams resolve disagreement, share feedback, make decisions, handle workload, and balance autonomy with accountability. Assess whether the environment supports the way you work effectively."
+         },
+         "question": {
+          "vi": "Anh/chị có thể mô tả văn hóa làm việc và môi trường collaboration của team không?",
+          "en": "How would you describe the team's working culture and collaboration environment?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Môi trường & văn hóa làm việc",
+          "en": "Work Environment & Culture"
+         },
+         "tags": [
+          "Role Fit"
+         ]
+        },
+        {
+         "id": "dur-14-06",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Tìm hiểu hướng phát triển về trách nhiệm, domain expertise, leadership, product hoặc delivery management.",
+          "en": "Understand possible growth in responsibility, domain expertise, leadership, product, or delivery management."
+         },
+         "full": {
+          "vi": "Tìm hiểu cách công ty hỗ trợ performance/development, các lộ trình phát triển và việc growth dựa trên ownership delivery rộng hơn, people leadership, domain specialization hay đóng góp product/business. Giữ trao đổi gắn với role thay vì chỉ hỏi thời điểm thăng chức.",
+          "en": "Explore how performance and development are supported, what progression paths exist, and whether growth is based on broader delivery ownership, people leadership, domain specialization, or product/business contribution. Keep the discussion grounded in the role rather than asking only about promotion timing."
+         },
+         "question": {
+          "vi": "Công ty có những cơ hội phát triển nào cho người đảm nhiệm vị trí này?",
+          "en": "What development opportunities are available for someone growing in this role?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Cơ hội phát triển nghề nghiệp",
+          "en": "Career Development Opportunities"
+         },
+         "tags": [
+          "Role Fit"
+         ]
+        },
+        {
+         "id": "dur-14-07",
+         "type": "Question",
+         "important": false,
+         "quick": {
+          "vi": "Nêu range đã nghiên cứu, làm rõ gross/net và total package, đồng thời cởi mở theo scope thực tế của role.",
+          "en": "State a researched range, clarify gross/net and total package, and remain open to the full role scope."
+         },
+         "full": {
+          "vi": "Chuẩn bị target range, mức mong muốn và mức tối thiểu có thể chấp nhận trước buổi phỏng vấn. Dựa trên market data, scope role, seniority, industry và giá trị bạn mang lại. Làm rõ gross hay net, đồng thời xem xét bonus, benefits, review cycle và thành phần compensation khác. Tránh đưa ra con số thiếu cơ sở hoặc tự hạ giá trị khi thương lượng.",
+          "en": "Prepare a target range, preferred figure, and acceptable minimum before the interview. Base the range on market data, role scope, seniority, industry, and your value. Clarify whether figures are gross or net and consider bonus, benefits, review cycle, and other compensation components. Avoid giving an unsupported number or negotiating against yourself."
+         },
+         "question": {
+          "vi": "Mức lương kỳ vọng của anh/chị cho vị trí này là bao nhiêu?",
+          "en": "What are your salary expectations for this position?"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Lương kỳ vọng",
+          "en": "Salary Expectations"
+         },
+         "tags": [
+          "Salary"
+         ]
+        },
+        {
+         "id": "dur-14-08",
+         "type": "Say",
+         "important": false,
+         "quick": {
+          "vi": "Đặt một số câu hỏi có giá trị về success, delivery challenge, authority, team structure và business context.",
+          "en": "Ask a small number of high-value questions about success, delivery challenges, authority, team structure, and business context."
+         },
+         "full": {
+          "vi": "Ưu tiên câu hỏi dựa trên những điểm chưa rõ. Ví dụ: tiêu chí thành công trong 3--6 tháng đầu; delivery challenge lớn nhất; mô hình Agile/Hybrid; reporting line và decision authority của PM; domain dự án và nhóm khách hàng; cách công ty ứng dụng technology/AI trong delivery. Tránh hỏi lại nội dung đã được giải đáp hoặc có sẵn trên website công ty.",
+          "en": "Prioritize questions based on what remains unclear. Examples: success criteria in the first 3--6 months; the team's biggest delivery challenge; Agile/Hybrid delivery model; PM reporting line and decision authority; project domains and customer segments; and how the company uses technology or AI in delivery. Avoid asking questions already answered during the interview or on the company's public website."
+         },
+         "question": {
+          "vi": "Hỏi về tiêu chí thành công, thách thức delivery, quyền hạn và cấu trúc đội",
+          "en": "Ask about success, delivery challenges, authority and team setup"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Câu hỏi cho interviewer",
+          "en": "Questions for the Interviewer"
+         },
+         "tags": [
+          "Communication"
+         ]
+        },
+        {
+         "id": "dur-14-09",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Xác nhận các vòng còn lại, timeline dự kiến, quy trình ra quyết định và kênh liên lạc.",
+          "en": "Confirm remaining interview stages, expected timeline, decision process, and communication channel."
+         },
+         "full": {
+          "vi": "Trước khi kết thúc, hỏi lịch sự về bước tiếp theo, thông tin bổ sung nếu có và thời điểm dự kiến nhận phản hồi. Không gây áp lực để interviewer phải đưa ra quyết định ngay.",
+          "en": "Before closing, politely ask what the next steps are, whether additional information is needed, and when you may expect an update. Do not pressure the interviewer for an immediate decision."
+         },
+         "question": {
+          "vi": "Làm rõ quy trình tuyển dụng",
+          "en": "Clarify the Hiring Process"
+         },
+         "v": 4,
+         "tags": [
+          "Role Fit"
+         ]
+        },
+        {
+         "id": "dur-14-10",
+         "type": "Say",
+         "important": false,
+         "quick": {
+          "vi": "Cảm ơn interviewer, khẳng định lại sự quan tâm phù hợp và kết thúc tự tin, không nói quá dài.",
+          "en": "Thank the interviewer, reaffirm relevant interest, and close confidently without overexplaining."
+         },
+         "full": {
+          "vi": "Nếu phù hợp, tóm tắt một hoặc hai lý do vị trí phù hợp và một đóng góp bạn có thể mang lại. Cảm ơn interviewer vì thời gian và kết thúc tự nhiên. Tránh đưa ra tuyên bố lớn mới hoặc bắt đầu lại nội dung phỏng vấn vào phút cuối.",
+          "en": "Summarize one or two reasons the role is relevant and one contribution you could bring, if appropriate. Thank the interviewer for their time and close naturally. Avoid introducing major new claims or restarting the interview at the last moment."
+         },
+         "question": {
+          "vi": "Cảm ơn, khẳng định sự quan tâm và kết thúc tự tin",
+          "en": "Thank them, reaffirm interest and close with confidence"
+         },
+         "v": 4,
+         "topic": {
+          "vi": "Kết thúc chuyên nghiệp",
+          "en": "Professional Closing"
+         },
+         "tags": [
+          "Communication"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "aft",
+     "title": {
+      "vi": "Sau phỏng vấn",
+      "en": "After Interview"
+     },
+     "short": {
+      "vi": "3. Sau",
+      "en": "3. After"
+     },
+     "sections": [
+      {
+       "id": "aft-01",
+       "title": {
+        "vi": "Tóm tắt buổi phỏng vấn",
+        "en": "Interview Recap"
+       },
+       "questions": [
+        {
+         "id": "aft-01-01",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Ghi lại ngày, công ty, vị trí, vòng phỏng vấn, interviewer, hình thức và thời lượng khi thông tin còn mới.",
+          "en": "Record the date, company, role, interview round, interviewers, format, and duration while details are fresh."
+         },
+         "full": {
+          "vi": "Ghi nhận bối cảnh cơ bản của vòng phỏng vấn này. Lưu tên và vai trò interviewer nếu biết, các chủ đề đã trao đổi, hình thức, thời lượng ước tính và thông tin về quy trình tuyển dụng được chia sẻ. Không suy đoán; để trống thông tin chưa rõ.",
+          "en": "Capture the basic context of this interview round. Record interviewer names and roles when known, topics covered, interview format, approximate duration, and any process information shared. Avoid guessing details; leave unknown fields blank."
+         },
+         "question": {
+          "vi": "Ghi lại thông tin buổi phỏng vấn",
+          "en": "Record Interview Details"
+         },
+         "v": 4,
+         "tags": [
+          "Self-Review"
+         ]
+        },
+        {
+         "id": "aft-01-02",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Tóm tắt ngắn gọn các chủ đề chính, thông tin quan trọng và điều mới biết về vị trí hoặc công ty.",
+          "en": "Write a concise summary of the main topics, important statements, and information learned about the role or company."
+         },
+         "full": {
+          "vi": "Tóm tắt cuộc trao đổi dựa trên thông tin thực tế. Ghi nhận trách nhiệm vị trí, cơ cấu team, mô hình delivery, thách thức hiện tại, kỳ vọng, bối cảnh công nghệ/kinh doanh và cam kết từ hai phía. Phân biệt thông tin đã xác nhận với nhận định cá nhân.",
+          "en": "Summarize the conversation in factual terms. Capture role responsibilities, team structure, delivery model, current challenges, expectations, technology or business context, and any commitments made by either side. Separate confirmed information from your interpretation."
+         },
+         "question": {
+          "vi": "Tóm tắt cuộc trao đổi",
+          "en": "Summarize the Interview Conversation"
+         },
+         "v": 4,
+         "tags": [
+          "Self-Review"
+         ]
+        },
+        {
+         "id": "aft-01-03",
+         "type": "Note",
+         "important": false,
+         "quick": {
+          "vi": "Ghi lại câu hỏi bất ngờ, phản ứng, mối quan tâm, ưu tiên và tín hiệu có thể ảnh hưởng đến bước tiếp theo.",
+          "en": "Note unexpected questions, interviewer reactions, concerns, priorities, and signals that may affect your next steps."
+         },
+         "full": {
+          "vi": "Ghi lại những thông tin chưa có trong phần chuẩn bị ban đầu: kỳ vọng mới, pain point, tiêu chí ra quyết định, bối cảnh tổ chức hoặc mối quan ngại của interviewer. Đánh dấu các nhận xét mang tính tín hiệu/quan sát, không xem là sự thật nếu chưa được xác nhận.",
+          "en": "Record details that were not covered in your original preparation: newly revealed expectations, pain points, decision criteria, organizational context, or concerns raised by the interviewer. Label observations as signals rather than facts unless explicitly confirmed."
+         },
+         "question": {
+          "vi": "Ghi nhận thông tin & tín hiệu mới",
+          "en": "Capture New Information and Signals"
+         },
+         "v": 4,
+         "tags": [
+          "Self-Review"
+         ]
+        },
+        {
+         "id": "aft-01-04",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Liệt kê câu hỏi thực tế đã được hỏi, gồm câu hỏi đào sâu và chủ đề cần làm rõ.",
+          "en": "List the actual questions asked, including follow-up questions and topics that required clarification."
+         },
+         "full": {
+          "vi": "Khôi phục câu hỏi chính xác nhất có thể. Có thể nhóm các câu hỏi đào sâu dưới câu hỏi chính, nhưng khi cập nhật question bank cần tách riêng từng câu hỏi độc lập. Đánh dấu câu hỏi bất ngờ, khó trả lời hoặc có mức độ quan trọng cao.",
+          "en": "Reconstruct the questions as accurately as possible. Group related follow-ups under the main question, but preserve each distinct question separately when reviewing the question bank. Mark questions that were unexpected, difficult, or especially important."
+         },
+         "question": {
+          "vi": "Ghi lại câu hỏi thực tế",
+          "en": "Record Questions Actually Asked"
+         },
+         "v": 4,
+         "tags": [
+          "Self-Review"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "aft-02",
+       "title": {
+        "vi": "Xem lại câu hỏi & câu trả lời",
+        "en": "Questions & Answers Review"
+       },
+       "questions": [
+        {
+         "id": "aft-02-01",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Đánh giá câu trả lời có rõ ràng, đúng trọng tâm, có bằng chứng, súc tích và thuyết phục hay không.",
+          "en": "Identify which answers were clear, relevant, evidence-based, concise, and convincing — and which were not."
+         },
+         "full": {
+          "vi": "Review các câu trả lời quan trọng theo đúng câu hỏi được hỏi. Kiểm tra mức độ đáp ứng ý định câu hỏi, cấu trúc logic, việc làm rõ đóng góp cá nhân, sử dụng bằng chứng phù hợp và kết luận kết quả rõ ràng. Ghi nhận câu trả lời quá dài, mơ hồ, mang tính phòng thủ hoặc quá thiên về kỹ thuật.",
+          "en": "Review important answers against the question asked. Check whether you addressed the actual intent, structured the response logically, explained your own contribution, used relevant evidence, and finished with a clear outcome. Note where the answer was too long, vague, defensive, or overly technical."
+         },
+         "question": {
+          "vi": "Xem lại chất lượng câu trả lời",
+          "en": "Review Answer Quality"
+         },
+         "v": 4,
+         "tags": [
+          "Self-Review"
+         ]
+        },
+        {
+         "id": "aft-02-02",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Xác định câu hỏi bạn chưa thể trả lời tự tin, đầy đủ hoặc có đủ bằng chứng.",
+          "en": "Identify questions you could not answer confidently, fully, or with sufficient evidence."
+         },
+         "full": {
+          "vi": "Với từng câu hỏi khó, ghi rõ nguyên nhân: thiếu kinh nghiệm, chưa hiểu ý định câu hỏi, ví dụ chưa tốt, thiếu kiến thức kỹ thuật hoặc khó giải thích quyết định. Xác định gap cần nghiên cứu thêm, chuẩn bị câu chuyện tốt hơn, hỏi làm rõ hay giải thích trung thực về kinh nghiệm có thể chuyển đổi.",
+          "en": "For each difficult question, record what made it difficult: missing experience, unclear question intent, weak example, insufficient technical knowledge, or difficulty explaining the decision. Decide whether the gap requires research, a better story, clarification, or an honest explanation of transferable experience."
+         },
+         "question": {
+          "vi": "Xác định câu hỏi khó trả lời",
+          "en": "Identify Questions That Were Difficult to Answer"
+         },
+         "v": 4,
+         "tags": [
+          "Self-Review"
+         ]
+        },
+        {
+         "id": "aft-02-03",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Cải thiện talking points yếu, bổ sung bằng chứng, ví dụ dự án hoặc kết quả đo lường được.",
+          "en": "Rewrite weak talking points, strengthen evidence, and add relevant project examples or measurable outcomes."
+         },
+         "full": {
+          "vi": "Cập nhật các Profile Item liên quan bằng cấu trúc trả lời rõ hơn và bằng chứng tốt hơn. Chỉ sử dụng số liệu chính xác khi có thể xác thực. Phân biệt trách nhiệm cá nhân với kết quả chung của team. Giữ câu trả lời tự nhiên, súc tích thay vì biến thành kịch bản học thuộc.",
+          "en": "Update the relevant Profile Items with a clearer answer structure and stronger evidence. Use accurate metrics only when you can substantiate them. Distinguish personal ownership from team outcomes. Keep the answer natural and concise rather than turning it into a memorized script."
+         },
+         "question": {
+          "vi": "Cải thiện câu trả lời & bằng chứng",
+          "en": "Improve Answers and Supporting Evidence"
+         },
+         "v": 4,
+         "tags": [
+          "Self-Review"
+         ]
+        },
+        {
+         "id": "aft-02-04",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Thêm câu hỏi mới vào Group phù hợp; ưu tiên cập nhật Item hiện có thay vì tạo nội dung trùng lặp.",
+          "en": "Add genuinely new questions to the relevant Group; refine existing Items instead of creating duplicates."
+         },
+         "full": {
+          "vi": "Đối chiếu câu hỏi thực tế với framework hiện tại. Chỉ tạo Item mới khi câu hỏi phản ánh một góc đánh giá riêng biệt. Mỗi Question Item chỉ chứa một câu hỏi độc lập. Cập nhật Tag hoặc hướng dẫn trả lời khi buổi phỏng vấn cho thấy một biến thể hữu ích.",
+          "en": "Compare actual questions with the existing framework. Add a new Item only when the question represents a distinct assessment angle. Keep one standalone question per Question Item. Update tags or answer guidance where the interview revealed a useful variation."
+         },
+         "question": {
+          "vi": "Cập nhật ngân hàng câu hỏi",
+          "en": "Update the Interview Question Bank"
+         },
+         "v": 4,
+         "tags": [
+          "Self-Review"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "aft-03",
+       "title": {
+        "vi": "Tự đánh giá & bài học",
+        "en": "Self-Assessment & Lessons Learned"
+       },
+       "questions": [
+        {
+         "id": "aft-03-01",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Đánh giá mức độ chuẩn bị, giao tiếp, tính phù hợp, sự tự tin, lắng nghe và quản lý thời gian bằng ví dụ cụ thể.",
+          "en": "Assess preparation, communication, relevance, confidence, listening, and time management using specific examples."
+         },
+         "full": {
+          "vi": "Đánh giá toàn bộ buổi phỏng vấn thay vì chỉ dựa vào cảm giác sau khi kết thúc. Xác định điểm mạnh và điểm cần cải thiện bằng ví dụ quan sát được. Xem xét khả năng hiểu câu hỏi, trả lời đúng mức độ, quản lý thời gian, truyền đạt trade-off và duy trì tương tác chuyên nghiệp.",
+          "en": "Review performance across the interview rather than relying only on how you felt afterward. Identify strengths and improvement areas with observable examples. Consider whether you understood questions, answered at the right level, managed time, communicated trade-offs, and maintained a professional interaction."
+         },
+         "question": {
+          "vi": "Đánh giá tổng thể buổi phỏng vấn",
+          "en": "Assess Overall Interview Performance"
+         },
+         "v": 4,
+         "tags": [
+          "Self-Review"
+         ]
+        },
+        {
+         "id": "aft-03-02",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Ghi nhận năng lực đã thể hiện tốt và bằng chứng chứng minh.",
+          "en": "Record the capabilities you demonstrated effectively and the evidence that supports them."
+         },
+         "full": {
+          "vi": "Xác định những thời điểm kinh nghiệm, judgment, giao tiếp, leadership hoặc technical understanding được thể hiện phù hợp. Ghi lại câu hỏi, cách trả lời và phản ứng của interviewer nếu quan sát được. Tái sử dụng insight này để củng cố positioning trong các buổi phỏng vấn sau.",
+          "en": "Identify moments where your experience, judgment, communication, leadership, or technical understanding was particularly relevant. Capture the question, your response, and the interviewer's reaction where observable. Reuse these insights to strengthen your positioning in future interviews."
+         },
+         "question": {
+          "vi": "Nhận diện điểm mạnh đã thể hiện",
+          "en": "Identify Strengths Demonstrated"
+         },
+         "v": 4,
+         "tags": [
+          "Self-Review"
+         ]
+        },
+        {
+         "id": "aft-03-03",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Chuyển điểm yếu thành hành động cải thiện cụ thể, tránh tự phê bình chung chung.",
+          "en": "Convert weaknesses into specific improvement actions, not vague self-criticism."
+         },
+         "full": {
+          "vi": "Phân biệt thiếu kiến thức, thiếu kinh nghiệm, vấn đề giao tiếp và thiếu chuẩn bị. Ưu tiên những vấn đề ảnh hưởng đáng kể đến câu trả lời hoặc có thể lặp lại trong các buổi phỏng vấn sau. Xác định hành động thực tế cho từng ưu tiên, như nghiên cứu chủ đề, chuẩn bị project story, luyện giải thích súc tích hoặc củng cố khái niệm kỹ thuật.",
+          "en": "Separate knowledge gaps, experience gaps, communication issues, and preparation gaps. Prioritize issues that materially affected your answers or may recur in future interviews. Define a practical action for each priority, such as researching a topic, preparing a project story, practicing concise explanations, or improving a technical concept."
+         },
+         "question": {
+          "vi": "Xác định điểm cần cải thiện",
+          "en": "Identify Improvement Areas"
+         },
+         "v": 4,
+         "tags": [
+          "Follow-up"
+         ]
+        },
+        {
+         "id": "aft-03-04",
+         "type": "Note",
+         "important": false,
+         "quick": {
+          "vi": "Ghi lại bài học có thể tái sử dụng về dạng phỏng vấn, kỳ vọng nhà tuyển dụng và cách chuẩn bị của bản thân.",
+          "en": "Record reusable lessons about interview patterns, employer expectations, and your own preparation approach."
+         },
+         "full": {
+          "vi": "Ghi nhận điều có thể giúp cải thiện các lần chuẩn bị sau: nhóm câu hỏi thường gặp, loại bằng chứng nhà tuyển dụng coi trọng, chủ đề bạn đánh giá thấp, ví dụ hiệu quả và phương pháp chuẩn bị có tác dụng. Giữ bài học ở mức có thể tái sử dụng; tránh điều chỉnh toàn bộ hồ sơ chung chỉ theo một công ty.",
+          "en": "Capture what you learned that can improve future preparation: recurring question themes, evidence employers value, topics you underestimated, effective examples, and preparation methods that worked. Keep lessons transferable; avoid overfitting your general profile to one company's interview."
+         },
+         "question": {
+          "vi": "Rút bài học cho lần sau",
+          "en": "Capture Lessons for Future Interviews"
+         },
+         "v": 4,
+         "tags": [
+          "Follow-up"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "aft-04",
+       "title": {
+        "vi": "Việc cần follow-up",
+        "en": "Follow-up Actions"
+       },
+       "questions": [
+        {
+         "id": "aft-04-01",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Gửi lời cảm ơn ngắn gọn, cá nhân hóa trong khoảng thời gian phù hợp.",
+          "en": "Send a concise, personalized thank-you message within an appropriate timeframe."
+         },
+         "full": {
+          "vi": "Cảm ơn interviewer hoặc recruiter vì thời gian và buổi trao đổi. Nhắc lại một chủ đề phù hợp đã thảo luận và xác nhận sự quan tâm nếu đó là mong muốn thực sự. Giữ giọng điệu chuyên nghiệp; không lặp lại toàn bộ phần giới thiệu hoặc gây áp lực yêu cầu quyết định ngay.",
+          "en": "Thank the interviewer or recruiter for their time and the discussion. Refer to one relevant topic from the conversation and reaffirm your interest when genuine. Keep the tone professional and avoid using the message to repeat your entire pitch or pressure the recipient for an immediate decision."
+         },
+         "question": {
+          "vi": "Gửi lời cảm ơn",
+          "en": "Send a Thank-You Message"
+         },
+         "v": 4,
+         "tags": [
+          "Follow-up"
+         ]
+        },
+        {
+         "id": "aft-04-02",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Gửi tài liệu, giải thích, portfolio hoặc thông tin tham chiếu đã cam kết trong buổi phỏng vấn.",
+          "en": "Send any document, clarification, portfolio, or reference you explicitly promised during the interview."
+         },
+         "full": {
+          "vi": "Kiểm tra ghi chú để tìm các cam kết chưa hoàn thành. Chỉ gửi thông tin phù hợp và được phép chia sẻ. Đặt tên file rõ ràng và giải thích ngắn nội dung đính kèm. Nếu cần thêm thời gian, thông báo thời điểm gửi thực tế.",
+          "en": "Review your notes for outstanding commitments. Send only information that is appropriate to share and that you have permission to disclose. Use clear filenames and a short explanation of what is attached. If additional time is needed, communicate a realistic delivery date."
+         },
+         "question": {
+          "vi": "Gửi thông tin đã hứa",
+          "en": "Deliver Promised Information"
+         },
+         "v": 4,
+         "tags": [
+          "Follow-up"
+         ]
+        },
+        {
+         "id": "aft-04-03",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Ghi nhận timeline phản hồi, vòng tiếp theo, người phụ trách và ngày follow-up đã thống nhất.",
+          "en": "Record the expected decision timeline, next interview stage, owner, and agreed follow-up date."
+         },
+         "full": {
+          "vi": "Ghi nhận quy trình tuyển dụng theo thông tin nhà tuyển dụng chia sẻ. Nếu chưa có timeline, xác định thời điểm follow-up lịch sự và hợp lý. Theo dõi các việc còn chờ nhưng tránh liên hệ dồn dập hoặc mặc định im lặng đồng nghĩa bị từ chối.",
+          "en": "Capture the recruitment process as described by the employer. If no timeline was provided, decide when a polite follow-up would be reasonable. Track pending actions without repeatedly contacting the recruiter or assuming silence means rejection."
+         },
+         "question": {
+          "vi": "Theo dõi bước tuyển dụng tiếp theo",
+          "en": "Track Recruitment Next Steps"
+         },
+         "v": 4,
+         "tags": [
+          "Logistics"
+         ]
+        },
+        {
+         "id": "aft-04-04",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Dựa trên debrief để chuẩn bị chủ đề, stakeholder và hình thức đánh giá có thể xuất hiện ở vòng tiếp theo.",
+          "en": "Use the debrief to prepare for likely next-stage topics, stakeholders, and assessment format."
+         },
+         "full": {
+          "vi": "Nếu dự kiến có vòng tiếp theo, xác định năng lực có thể được đánh giá và bằng chứng/nội dung còn thiếu. Cập nhật cùng Profile để duy trì continuity, đồng thời giữ ghi chú của vòng hiện tại dễ nhận diện. Không mặc định vòng sau sẽ lặp lại câu hỏi cũ.",
+          "en": "If another stage is expected, identify what will likely be assessed next and what evidence or preparation is missing. Update the same Profile for continuity, while keeping the current round's notes identifiable. Do not assume the next stage will repeat the same questions."
+         },
+         "question": {
+          "vi": "Chuẩn bị vòng tiếp theo",
+          "en": "Prepare for the Next Interview Stage"
+         },
+         "v": 4,
+         "tags": [
+          "Logistics"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "aft-05",
+       "title": {
+        "vi": "Kết quả & hoàn tất",
+        "en": "Outcomes & Finalization"
+       },
+       "questions": [
+        {
+         "id": "aft-05-01",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Ghi nhận kết quả đã xác nhận và ngày nhận thông tin; phân biệt quyết định chính thức với tín hiệu không chính thức.",
+          "en": "Record the confirmed outcome and date; distinguish confirmed decisions from informal signals."
+         },
+         "full": {
+          "vi": "Ghi nhận thông tin thực tế từ nhà tuyển dụng: đi tiếp, từ chối, tạm hoãn, offer hoặc chưa phản hồi. Lưu ngày nhận thông tin, lý do được chia sẻ và bước tiếp theo nếu có. Không suy luận kết quả chỉ từ thái độ interviewer hoặc việc phản hồi chậm.",
+          "en": "Record the employer's actual communication: progressed, rejected, on hold, offer, or no response yet. Include the date and any stated reason or next step. Do not infer an outcome from interview tone or delayed communication."
+         },
+         "question": {
+          "vi": "Ghi nhận kết quả tuyển dụng",
+          "en": "Record the Recruitment Outcome"
+         },
+         "v": 4,
+         "tags": [
+          "Follow-up"
+         ]
+        },
+        {
+         "id": "aft-05-02",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Đánh giá cơ hội theo ưu tiên cá nhân: phạm vi vai trò, quản lý, team, văn hóa, phát triển, thu nhập và cách làm việc.",
+          "en": "Assess the opportunity against your priorities: role scope, manager, team, culture, growth, compensation, and working model."
+         },
+         "full": {
+          "vi": "So sánh thông tin thu được với kỳ vọng đã xác định trước phỏng vấn. Xem xét trách nhiệm thực tế, quyền quyết định, thách thức delivery, hỗ trợ từ tổ chức, văn hóa, phát triển nghề nghiệp, thu nhập và cách làm việc. Phân biệt dữ kiện đã xác minh với câu hỏi còn bỏ ngỏ.",
+          "en": "Compare what you learned with the expectations you defined before the interview. Consider actual responsibilities, decision authority, delivery challenges, organizational support, culture, career development, compensation, and work arrangements. Separate verified facts from unanswered questions."
+         },
+         "question": {
+          "vi": "Đánh giá độ phù hợp vai trò & công ty",
+          "en": "Evaluate Role and Company Fit"
+         },
+         "v": 4,
+         "tags": [
+          "Follow-up"
+         ]
+        },
+        {
+         "id": "aft-05-03",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Review tổng đãi ngộ, trách nhiệm, điều kiện, rủi ro và điều khoản bằng văn bản trước khi quyết định.",
+          "en": "Review total compensation, responsibilities, conditions, risks, and written terms before making a decision."
+         },
+         "full": {
+          "vi": "Nếu nhận offer, đánh giá lương cơ bản, thưởng/thu nhập biến đổi, phúc lợi, điều khoản thử việc, thời gian và địa điểm làm việc, reporting line, quyền hạn, kỳ vọng và các điều khoản hạn chế nếu có. Làm rõ điểm chưa rõ và so sánh offer với ưu tiên cũng như lựa chọn khác. Không quyết định chỉ dựa trên mức lương được công bố.",
+          "en": "If an offer is received, assess base salary, variable pay, benefits, probation terms, working hours, location, reporting line, authority, expectations, and any restrictive clauses. Clarify ambiguities and compare the offer with your priorities and alternatives. Do not make a decision based only on the headline salary."
+         },
+         "question": {
+          "vi": "Đánh giá offer",
+          "en": "Evaluate an Offer"
+         },
+         "v": 4,
+         "tags": [
+          "Salary"
+         ]
+        },
+        {
+         "id": "aft-05-04",
+         "type": "Action",
+         "important": false,
+         "quick": {
+          "vi": "Hoàn tất ghi chú, action còn lại và kết quả; giữ Profile để có thể tham khảo lại.",
+          "en": "Finalize notes, outstanding actions, and outcome; keep the Profile available as a reusable record."
+         },
+         "full": {
+          "vi": "Kiểm tra các câu hỏi chính, bài học, follow-up và kết quả đã được ghi nhận. Hoàn thành hoặc đánh dấu rõ các action còn mở. Giữ Profile làm hồ sơ của vòng phỏng vấn này; khi chuẩn bị cơ hội khác, hãy duplicate Profile thay vì ghi đè lịch sử.",
+          "en": "Confirm that key questions, lessons, follow-ups, and outcome are recorded. Complete or explicitly leave open any outstanding action. Keep the Profile as a record of this interview round; duplicate it when preparing for a different opportunity rather than overwriting the historical record."
+         },
+         "question": {
+          "vi": "Đóng hoặc lưu trữ vòng phỏng vấn",
+          "en": "Close or Archive This Interview Round"
+         },
+         "v": 4,
+         "tags": [
+          "Follow-up"
+         ]
+        }
+       ]
+      }
+     ]
     }
-  ]
+   ]
+  }
+ ]
 }

@@ -18,6 +18,7 @@ const state = {
   boardContext: { phaseId: 'p1', sectionId: 's1', questionId: null },
   returnedFromEdit: false,
   boardFilter: 'all',
+  boardTags: [],
   boardQuery: '',
   saveStatus: 'saved', // 'saving' | 'saved' | 'error'
   saveTimer: null
@@ -28,7 +29,36 @@ const loc = (o) => (o && (o[state.lang] || o.vi || o.en)) || '';
 const esc = (s) => String(s || '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const own = (o) => (o && o[state.lang]) || '';
 const otherLang = (o) => (o && o[state.lang === 'vi' ? 'en' : 'vi']) || '';
-const isPrepared = (q) => Boolean(loc(q.quick).trim() || loc(q.full).trim());
+const isPrepared = (q) => Boolean(q.edited); // customised by the user
+const TYPES = ['Question', 'Action', 'Say', 'Gesture', 'Note'];
+const itemCode = (q) => q.code || (q.id.startsWith('q-') ? `USR-${q.id.slice(-4)}` : q.id.toUpperCase());
+const typeChip = (q) => `<span class="type-chip type-${q.type}">${t('type' + q.type)}</span>`;
+
+// Older profiles: move template text into the 3 item fields once, never overwriting user text.
+// v4: question items are titled by the question, "Say" items by the key message.
+function retitleItem(q, tpl) {
+  if (q.v === 4) return q;
+  const next = { ...q, v: 4 };
+  if (!tpl?.topic) return next;
+  if (tpl.type === 'Say' && q.type === 'Gesture') next.type = 'Say';
+  next.question = { ...q.question };
+  next.full = { ...q.full };
+  [['vi', 'Câu hỏi phỏng vấn'], ['en', 'Interview question']].forEach(([lang, label]) => {
+    if (q.question?.[lang] !== tpl.topic[lang]) return; // the user renamed it: keep theirs
+    next.question[lang] = tpl.question[lang];
+    const prefix = `${label}: ${tpl.question[lang]}\n\n`;
+    if (next.full[lang]?.startsWith(prefix)) next.full[lang] = next.full[lang].slice(prefix.length);
+  });
+  return next;
+}
+
+function upgradeItem(q) {
+  if (q.v >= 3) return q;
+  const mine = ['quick', 'full'].some((f) => q[f]?.vi || q[f]?.en);
+  const fill = (own_, tpl) => ({ vi: own_?.vi || tpl?.vi || '', en: own_?.en || tpl?.en || '' });
+  const type = q.type === 'Say' ? 'Gesture' : q.type;
+  return { ...q, quick: fill(q.quick, q.tip), full: fill(q.full, q.guidance), type: TYPES.includes(type) ? type : 'Question', edited: mine, v: 3 };
+}
 
 function setSaveStatus(status) {
   state.saveStatus = status;
@@ -72,6 +102,7 @@ function flushSave() {
 }
 
 function normalizeProfile(raw, tpl) {
+  const byId = new Map((tpl?.phases || []).flatMap((ph) => ph.sections.flatMap((s) => s.questions.map((q) => [q.id, q]))));
   const basePhases = tpl ? deepClone(tpl.phases) : [];
   return {
     id: raw.id || `prof-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
@@ -83,7 +114,9 @@ function normalizeProfile(raw, tpl) {
     isStarred: Boolean(raw.isStarred),
     deletedAt: raw.deletedAt || null,
     updatedAt: raw.updatedAt || new Date().toISOString(),
-    phases: Array.isArray(raw.phases) && raw.phases.length ? raw.phases : basePhases
+    phases: (Array.isArray(raw.phases) && raw.phases.length ? raw.phases : basePhases)
+      .map((ph) => ({ ...ph, sections: ph.sections.map((s) => ({ ...s, questions: s.questions.map((q) => retitleItem(upgradeItem(q), byId.get(q.id)))
+        .map((q) => (q.tags ? q : { ...q, tags: [...(byId.get(q.id)?.tags || [])] })) })) }))
   };
 }
 
@@ -272,7 +305,7 @@ function profileCard(p) {
       </div>
       <h3>${esc(p.title)}</h3>
       <p class="profile-role">${esc(p.role)}${p.company ? ' · ' + esc(p.company) : ''}</p>
-      <p class="profile-meta">${questions.length} ${t('questions')} · ${questions.filter(isPrepared).length} ${t('preparedCount')}${date ? `<br>${t('updated')} ${date}` : ''}</p>
+      <p class="profile-meta">${questions.length} ${t('questions')}${date ? `<br>${t('updated')} ${date}` : ''}</p>
       <div class="card-actions">
         <button class="btn-primary btn-sm" data-p-edit="${p.id}">${t('edit')}</button>
         <button class="btn-secondary btn-sm" data-p-board="${p.id}">${t(p.isOnViewBoard ? 'removeBoard' : 'showBoard')}</button>
@@ -309,32 +342,30 @@ function renderProfileEditor(prof) {
   document.getElementById('editBreadcrumb').textContent = loc(phase.title);
   document.getElementById('editSectionTitle').textContent = loc(section.title);
 
-  document.getElementById('editQuestions').innerHTML = section.questions.map((q, idx) => `
-    <article class="draft-card" data-qid="${q.id}">
-      <div class="card-footer-row">
-        <span class="badge ${isPrepared(q) ? 'on-board' : ''}">${t(isPrepared(q) ? 'isPrepared' : 'draft')}</span>
+  document.getElementById('editQuestions').innerHTML = section.questions.map((q, idx) => {
+    const area = (field, rows) => `
+      <label class="item-field"><span class="field-label">${t(field)}</span>
+        <textarea class="field-textarea" rows="${rows}" data-q-field="${field}" data-qid="${q.id}" placeholder="${esc(otherLang(q[field]))}">${esc(own(q[field]))}</textarea></label>`;
+    const act = (name, label, extra = '') => `<button class="btn-secondary" data-q-act="${name}" data-qid="${q.id}" ${extra}>${label}</button>`;
+    return `
+    <article class="draft-card item-card" data-qid="${q.id}">
+      <div class="item-head">
+        <span class="item-id">${esc(itemCode(q))}</span>
+        <select class="type-select type-${q.type}" data-q-type data-qid="${q.id}" aria-label="Type">
+          ${TYPES.map((v) => `<option value="${v}" ${v === q.type ? 'selected' : ''}>${t('type' + v)}</option>`).join('')}
+        </select>
         <div class="row-actions">
-          <button class="btn-secondary btn-sm" data-q-act="star" data-qid="${q.id}">${q.important ? '★' : '☆'}</button>
-          <button class="btn-secondary btn-sm" data-q-act="up" data-qid="${q.id}" ${idx === 0 ? 'disabled' : ''}>↑</button>
-          <button class="btn-secondary btn-sm" data-q-act="down" data-qid="${q.id}" ${idx === section.questions.length - 1 ? 'disabled' : ''}>↓</button>
-          <button class="btn-danger-outline btn-sm" data-q-act="del" data-qid="${q.id}">${t('remove')}</button>
+          ${act('star', `📌 ${t(q.important ? 'unpin' : 'pin')}`)}${act('up', '↑', idx === 0 ? 'disabled' : '')}${act('down', '↓', idx === section.questions.length - 1 ? 'disabled' : '')}
+          <button class="btn-danger-outline" data-q-act="del" data-qid="${q.id}">${t('remove')}</button>
         </div>
       </div>
-      ${loc(q.guidance) ? `<div class="guidance-note">${esc(loc(q.guidance))}</div>` : ''}
-      <div>
-        <label class="field-label">${t('question')}</label>
-        <input class="field-input" data-q-field="question" data-qid="${q.id}" value="${esc(own(q.question))}" placeholder="${esc(otherLang(q.question))}" />
-      </div>
-      <div>
-        <label class="field-label">${t('quick')}</label>
-        <textarea class="field-textarea" data-q-field="quick" data-qid="${q.id}" placeholder="${esc(otherLang(q.quick))}">${esc(own(q.quick))}</textarea>
-      </div>
-      <div>
-        <label class="field-label">${t('full')}</label>
-        <textarea class="field-textarea" data-q-field="full" data-qid="${q.id}" placeholder="${esc(otherLang(q.full))}">${esc(own(q.full))}</textarea>
-      </div>
-    </article>
-  `).join('');
+      <label class="item-field"><span class="field-label">${t('question')}</span>
+        <textarea class="field-textarea title-input" rows="2" data-q-field="question" data-qid="${q.id}"  placeholder="${esc(otherLang(q.question))}">${esc(own(q.question))}</textarea></label>
+      ${area('quick', 3)}${area('full', 8)}
+      <div class="tag-row">${(q.tags || []).map((tag) => act('untag', `${esc(tag)} ×`, `data-tag="${esc(tag)}"`)).join('')}
+        <input class="tag-input" data-q-tag data-qid="${q.id}" placeholder="${t('addTag')}" aria-label="${t('addTag')}" /></div>
+    </article>`;
+  }).join('');
 }
 
 /* ---------- View Board ---------- */
@@ -381,35 +412,56 @@ function openBoardDisplay(profileId, restoreCtx = null) {
   const section = phase.sections.find((s) => s.id === restoreCtx?.sectionId) || phase.sections[0];
   state.boardContext = { phaseId: phase.id, sectionId: section.id, questionId: restoreCtx?.questionId || null };
 
-  document.getElementById('boardPhaseTabs').innerHTML = prof.phases.map((p) => `
-    <button class="phase-tab ${p.id === phase.id ? 'active' : ''}" data-b-phase="${p.id}">${esc(loc(p.short))}</button>
-  `).join('');
+  const all = prof.phases.flatMap((p) => p.sections.flatMap((s) => s.questions.map((q) => ({ p, s, q }))));
+  const counts = {};
+  all.forEach(({ q }) => (q.tags || []).forEach((tag) => { counts[tag] = (counts[tag] || 0) + 1; }));
+  state.boardTags = state.boardTags.filter((tag) => counts[tag]);
+  document.getElementById('tagSummary').textContent = `Tags (${state.boardTags.length || Object.keys(counts).length})`;
+  document.getElementById('boardTags').innerHTML = Object.entries(counts).map(([tag, n]) =>
+    `<button class="chip" data-tag="${esc(tag)}" aria-pressed="${state.boardTags.includes(tag)}">${esc(tag)} <b>${n}</b></button>`).join('');
 
-  document.getElementById('boardSectionPills').innerHTML = phase.sections.map((s) => `
-    <button class="sec-pill ${s.id === section.id ? 'active' : ''}" data-b-sec="${s.id}">${esc(loc(s.title))}</button>
-  `).join('');
+  const pinned = state.boardFilter === 'pinned';
+  const pinBtn = document.getElementById('pinToggle');
+  pinBtn.textContent = `📌 ${t('pinned')} (${all.filter((x) => x.q.important).length})`;
+  pinBtn.setAttribute('aria-pressed', pinned);
 
   const qLower = state.boardQuery.trim().toLowerCase();
-  const isFiltering = Boolean(qLower) || state.boardFilter !== 'all';
-  const cards = [];
-  prof.phases.forEach((p) => p.sections.forEach((s) => s.questions.forEach((q) => {
-    if (!isFiltering && (p.id !== phase.id || s.id !== section.id)) return;
-    if (state.boardFilter === 'important' && !q.important) return;
-    if (state.boardFilter === 'ready' && !isPrepared(q)) return;
-    if (qLower && ![q.question?.vi, q.question?.en, q.quick?.vi, q.quick?.en].join(' ').toLowerCase().includes(qLower)) return;
-    cards.push({ p, s, q });
-  })));
+  const isFiltering = Boolean(qLower) || pinned || state.boardTags.length > 0;
+  const nav = document.getElementById('boardNav');
+  nav.classList.remove('open');
+  nav.innerHTML = `
+    <button class="group-btn" data-nav-toggle aria-label="${t('groups')}"><span>${esc(loc(phase.short))} › ${esc(loc(section.title))}</span><span>▾</span></button>
+    <div class="group-panel">${prof.phases.map((p) => `
+      <button class="group-phase" data-nav-phase aria-expanded="${p.id === phase.id}"><span>${esc(loc(p.short))}</span><span>${p.sections.length} ${t('groupCount')}</span></button>
+      <div class="group-list" ${p.id === phase.id ? '' : 'hidden'}>${p.sections.map((s) => `
+        <button class="group-item ${!isFiltering && s.id === section.id ? 'active' : ''}" data-b-p="${p.id}" data-b-sec="${s.id}"><span>${esc(loc(s.title))}</span><b>${s.questions.length}</b></button>`).join('')}
+      </div>`).join('')}
+    </div>`;
 
-  document.getElementById('boardGrid').innerHTML = cards.map(({ p, s, q }) => {
-    const lines = loc(q.quick).split('\n').map((l) => l.trim()).filter(Boolean);
-    return `
-      <button class="card q-card" data-b-open-q="${q.id}" data-b-p="${p.id}" data-b-s="${s.id}">
-        <div class="muted-label">${esc(loc(s.title))} ${q.important ? '· ★' : ''} ${isPrepared(q) ? '· ✓' : ''}</div>
-        <h3>${esc(loc(q.question))}</h3>
-        ${lines.length ? `<ul>${lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : `<div class="muted-label">${esc(loc(q.guidance))}</div>`}
-      </button>
-    `;
-  }).join('') || `<div class="card muted-label">${t('noMatch')}</div>`;
+  const cards = all.filter(({ p, s, q }) => {
+    if (!isFiltering) return p.id === phase.id && s.id === section.id;
+    if (pinned && !q.important) return false;
+    if (state.boardTags.length && !state.boardTags.some((tag) => q.tags?.includes(tag))) return false;
+    return !qLower || [q.question?.vi, q.question?.en, q.quick?.vi, q.quick?.en, q.full?.vi, q.full?.en, itemCode(q)].join(' ').toLowerCase().includes(qLower);
+  });
+
+  document.getElementById('boardGrid').innerHTML = cards.map(({ p, s, q }) => `
+    <article class="card q-card" role="button" tabindex="0" data-b-open-q="${q.id}" data-b-p="${p.id}" data-b-s="${s.id}">
+      <div class="item-head"><span class="item-id">${esc(itemCode(q))}</span>${typeChip(q)}
+        <button class="pin-btn" data-pin="${q.id}" aria-pressed="${q.important}" aria-label="${t(q.important ? 'unpin' : 'pin')}">📌</button></div>
+      <h3>${esc(loc(q.question))}</h3>
+      <p class="quick-clamp">${esc(loc(q.quick))}</p>
+    </article>`).join('') || `<div class="card muted-label">${t('noMatch')}</div>`;
+}
+
+function togglePin(qid) {
+  const prof = state.profiles.find((p) => p.id === state.boardSelectedProfileId);
+  const q = prof.phases.flatMap((p) => p.sections.flatMap((s) => s.questions)).find((x) => x.id === qid);
+  q.important = !q.important;
+  prof.updatedAt = new Date().toISOString();
+  writeStoreNow();
+  openBoardDisplay(prof.id, state.boardContext);
+  return q.important;
 }
 
 function closeAllOverlays() {
@@ -442,15 +494,17 @@ async function init() {
   renderRead();
 }
 
-function handleQuestionAction(act, qid) {
+function handleQuestionAction(act, qid, tag) {
   const prof = state.profiles.find((p) => p.id === state.editingProfileId);
   const section = prof?.phases.find((p) => p.id === state.editContext.phaseId)?.sections.find((s) => s.id === state.editContext.sectionId);
   if (!section) return;
   const list = section.questions;
   const i = list.findIndex((q) => q.id === qid);
   const blank = () => ({ vi: '', en: '' });
-  if (act === 'add') list.push({ id: `q-${Date.now()}`, important: false, question: blank(), guidance: blank(), quick: blank(), full: blank() });
+  if (act === 'add') list.push({ id: `q-${Date.now()}`, important: false, question: blank(), guidance: blank(), quick: blank(), full: blank(), tags: [], type: 'Question', v: 4 });
   else if (i < 0) return;
+  else if (act === 'untag') list[i].tags = list[i].tags.filter((x) => x !== tag);
+  else if (act === 'addtag') list[i].tags = [...new Set([...(list[i].tags || []), tag])];
   else if (act === 'star') list[i].important = !list[i].important;
   else if (act === 'del') { if (!confirm(t('confirmRemoveQ'))) return; list.splice(i, 1); }
   else {
@@ -469,7 +523,7 @@ function bindEvents() {
   document.getElementById('addQuestionBtn').addEventListener('click', () => handleQuestionAction('add'));
   document.getElementById('editQuestions').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-q-act]');
-    if (btn) handleQuestionAction(btn.dataset.qAct, btn.dataset.qid);
+    if (btn) handleQuestionAction(btn.dataset.qAct, btn.dataset.qid, btn.dataset.tag);
   });
   document.querySelectorAll('[data-tab]').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
   document.getElementById('langToggle').addEventListener('click', () => {
@@ -596,8 +650,22 @@ function bindEvents() {
     if (!qField || !qid) return;
     const prof = state.profiles.find((p) => p.id === state.editingProfileId);
     prof.phases.forEach((p) => p.sections.forEach((s) => s.questions.forEach((q) => {
-      if (q.id === qid) { q[qField][state.lang] = e.target.value; prof.updatedAt = new Date().toISOString(); scheduleAutoSave(); }
+      if (q.id === qid) { q[qField][state.lang] = e.target.value; q.edited = true; prof.updatedAt = new Date().toISOString(); scheduleAutoSave(); }
     })));
+  });
+
+  document.getElementById('editQuestions').addEventListener('change', (e) => {
+    if (e.target.matches('[data-q-tag]')) {
+      const tag = e.target.value.trim();
+      if (tag) handleQuestionAction('addtag', e.target.dataset.qid, tag);
+      return;
+    }
+    if (!e.target.matches('[data-q-type]')) return;
+    const prof = state.profiles.find((p) => p.id === state.editingProfileId);
+    prof.phases.forEach((p) => p.sections.forEach((s) => s.questions.forEach((q) => { if (q.id === e.target.dataset.qid) q.type = e.target.value; })));
+    prof.updatedAt = new Date().toISOString();
+    writeStoreNow();
+    e.target.className = `type-select type-${e.target.value}`;
   });
 
   document.getElementById('editNav').addEventListener('click', (e) => {
@@ -659,25 +727,41 @@ function bindEvents() {
     switchTab('profiles');
   });
 
-  document.getElementById('boardPhaseTabs').addEventListener('click', (e) => {
-    const pId = e.target.closest('[data-b-phase]')?.dataset.bPhase;
-    if (pId) openBoardDisplay(state.boardSelectedProfileId, { phaseId: pId });
+  const redraw = () => openBoardDisplay(state.boardSelectedProfileId, state.boardContext);
+  const nav = document.getElementById('boardNav');
+  nav.addEventListener('click', (e) => {
+    if (e.target.closest('[data-nav-toggle]')) return nav.classList.toggle('open');
+    const head = e.target.closest('[data-nav-phase]');
+    if (head) {
+      const open = head.getAttribute('aria-expanded') !== 'true';
+      nav.querySelectorAll('[data-nav-phase]').forEach((h) => {
+        const show = h === head && open;
+        h.setAttribute('aria-expanded', show);
+        h.nextElementSibling.hidden = !show;
+      });
+      return;
+    }
+    const item = e.target.closest('[data-b-sec]');
+    if (!item) return;
+    state.boardFilter = 'all'; state.boardTags = []; state.boardQuery = '';
+    document.getElementById('boardSearch').value = '';
+    openBoardDisplay(state.boardSelectedProfileId, { phaseId: item.dataset.bP, sectionId: item.dataset.bSec });
+    window.scrollTo(0, 0);
   });
-  document.getElementById('boardSectionPills').addEventListener('click', (e) => {
-    const sId = e.target.closest('[data-b-sec]')?.dataset.bSec;
-    if (sId) openBoardDisplay(state.boardSelectedProfileId, { phaseId: state.boardContext.phaseId, sectionId: sId });
+  document.addEventListener('click', (e) => { if (!e.target.closest('#boardNav')) nav.classList.remove('open'); });
+  document.getElementById('boardSearch').addEventListener('input', (e) => { state.boardQuery = e.target.value; redraw(); });
+  document.getElementById('pinToggle').addEventListener('click', () => { state.boardFilter = state.boardFilter === 'pinned' ? 'all' : 'pinned'; redraw(); });
+  document.getElementById('boardTags').addEventListener('click', (e) => {
+    const tag = e.target.closest('[data-tag]')?.dataset.tag;
+    if (!tag) return;
+    state.boardTags = state.boardTags.includes(tag) ? state.boardTags.filter((x) => x !== tag) : [...state.boardTags, tag];
+    redraw();
   });
-  document.getElementById('boardSearch').addEventListener('input', (e) => {
-    state.boardQuery = e.target.value;
-    openBoardDisplay(state.boardSelectedProfileId, state.boardContext);
-  });
-  document.querySelectorAll('#viewBoard .chip[data-filter]').forEach((c) => c.addEventListener('click', () => {
-    state.boardFilter = c.dataset.filter;
-    document.querySelectorAll('#viewBoard .chip').forEach((x) => x.classList.toggle('active', x === c));
-    openBoardDisplay(state.boardSelectedProfileId, state.boardContext);
-  }));
-
-  document.getElementById('boardGrid').addEventListener('click', (e) => {
+  const pinLabel = (on) => { document.getElementById('sheetPinBtn').textContent = `📌 ${t(on ? 'unpin' : 'pin')}`; };
+  document.getElementById('sheetPinBtn').addEventListener('click', () => pinLabel(togglePin(state.boardContext.questionId)));
+  const openItem = (e) => {
+    const pin = e.target.closest('[data-pin]');
+    if (pin) return togglePin(pin.dataset.pin);
     const card = e.target.closest('[data-b-open-q]');
     if (!card) return;
     const prof = state.profiles.find((p) => p.id === state.boardSelectedProfileId);
@@ -687,16 +771,19 @@ function bindEvents() {
     if (!q) return;
     state.boardContext = { phaseId: phase.id, sectionId: section.id, questionId: q.id };
     closeAllOverlays();
-    document.getElementById('sheetBreadcrumb').textContent = `${loc(phase.short)} · ${loc(section.title)}`;
+    document.getElementById('sheetBreadcrumb').textContent = `${itemCode(q)} · ${t('type' + q.type)} · ${loc(section.title)}`;
     document.getElementById('sheetQuestion').textContent = loc(q.question);
-    document.getElementById('sheetGuidanceBlock').hidden = !loc(q.guidance).trim();
-    document.getElementById('sheetGuidance').textContent = loc(q.guidance);
+    document.getElementById('sheetGuidanceBlock').hidden = true;
     document.getElementById('sheetQuick').textContent = loc(q.quick) || '—';
+    document.getElementById('sheetQuickLabel').textContent = t('quick');
     document.getElementById('sheetFull').textContent = loc(q.full) || '—';
     document.getElementById('answerBackdrop').hidden = false;
     document.getElementById('answerSheet').hidden = false;
     document.body.classList.add('no-scroll');
-  });
+    pinLabel(q.important);
+  };
+  document.getElementById('boardGrid').addEventListener('click', openItem);
+  document.getElementById('boardGrid').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('[data-b-open-q]')) openItem(e); });
 
   document.getElementById('sheetCloseBtn').addEventListener('click', closeAllOverlays);
   document.getElementById('answerBackdrop').addEventListener('click', closeAllOverlays);

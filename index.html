@@ -162,16 +162,14 @@
           <div class="search-box">
             <input type="search" id="boardSearch" placeholder="Search questions, keywords..." autocomplete="off" />
           </div>
-          <div class="filter-chips">
-            <button class="chip active" data-filter="all" id="filterAll" data-i18n="all">All</button>
-            <button class="chip" data-filter="important" id="filterImportant" data-i18n="important">★ Important</button>
-            <button class="chip" data-filter="ready" id="filterReady" data-i18n="prepared">✓ Prepared</button>
-          </div>
+          <button class="chip" id="pinToggle" aria-pressed="false"></button>
         </div>
+        <details class="tag-box" id="tagBox"><summary id="tagSummary"></summary><div class="tag-row" id="boardTags"></div></details>
 
-        <div class="phase-tabs" id="boardPhaseTabs"></div>
-        <div class="section-pills" id="boardSectionPills"></div>
-        <div class="board-grid" id="boardGrid"></div>
+        <div class="board-layout">
+          <nav class="board-nav" id="boardNav"></nav>
+                  <div class="board-grid" id="boardGrid"></div>
+        </div>
       </div>
     </section>
   </main>
@@ -208,6 +206,7 @@
       </div>
     </div>
     <div class="sheet-footer">
+      <button class="pill-btn" id="sheetPinBtn"></button>
       <button class="pill-btn" id="sheetEditBtn" data-i18n="edit">Edit</button>
       <button class="pill-btn pill-primary" id="sheetCloseBtn" data-i18n="close">Close</button>
     </div>
