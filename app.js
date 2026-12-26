@@ -184,7 +184,7 @@ function boardProfiles() {
 /* ---------- Navigation ---------- */
 function switchTab(tab) {
   if (!flushSave()) {
-    alert(t('cannotSave'));
+    openDialog(`<p>${t('cannotSave')}</p>`);
     return;
   }
   state.activeTab = tab;
@@ -206,7 +206,7 @@ function switchTab(tab) {
 }
 
 function toggleLanguage() {
-  if (!flushSave()) return alert(t('cannotSave'));
+  if (!flushSave()) return openDialog(`<p>${t('cannotSave')}</p>`);
   state.lang = state.lang === 'vi' ? 'en' : 'vi';
   writeStoreNow();
   applyStaticI18n();
@@ -291,12 +291,15 @@ function renderProfilesScreen() {
   `).join('') || `<div class="muted-label">${t('trashEmpty')}</div>`;
 }
 
-function openDialog(html) {
+function openDialog(html, closeKey = 'close') {
   const d = document.createElement('dialog');
   d.className = 'app-dialog';
-  d.innerHTML = `${html}<button class="btn-secondary dialog-close" data-close>${t('close')}</button>`;
+  d.innerHTML = `<div class="dialog-body">${html}</div><div class="dialog-foot"><button class="btn-secondary" data-close>${t(closeKey)}</button></div>`;
+  const title = d.querySelector('.sheet-title');
+  if (title) d.prepend(title);
   d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
   d.addEventListener('close', () => d.remove());
+  d.querySelectorAll('.dialog-body [data-yes], .dialog-body [data-purge]').forEach((btn) => d.querySelector('.dialog-foot').append(btn));
   document.body.append(d);
   d.showModal();
   return d;
@@ -315,6 +318,45 @@ function previewProfile(prof, fromBoard) {
     state.editContext = context;
     state.returnedFromEdit = false;
     renderProfilesScreen();
+  });
+}
+
+function askConfirm(title, message, action, onYes) {
+  const d = openDialog(`<h3 class="sheet-title">${esc(title)}</h3><p>${esc(message)}</p><button class="btn-danger-outline" data-yes>${esc(action)}</button>`, 'cancel');
+  d.querySelector('[data-yes]').addEventListener('click', () => { d.close(); onYes(); });
+}
+
+// Rename (same name merges) or delete a tag across one profile.
+function manageTags(profId) {
+  const prof = state.profiles.find((p) => p.id === profId);
+  const items = prof.phases.flatMap((p) => p.sections.flatMap((s) => s.questions));
+  const counts = {};
+  items.forEach((q) => (q.tags || []).forEach((tag) => { counts[tag] = (counts[tag] || 0) + 1; }));
+  const d = openDialog(`<h3 class="sheet-title">${t('manageTags')}</h3>${Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([tag, n]) => `
+    <div class="tag-manage" data-old="${esc(tag)}" data-n="${n}">
+      <input class="field-input" value="${esc(tag)}" aria-label="Tag" /><b>${n}</b>
+      <button class="btn-secondary" data-tag-rename>${t('rename')}</button>
+      <button class="btn-danger-outline" data-tag-del>${t('del')}</button>
+    </div>`).join('')}`);
+  const apply = (old, next) => {
+    items.forEach((q) => {
+      if (!q.tags?.includes(old)) return;
+      q.tags = [...new Set(q.tags.map((x) => (x === old ? next : x)).filter(Boolean))];
+    });
+    state.boardTags = state.boardTags.filter((x) => x !== old);
+    prof.updatedAt = new Date().toISOString();
+    writeStoreNow();
+    d.close();
+    openBoardDisplay(profId, state.boardContext);
+    manageTags(profId);
+  };
+  d.addEventListener('click', (e) => {
+    const row = e.target.closest('.tag-manage');
+    if (!row) return;
+    const old = row.dataset.old;
+    const next = row.querySelector('input').value.trim();
+    if (e.target.closest('[data-tag-rename]') && next && next !== old) apply(old, next);
+    if (e.target.closest('[data-tag-del]')) askConfirm(old, t('confirmTag').replace('{n}', row.dataset.n), t('del'), () => apply(old, ''));
   });
 }
 
@@ -356,11 +398,10 @@ function boardCard(p) {
 }
 
 function confirmUnboard(prof) {
-  const d = openDialog(`<h3 class="sheet-title">${esc(prof.title)}</h3><p>${t('confirmUnboard')}</p><button class="btn-danger-outline" data-unboard>${t('removeBoard')}</button>`);
-  d.querySelector('[data-unboard]').addEventListener('click', () => {
+  askConfirm(prof.title, t('confirmUnboard'), t('removeBoard'), () => {
     prof.isOnViewBoard = false;
     prof.updatedAt = new Date().toISOString();
-    d.close(); writeStoreNow(); renderBoardList();
+    writeStoreNow(); renderBoardList();
   });
 }
 
@@ -387,6 +428,18 @@ function profileCard(p, onBoard = false) {
         </span>
       </div>
     </article>`;
+}
+
+// Scroll to an item and flash it once the page has been laid out.
+function focusItem(selector, typeTitle = false) {
+  setTimeout(() => {
+    const el = document.querySelector(selector);
+    if (!el) return;
+    el.scrollIntoView({ block: 'start' });
+    el.classList.add('flash');
+    setTimeout(() => el.classList.remove('flash'), 2000);
+    if (typeTitle) el.querySelector('[data-q-field="question"]').focus({ preventScroll: true });
+  }, 60);
 }
 
 function renderProfileEditor(prof) {
@@ -473,9 +526,10 @@ function openBoardDisplay(profileId, restoreCtx = null) {
   const counts = {};
   all.forEach(({ q }) => (q.tags || []).forEach((tag) => { counts[tag] = (counts[tag] || 0) + 1; }));
   state.boardTags = state.boardTags.filter((tag) => counts[tag]);
-  document.getElementById('tagSummary').textContent = `Tags (${state.boardTags.length || Object.keys(counts).length})`;
-  document.getElementById('boardTags').innerHTML = Object.entries(counts).map(([tag, n]) =>
+  document.getElementById('tagSummary').textContent = `Tags · ${Object.keys(counts).length}${state.boardTags.length ? ` · ${t('filtering')}: ${state.boardTags.join(', ')}` : ''}`;
+  document.getElementById('boardTags').innerHTML = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([tag, n]) =>
     `<button class="chip" data-tag="${esc(tag)}" aria-pressed="${state.boardTags.includes(tag)}">${esc(tag)} <b>${n}</b></button>`).join('');
+  document.getElementById('boardTags').insertAdjacentHTML('beforeend', `${state.boardTags.length ? `<button class="tag-tool" data-tag-clear>✕ ${t('clearFilter')}</button>` : ''}`);
 
   const pinned = state.boardFilter === 'pinned';
   const pinBtn = document.getElementById('pinToggle');
@@ -550,7 +604,11 @@ async function init() {
   renderRead();
 }
 
-function handleQuestionAction(act, qid, tag) {
+function handleQuestionAction(act, qid, tag, confirmed = false) {
+  if ((act === 'del' || act === 'untag') && !confirmed) {
+    const removeTag = act === 'untag';
+    return askConfirm(removeTag ? tag : t('remove'), t(removeTag ? 'confirmUntag' : 'confirmRemoveQ'), t('remove'), () => handleQuestionAction(act, qid, tag, true));
+  }
   const prof = state.profiles.find((p) => p.id === state.editingProfileId);
   const section = prof?.phases.find((p) => p.id === state.editContext.phaseId)?.sections.find((s) => s.id === state.editContext.sectionId);
   if (!section) return;
@@ -562,7 +620,7 @@ function handleQuestionAction(act, qid, tag) {
   else if (act === 'untag') list[i].tags = list[i].tags.filter((x) => x !== tag);
   else if (act === 'addtag') list[i].tags = [...new Set([...(list[i].tags || []), tag])];
   else if (act === 'star') list[i].important = !list[i].important;
-  else if (act === 'del') { if (!confirm(t('confirmRemoveQ'))) return; list.splice(i, 1); }
+  else if (act === 'del') list.splice(i, 1);
   else {
     const j = act === 'up' ? i - 1 : i + 1;
     if (j < 0 || j >= list.length) return;
@@ -571,6 +629,7 @@ function handleQuestionAction(act, qid, tag) {
   prof.updatedAt = new Date().toISOString();
   writeStoreNow();
   renderProfilesScreen();
+  if (act === 'add') focusItem(`.item-card[data-qid="${list[list.length - 1].id}"]`, true);
 }
 
 function bindEvents() {
@@ -752,6 +811,7 @@ function bindEvents() {
     document.getElementById('viewBoard').classList.add('active');
     document.querySelectorAll('[data-tab]').forEach((b) => b.classList.toggle('active', b.dataset.tab === 'board'));
     openBoardDisplay(prof.id, state.editContext);
+    if (state.editContext.questionId) focusItem(`[data-b-open-q="${state.editContext.questionId}"]`);
   });
 
   document.getElementById('backToBoardBtn').addEventListener('click', () => {
@@ -783,16 +843,14 @@ function bindEvents() {
   document.getElementById('boardRemoveBtn').addEventListener('click', () => {
     const prof = state.profiles.find((p) => p.id === state.boardSelectedProfileId);
     if (!prof) return;
-    prof.isOnViewBoard = false;
-    prof.updatedAt = new Date().toISOString();
-    writeStoreNow();
-    renderBoardList();
+    confirmUnboard(prof);
   });
   document.getElementById('boardEditBtn').addEventListener('click', () => {
     state.editingProfileId = state.boardSelectedProfileId;
     state.editContext = { ...state.boardContext };
     state.returnedFromEdit = true;
     switchTab('profiles');
+    if (state.editContext.questionId) focusItem(`.item-card[data-qid="${state.editContext.questionId}"]`);
   });
 
   const redraw = () => openBoardDisplay(state.boardSelectedProfileId, state.boardContext);
@@ -820,6 +878,7 @@ function bindEvents() {
   document.getElementById('boardSearch').addEventListener('input', (e) => { state.boardQuery = e.target.value; redraw(); });
   document.getElementById('pinToggle').addEventListener('click', () => { state.boardFilter = state.boardFilter === 'pinned' ? 'all' : 'pinned'; redraw(); });
   document.getElementById('boardTags').addEventListener('click', (e) => {
+    if (e.target.closest('[data-tag-clear]')) { state.boardTags = []; return redraw(); }
     const tag = e.target.closest('[data-tag]')?.dataset.tag;
     if (!tag) return;
     state.boardTags = state.boardTags.includes(tag) ? state.boardTags.filter((x) => x !== tag) : [...state.boardTags, tag];
@@ -827,6 +886,7 @@ function bindEvents() {
   });
   const pinLabel = (on) => { document.getElementById('sheetPinBtn').textContent = `📌 ${t(on ? 'unpin' : 'pin')}`; };
   document.getElementById('sheetPinBtn').addEventListener('click', () => pinLabel(togglePin(state.boardContext.questionId)));
+  document.getElementById('tagManageBtn').addEventListener('click', () => manageTags(state.boardSelectedProfileId));
   const openItem = (e) => {
     const pin = e.target.closest('[data-pin]');
     if (pin) return togglePin(pin.dataset.pin);
@@ -861,6 +921,7 @@ function bindEvents() {
     state.editContext = { ...state.boardContext };
     state.returnedFromEdit = true;
     switchTab('profiles');
+    if (state.editContext.questionId) focusItem(`.item-card[data-qid="${state.editContext.questionId}"]`);
   });
 }
 

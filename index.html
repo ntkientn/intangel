@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>intangel — Prepare with purpose. Speak with confidence.</title>
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
+  <link rel="apple-touch-icon" href="asset/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -16,13 +17,13 @@
       <a class="brand-lockup" href="#read" aria-label="intangel — Steady light for every step forward.">
         <img
           class="brand-mark"
-          src="asset/intangel_icon_64x64.png"
+          src="asset/logo.svg"
           alt="intangel"
           width="36"
           height="36"
         />
         <span class="brand-text">
-          <span class="brand-wordmark">intangel</span>
+          <span class="brand-wordmark">int<b>angel</b></span>
           <span class="brand-slogan">Steady light for every step forward.</span>
         </span>
       </a>
@@ -165,7 +166,8 @@
           </div>
           <button class="chip" id="pinToggle" aria-pressed="false"></button>
         </div>
-        <details class="tag-box" id="tagBox"><summary id="tagSummary"></summary><div class="tag-row" id="boardTags"></div></details>
+        <div class="tag-wrap"><details class="tag-box" id="tagBox"><summary id="tagSummary"></summary><div class="tag-row" id="boardTags"></div></details>
+          <button class="tag-tool" id="tagManageBtn" data-i18n="manageShort"></button></div>
 
         <div class="board-layout">
           <nav class="board-nav" id="boardNav"></nav>
