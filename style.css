@@ -19,8 +19,8 @@
   --rose: #b42318;
   --rose-soft: rgba(180, 35, 24, 0.08);
 
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Be Vietnam Pro', 'Inter', -apple-system, sans-serif;
+  --font-serif: 'Literata', Georgia, serif;
+  --font-sans: 'Be Vietnam Pro', -apple-system, 'Segoe UI', sans-serif;
 
   --radius-sm: 10px;
   --radius-md: 16px;
@@ -706,3 +706,41 @@ html { overflow-y: scroll; }
 .brand-wordmark { font-family: "Outfit", var(--font-sans); font-weight: 600; font-size: 1.5rem; line-height: 1.1; letter-spacing: -0.02em; }
 .brand-wordmark b { font-weight: 600; color: #254edb; }
 :root[data-theme="obsidian"] .brand-wordmark b { color: #8fa8ff; }
+
+/* Type system: Literata for reading and headings, Be Vietnam Pro for controls */
+body { font-family: var(--font-sans); text-rendering: optimizeLegibility; }
+button, input, select, textarea { font-family: var(--font-sans); }
+.article-body, .sheet-scroll #sheetFull, .sheet-scroll #sheetQuick { font-family: var(--font-serif); font-weight: 400; font-optical-sizing: auto; }
+.article-body .article-lead { font-weight: 600; }
+.page-title { font-size: clamp(1.7rem, 4vw, 2.2rem); letter-spacing: -0.01em; }
+.article-card .article-title { font-size: clamp(1.55rem, 3.4vw, 2.05rem); line-height: 1.3; letter-spacing: -0.01em; }
+.quote-card .quote-text { font-size: clamp(1.15rem, 2.6vw, 1.4rem); line-height: 1.55; }
+.profile-card h3 { font-size: 1.28rem; line-height: 1.35; }
+.sheet-title { font-size: 1.35rem; line-height: 1.35; }
+.article-body h2 { font-size: 1.2rem; }
+#sheetFull, #sheetQuick { line-height: 1.6; }
+
+/* custom phases and groups */
+.structure-btn { width: 100%; margin-bottom: 12px; }
+.struct-row { display: flex; align-items: center; gap: 4px; margin-bottom: 6px; }
+.struct-row .field-input { flex: 1; min-width: 0; margin: 0; }
+.struct-phase { margin-top: 14px; }
+.struct-phase .field-input { font-weight: 700; }
+.struct-group { margin-left: 18px; }
+.struct-row .icon-btn { width: 40px; flex: 0 0 40px; }
+.struct-row .icon-btn:disabled { opacity: .25; cursor: default; }
+.struct-add { display: block; margin: 0 0 4px 18px; }
+[data-structure] > .btn-secondary { margin-top: 14px; }
+.move-select { min-height: 36px; max-width: 190px; border-radius: 999px; border: 1px solid var(--hairline-strong); background: var(--surface); color: var(--ink); padding: 0 8px; font-size: .78rem; }
+@media (max-width: 640px) {
+  .struct-row { gap: 0; } .struct-row .field-input { font-size: .88rem; padding-left: 10px; padding-right: 6px; }
+  .struct-row .icon-btn { width: 34px; flex-basis: 34px; } .struct-group, .struct-add { margin-left: 8px; }
+}
+
+/* backup */
+.backup-box { margin: 18px 0; }
+.import-list { list-style: none; padding: 0; }
+.import-list li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--hairline); }
+.import-list b { font-size: .78rem; color: var(--accent); white-space: nowrap; }
+.import-error { color: var(--rose); min-height: 1.4em; }
+.btn-primary:disabled { opacity: .45; cursor: default; }

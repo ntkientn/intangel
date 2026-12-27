@@ -333,7 +333,7 @@
   {
    "id": "a09",
    "title": {
-    "vi": "Bàn về lương một cách tự tin",
+    "vi": "Bàn về lương một cách tự tin!",
     "en": "Discussing salary with confidence"
    },
    "body": {
@@ -360,6 +360,22 @@
    "tag": {
     "vi": "Tâm lý",
     "en": "Mindset"
+   }
+  },
+  {
+   "id": "a11",
+   "title": {
+    "vi": "Cách ứng xử khéo léo khi \"bí\" hoặc không trả lời được",
+    "en": "How to handle situations tactfully when you are stuck or unable to provide an answer"
+   },
+   "body": {
+    "vi": "Khi gặp câu hỏi khó hoặc kiến thức chưa từng đụng tới, tuyệt đối không im lặng quá lâu hoặc trả lời bừa:\n\n Bước 1: Mua thời gian bình tĩnh. Mỉm cười và nói: \"Đây là một câu hỏi rất hay, anh/chị cho phép em suy nghĩ khoảng 10 giây để sắp xếp ý trả lời rõ ràng nhất nhé.\".\n\n Bước 2: Thừa nhận thẳng thắn nhưng cầu thị. Nếu thực sự chưa biết, hãy nói: \"Hiện tại em chưa có trải nghiệm thực tế trực tiếp với tình huống/công cụ này...\" \n\n Bước 3: Đưa ra hướng tư duy giải quyết. Nối tiếp ngay câu trên bằng: \"...tuy nhiên, dựa trên kinh nghiệm làm việc với [kỹ năng/công cụ tương tự], nếu gặp bài toán này em sẽ tiếp cận theo 3 bước sau...\" Nhà tuyển dụng đánh giá cao tư duy giải quyết vấn đề hơn là việc bạn biết tuốt mọi thứ. \n\nLàm ngay: Luyện tập 3 bước trên thật lưu loát tự nhiên để chuẩn bị cho buổi phỏng vấn.",
+    "en": "When faced with a difficult question or a topic you have never encountered, never remain silent for too long or provide a random, unconsidered answer.\n\n Step 1: Buy yourself some time to compose your thoughts. Smile and say, \"That’s a great question. Could I take about 10 seconds to think it through so I can provide a clear and structured answer?\"\n\n Step 2: Be honest yet proactive. If you truly don’t know the answer, say, \"I don’t have direct, hands-on experience with this specific situation or tool...\"\n\n Step 3: Outline your approach to finding a solution. Immediately follow up by saying, \"...however, drawing on my experience with [a similar skill or tool], I would approach this problem in the following three steps...\" Employers value problem-solving skills far more than the expectation that you should know everything. \n\nDo this now: Practice the three steps above until you can perform them fluently and naturally, in preparation for your interview."
+   },
+   "image": "images/article_a11.jpg",
+   "tag": {
+    "vi": "Kỹ năng trả lời",
+    "en": "Answering skills"
    }
   }
  ]
