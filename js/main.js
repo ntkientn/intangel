@@ -6,6 +6,7 @@ function switchTab(tab) {
     return;
   }
   state.activeTab = tab;
+  state.statusProfileId = null;
   document.querySelectorAll('.page-view').forEach((v) => v.classList.remove('active'));
   document.querySelectorAll('[data-tab]').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
 
@@ -81,6 +82,7 @@ function bindEvents() {
   });
   document.getElementById('closeAccountBtn').addEventListener('click', closeAllOverlays);
   document.getElementById('accountBackdrop').addEventListener('click', closeAllOverlays);
+  document.getElementById('saveRetryBtn').addEventListener('click', () => writeStoreNow());
   // Read
   document.getElementById('nextQuoteBtn').addEventListener('click', () => {
     state.quoteIndex = (state.quoteIndex + 1) % state.quotes.length;

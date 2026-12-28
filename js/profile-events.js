@@ -52,6 +52,7 @@ function bindProfileEvents() {
   });
   // Profile list & Trash actions
   document.getElementById('profilesList').addEventListener('click', (e) => {
+    if (e.target.closest('[data-p-new]')) return document.getElementById('openCreateBtn').click();
     const id = e.target.closest('[data-p-edit],[data-p-star],[data-p-dup],[data-p-board],[data-p-del],[data-p-preview],[data-p-export]')?.dataset;
     const prof = state.profiles.find((p) => p.id === (id?.pEdit || id?.pStar || id?.pDup || id?.pBoard || id?.pDel || id?.pPreview || id?.pExport));
     if (!prof) return;
@@ -129,8 +130,17 @@ function bindProfileEvents() {
     if (!btn || !flushSave()) return;
     state.editContext.phaseId = btn.dataset.edP;
     state.editContext.sectionId = btn.dataset.edS;
+    state.editContext.questionId = null;
     renderProfilesScreen();
+    if (window.matchMedia('(max-width: 1023px)').matches) document.querySelector('.draft-editor').scrollIntoView();
   });
+  const editToggle = document.getElementById('editNavToggle');
+  const setEditNav = (open) => {
+    document.getElementById('editNav').classList.toggle('open', open);
+    editToggle.setAttribute('aria-expanded', open);
+  };
+  editToggle.addEventListener('click', () => setEditNav(editToggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', (e) => { if (!e.target.closest('#editNav, #editNavToggle')) setEditNav(false); });
   document.getElementById('editBackBtn').addEventListener('click', () => {
     if (!flushSave()) return;
     state.editingProfileId = null;

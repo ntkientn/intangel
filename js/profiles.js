@@ -9,8 +9,9 @@ function renderProfilesScreen() {
     return;
   }
 
+  state.statusProfileId = null;
   const list = document.getElementById('profilesList');
-  list.innerHTML = activeProfiles().map((p) => profileCard(p)).join('') || `<div class="card muted-label">${t('noProfiles')}</div>`;
+  list.innerHTML = activeProfiles().map((p) => profileCard(p)).join('') || `<div class="card empty-state"><h3>${t('noProfiles')}</h3><p class="page-sub">${t('noProfilesHint')}</p><button class="btn-primary" data-p-new>${t('createProfile')}</button></div>`;
 
   const trash = trashedProfiles();
   document.getElementById('trashSummary').innerHTML = `${ICONS.del}<span>${t('trash')} (${trash.length})</span><small>${t('tapToView')}</small>`;

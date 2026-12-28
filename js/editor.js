@@ -12,6 +12,12 @@ function focusItem(selector, typeTitle = false) {
 }
 
 function renderProfileEditor(prof) {
+  // A newly opened profile starts with the hint, not with "saved".
+  if (state.statusProfileId !== prof.id) {
+    state.statusProfileId = prof.id;
+    showSaveBubble(state.saveStatus === 'error' ? 'error' : 'idle');
+  }
+  paintSaveBubble();
   document.getElementById('editTitleInput').value = prof.title;
   document.getElementById('editRoleCompany').value = [prof.role, prof.company].filter(Boolean).join(' – ');
   document.getElementById('backToBoardBtn').hidden = !state.returnedFromEdit;
@@ -31,6 +37,11 @@ function renderProfileEditor(prof) {
       `).join('')}
     </div>
   `).join('');
+
+  const toggle = document.getElementById('editNavToggle');
+  toggle.innerHTML = `<span>${esc(loc(phase.short))} › ${esc(loc(section.title))}</span><span aria-hidden="true">▾</span>`;
+  toggle.setAttribute('aria-expanded', 'false');
+  document.getElementById('editNav').classList.remove('open');
 
   document.getElementById('editBreadcrumb').textContent = loc(phase.title);
   document.getElementById('editSectionTitle').textContent = loc(section.title);

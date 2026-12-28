@@ -8,7 +8,7 @@ const UI = {
   onBoard:['Đang trên View Board','On View Board'], notOnBoard:['Chưa trên View Board','Not on View Board'],
   profileTitle:['Tên hồ sơ','Profile Title'], roleCompany:['Vị trí & Công ty','Role & Company'], addQuestion:['Thêm mục','Add item'],
   boardSub:['Chọn hồ sơ để tra cứu khi phỏng vấn.','Select a profile for live interview reference.'], boardList:['← Danh sách View Board','← View Board List'],
-  edit:['Sửa','Edit'], search:['Tìm mã, tiêu đề, từ khóa...','Search ID, title, keywords...'],
+  edit:['Sửa','Edit'], search:['Tìm kiếm…','Search…'],
   all:['Tất cả','All'], important:['★ Quan trọng','★ Important'], prepared:['✓ Đã tùy chỉnh','✓ Customised'],
   guidance:['Gợi ý từ template','Template Guidance'], quick:['Xem nhanh','Quick Glance'], full:['Nội dung đầy đủ','Full Content'], close:['Đóng','Close'],
   createProfile:['Tạo hồ sơ','Create Profile'], role:['Vị trí *','Role *'], company:['Công ty *','Company *'], template:['Template','Template'],
@@ -36,12 +36,12 @@ const UI = {
   typeQuestion:['Câu hỏi','Question'], typeAction:['Hành động','Action'], typeSay:['Lời nói','Say'], typeGesture:['Cử chỉ','Gesture'], typeNote:['Ghi chú','Note'],
   starred:['★ Đã ghim','★ Starred'], star:['Ghim','Star'], unstar:['Bỏ ghim','Unstar'], duplicate:['Nhân bản','Duplicate'], copy:['Bản sao','Copy'],
   del:['Xóa','Delete'], restore:['Khôi phục','Restore'], purge:['Xóa vĩnh viễn','Delete Permanently'], trash:['Thùng rác','Trash'],
-  trashEmpty:['Thùng rác trống.','Trash is empty.'], noProfiles:['Chưa có hồ sơ nào.','No profiles yet.'],
+  trashEmpty:['Thùng rác trống.','Trash is empty.'], noProfiles:['Chưa có hồ sơ nào','No profiles yet'], noProfilesHint:['Tạo hồ sơ theo vị trí và công ty bạn sắp phỏng vấn. Đã có file sao lưu? Vào Tài khoản để nhập.','Create a profile for the role and company you are interviewing with. Have a backup file? Import it from Account.'],
   draft:['Bản nháp','Draft'], isPrepared:['Đã tùy chỉnh','Customised'], remove:['Gỡ','Remove'], question:['Tiêu đề','Title'],
   openBoard:['Mở bảng','Open Board'], boardEmpty:['View Board đang trống','Your View Board is empty'],
   boardEmptyHint:['Vào Hồ sơ và chọn “Đưa lên View Board”.','Go to Profiles and choose “Show on View Board”.'],
   noMatch:['Không có mục phù hợp.','No matching items.'],
-  saving:['Đang lưu…','Saving…'], saved:['Đã lưu','Saved'], saveError:['Không thể lưu','Unable to save'],
+  saving:['Đang lưu…','Saving…'], saved:['✓ Đã tự động lưu','✓ Saved automatically'], saveIdle:['☁\uFE0E Thay đổi sẽ được lưu tự động','☁\uFE0E Changes are saved automatically'], saveError:['Chưa lưu được thay đổi. Đừng đóng trang.','Changes are not saved. Keep this page open.'], retry:['Thử lại','Retry'], unsaved:['⚠\uFE0E Chưa lưu','⚠\uFE0E Not saved'],
   cannotSave:['Không thể lưu thay đổi hiện tại. Vui lòng thử lại.','Unable to save current changes. Please try again.'],
   confirmRemoveQ:['Gỡ mục này? Nội dung đã nhập sẽ mất.','Remove this item? Your text will be lost.'],
   confirmPurge:['Xóa vĩnh viễn hồ sơ này?','Permanently delete this profile?']
@@ -50,7 +50,7 @@ const t = (key) => UI[key][state.lang === 'en' ? 1 : 0];
 
 function applyStaticI18n() {
   document.documentElement.lang = state.lang;
-  document.getElementById('langToggle').textContent = state.lang.toUpperCase();
+  document.getElementById('langToggle').innerHTML = ['vi', 'en'].map((l) => `<span class="${l === state.lang ? 'on' : ''}">${l.toUpperCase()}</span>`).join(' / ');
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
   document.getElementById('boardSearch').placeholder = t('search');
 }

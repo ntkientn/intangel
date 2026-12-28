@@ -99,8 +99,7 @@
         <div class="edit-topbar">
           <button class="pill-btn" id="editBackBtn" data-i18n="backProfiles">← Profiles</button>
           <div class="board-topbar-actions">
-            <span id="saveStatus" class="save-status" role="status"></span>
-            <button class="pill-btn" id="backToBoardBtn" hidden data-i18n="backBoard">Back to View Board</button>
+                        <button class="pill-btn" id="backToBoardBtn" hidden data-i18n="backBoard">Back to View Board</button>
             <button class="pill-btn pill-primary" id="showOnBoardBtn">Show on View Board</button>
           </div>
         </div>
@@ -121,6 +120,7 @@
         <div class="draft-layout">
           <aside class="draft-sidebar">
             <button class="btn-secondary structure-btn" id="structureBtn" data-i18n="editStructure"></button>
+            <button class="group-btn edit-nav-toggle" id="editNavToggle" aria-expanded="false" aria-controls="editNav"></button>
             <div id="editNav" class="draft-nav"></div>
           </aside>
           <div class="draft-editor">
@@ -155,7 +155,10 @@
           <button class="pill-btn" id="boardBackToListBtn" data-i18n="boardList">← View Board List</button>
           <div class="board-topbar-actions">
             <button class="pill-btn" id="boardEditBtn" data-i18n="edit">Edit</button>
-            <button class="pill-btn pill-danger" id="boardRemoveBtn" data-i18n="removeBoard">Remove from View Board</button>
+            <details class="more-menu" id="boardMore">
+              <summary class="pill-btn" aria-label="More">⋯</summary>
+              <div class="more-panel"><button class="pill-btn pill-danger" id="boardRemoveBtn" data-i18n="removeBoard">Remove from View Board</button></div>
+            </details>
           </div>
         </div>
 
@@ -183,10 +186,15 @@
     <p>© 2026 Kien NT • All rights reserved.</p>
   </footer>
 
+  <div class="save-bubble" id="saveBubble" role="status" hidden>
+    <span id="saveBubbleText"></span>
+    <button class="pill-btn" id="saveRetryBtn" data-i18n="retry" hidden></button>
+  </div>
+
   <nav class="bottom-dock" aria-label="Mobile navigation">
-    <button class="dock-btn active" data-tab="read" id="dockRead"><span data-i18n="read">Insights</span></button>
-    <button class="dock-btn" data-tab="profiles" id="dockProfiles"><span data-i18n="profiles">Profiles</span></button>
-    <button class="dock-btn" data-tab="board" id="dockBoard"><span data-i18n="board">View Board</span></button>
+    <button class="dock-btn active" data-tab="read" id="dockRead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.500-5-2-9-1.500V19c4-.500 7 0 9 1.500 2-1.500 5-2 9-1.500V4.500c-4-.500-7 0-9 1.500zM12 6v14.500"/></svg><span data-i18n="read">Insights</span></button>
+    <button class="dock-btn" data-tab="profiles" id="dockProfiles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.500h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span data-i18n="profiles">Profiles</span></button>
+    <button class="dock-btn" data-tab="board" id="dockBoard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.500h18M10 9.500V20"/></svg><span data-i18n="board">View Board</span></button>
   </nav>
 
   <!-- Full Answer Sheet -->

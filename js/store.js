@@ -27,10 +27,33 @@ function upgradeItem(q) {
 
 function setSaveStatus(status) {
   state.saveStatus = status;
-  const el = document.getElementById('saveStatus');
+  if (status !== 'saving') showSaveBubble(status);
+}
+
+// Bubble at the bottom: gone after 6 seconds. An unsaved error then shrinks to a small chip,
+// so the person still knows before closing the page.
+let saveBubbleTimer = null;
+function showSaveBubble(kind) {
+  clearTimeout(saveBubbleTimer);
+  state.bubble = kind;
+  paintSaveBubble();
+  if (kind === 'idle' || kind === 'saved' || kind === 'error') {
+    saveBubbleTimer = setTimeout(() => {
+      state.bubble = state.saveStatus === 'error' ? 'unsaved' : null;
+      paintSaveBubble();
+    }, 6000);
+  }
+}
+
+function paintSaveBubble() {
+  const el = document.getElementById('saveBubble');
   if (!el) return;
-  el.className = `save-status ${status}`;
-  el.textContent = t(status === 'error' ? 'saveError' : status);
+  el.hidden = !state.bubble;
+  if (!state.bubble) return;
+  el.className = `save-bubble ${state.bubble}`;
+  document.getElementById('saveBubbleText').textContent =
+    t({ idle: 'saveIdle', saved: 'saved', error: 'saveError', unsaved: 'unsaved' }[state.bubble]);
+  document.getElementById('saveRetryBtn').hidden = !(state.bubble === 'error' || state.bubble === 'unsaved');
 }
 
 function writeStoreNow() {
@@ -119,16 +142,8 @@ function migrateToV3(list) {
     writeStoreNow();
     return;
   }
-  const starter = normalizeProfile({
-    id: 'prof-starter',
-    title: 'Software Project Manager',
-    role: 'Software Project Manager',
-    company: '',
-    isOnViewBoard: false,
-    isStarred: false,
-    phases: deepClone(templates[0]?.phases || [])
-  }, templates[0]);
-  state.profiles = [starter];
+  // New visitor: start empty; the Profiles screen invites them to create one.
+  state.profiles = [];
   writeStoreNow();
 }
 

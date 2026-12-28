@@ -21,6 +21,8 @@ function bindBoardEvents() {
     if (!prof) return;
     confirmUnboard(prof);
   });
+  const more = document.getElementById('boardMore');
+  document.addEventListener('click', (e) => { if (!e.target.closest('#boardMore summary')) more.open = false; });
   document.getElementById('boardEditBtn').addEventListener('click', () => {
     state.editingProfileId = state.boardSelectedProfileId;
     state.editContext = { ...state.boardContext };
