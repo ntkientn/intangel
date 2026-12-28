@@ -26,8 +26,10 @@ function upgradeItem(q) {
 }
 
 function setSaveStatus(status) {
+  const before = state.saveStatus;
   state.saveStatus = status;
-  if (status !== 'saving') showSaveBubble(status);
+  // Announce "saved" only for the person's own edits (or a recovery), not background writes.
+  if (status === 'error' || (status === 'saved' && (before === 'saving' || before === 'error'))) showSaveBubble(status);
 }
 
 // Bubble at the bottom: gone after 6 seconds. An unsaved error then shrinks to a small chip,
@@ -72,6 +74,12 @@ function writeStoreNow() {
     setSaveStatus('error');
     return false;
   }
+}
+
+// Immediate save of a content edit (add, remove, move, tag, structure).
+function saveEdit() {
+  setSaveStatus('saving');
+  return writeStoreNow();
 }
 
 function scheduleAutoSave() {

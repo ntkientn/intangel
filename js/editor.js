@@ -96,7 +96,7 @@ function handleQuestionAction(act, qid, tag, confirmed = false) {
     [list[i], list[j]] = [list[j], list[i]];
   }
   prof.updatedAt = new Date().toISOString();
-  writeStoreNow();
+  saveEdit();
   renderProfilesScreen();
   if (act === 'add') focusItem(`.item-card[data-qid="${list[list.length - 1].id}"]`, true);
 }

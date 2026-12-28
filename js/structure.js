@@ -3,7 +3,7 @@ const allGroups = (prof) => prof.phases.flatMap((p) => p.sections);
 
 function saveStructure(prof) {
   prof.updatedAt = new Date().toISOString();
-  writeStoreNow();
+  saveEdit();
   renderProfilesScreen();
 }
 

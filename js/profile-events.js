@@ -122,7 +122,7 @@ function bindProfileEvents() {
     const prof = state.profiles.find((p) => p.id === state.editingProfileId);
     prof.phases.forEach((p) => p.sections.forEach((s) => s.questions.forEach((q) => { if (q.id === e.target.dataset.qid) q.type = e.target.value; })));
     prof.updatedAt = new Date().toISOString();
-    writeStoreNow();
+    saveEdit();
     e.target.className = `type-select type-${e.target.value}`;
   });
   document.getElementById('editNav').addEventListener('click', (e) => {
