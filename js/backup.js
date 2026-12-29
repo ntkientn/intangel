@@ -64,6 +64,14 @@ function planImport(incoming) {
   });
 }
 
+// intangel_profile_PRO12345_exported_20261228_1530 (ALL for a full export)
+function backupFileName(profileId) {
+  const code = profileId ? profileCode(profileId) : 'ALL';
+  const d = new Date();
+  const two = (n) => String(n).padStart(2, '0');
+  return `intangel_profile_${code}_exported_${d.getFullYear()}${two(d.getMonth() + 1)}${two(d.getDate())}_${two(d.getHours())}${two(d.getMinutes())}.intangel`;
+}
+
 function exportBackup(profileId) {
   const profiles = profileId ? state.profiles.filter((p) => p.id === profileId) : state.profiles;
   const field = (id, label) => `<label class="field-label" for="${id}">${t(label)}</label><input class="field-input" type="password" id="${id}" autocomplete="new-password" />`;
@@ -76,7 +84,7 @@ function exportBackup(profileId) {
     go.disabled = true;
     flushSave();
     const blob = new Blob([await sealBackup(profiles, a.value)], { type: 'application/octet-stream' });
-    const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `intangel-backup-${new Date().toISOString().slice(0, 10)}.intangel` });
+    const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: backupFileName(profileId) });
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
     d.close();
@@ -116,6 +124,7 @@ function confirmImport(plan) {
     `<li><span>${esc(x.profile.title)}</span><b>${t('status_' + x.status)}</b></li>`).join('')}</ul>
     ${add.length ? `<button class="btn-primary" data-yes>${t('importNow')} (${add.length})</button>` : ''}`, add.length ? 'cancel' : 'close');
   d.querySelector('[data-yes]')?.addEventListener('click', () => {
+    if (!roomFor(add.length)) return d.close();
     flushSave();
     const before = state.profiles;
     state.profiles = [...before, ...add.map((x) => x.profile)];

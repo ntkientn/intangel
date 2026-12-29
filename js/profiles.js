@@ -10,6 +10,7 @@ function renderProfilesScreen() {
   }
 
   state.statusProfileId = null;
+  document.getElementById('exportBtn').hidden = !state.profiles.length;
   const list = document.getElementById('profilesList');
   list.innerHTML = activeProfiles().map((p) => profileCard(p)).join('') || `<div class="card empty-state"><h3>${t('noProfiles')}</h3><p class="page-sub">${t('noProfilesHint')}</p><button class="btn-primary" data-p-new>${t('createProfile')}</button></div>`;
 
@@ -17,7 +18,7 @@ function renderProfilesScreen() {
   document.getElementById('trashSummary').innerHTML = `${ICONS.del}<span>${t('trash')} (${trash.length})</span><small>${t('tapToView')}</small>`;
   document.getElementById('trashList').innerHTML = trash.map((p) => `
     <div class="card profile-row">
-      <div><strong>${esc(p.title)}</strong> <span class="muted-label">(${esc(p.role)})</span></div>
+      <div><strong>${esc(p.title)}</strong> <span class="profile-code">${profileCode(p.id)}</span></div>
       <div class="row-actions">
         <button class="btn-secondary btn-sm" data-t-restore="${p.id}">${t('restore')}</button>
         <button class="btn-danger-outline btn-sm" data-t-purge="${p.id}">${t('purge')}</button>
@@ -28,7 +29,7 @@ function renderProfilesScreen() {
 
 // Preview a profile's real structure; tapping a group jumps to it.
 function previewProfile(prof, fromBoard) {
-  const d = openDialog(`<h3 class="sheet-title">${esc(prof.title)}</h3><div class="template-preview">${structureHtml(prof.phases, prof.templateVersion, true)}</div>`);
+  const d = openDialog(`<h3 class="sheet-title">${esc(prof.title)}</h3><p class="profile-code">${profileCode(prof.id)}</p><div class="template-preview">${structureHtml(prof.phases, prof.templateVersion, true)}</div>`);
   d.addEventListener('click', (e) => {
     const go = e.target.closest('[data-go-s]');
     if (!go) return;
@@ -42,6 +43,17 @@ function previewProfile(prof, fromBoard) {
   });
 }
 
+const MAX_PROFILES = 20;
+
+// Trash counts too. Restoring never adds a profile, so it is always allowed.
+function roomFor(count) {
+  if (state.profiles.length + count <= MAX_PROFILES) return true;
+  const trashed = trashedProfiles().length;
+  openDialog(`<h3 class="sheet-title">${t('limitTitle')}</h3>
+    <p>${state.profiles.length}/${MAX_PROFILES} ${t('profileCount')}: ${state.profiles.length - trashed} ${t('limitActive')}, ${trashed} ${t('limitTrash')}.</p><p>${t('limitHint')}</p>`);
+  return false;
+}
+
 function confirmPurge(prof) {
   const items = prof.phases.reduce((n, p) => n + p.sections.reduce((m, s) => m + s.questions.length, 0), 0);
   const d = openDialog(`<h3 class="sheet-title">${esc(prof.title)}</h3><p>${items} ${t('questions')}</p><p>${t('purgeWarn')}</p>
@@ -51,6 +63,7 @@ function confirmPurge(prof) {
   d.querySelector('[data-word]').addEventListener('input', (e) => { d.querySelector('[data-purge]').disabled = plain(e.target.value) !== t('purgeWord'); });
   d.querySelector('[data-purge]').addEventListener('click', () => {
     state.profiles = state.profiles.filter((x) => x.id !== prof.id);
+    noteDeleted(prof.id);
     d.close(); writeStoreNow(); renderProfilesScreen();
   });
 }
@@ -62,9 +75,21 @@ const ICONS = {
   del: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13"/></svg>'
 };
 
-function profileCard(p, onBoard = false) {
-  const questions = p.phases.flatMap((ph) => ph.sections.flatMap((sec) => sec.questions));
+// Card content shared by Profiles and View Board.
+function profileSummary(p) {
+  const total = p.phases.reduce((n, ph) => n + ph.sections.reduce((m, s) => m + s.questions.length, 0), 0);
   const date = p.updatedAt ? new Date(p.updatedAt).toLocaleDateString(state.lang === 'vi' ? 'vi-VN' : 'en-GB') : '';
+  return `
+      <h3>${esc(p.title)}</h3>
+      <p class="profile-code">${profileCode(p.id)}</p>
+      <dl class="profile-info">
+        <dt>${t('infoRole')}</dt><dd>${esc(p.role) || '—'}</dd>
+        <dt>${t('infoCompany')}</dt><dd>${esc(p.company) || '—'}</dd>
+      </dl>
+      <p class="profile-meta">${total} ${t('questions')}${date ? ` · ${t('updated')} ${date}` : ''}</p>`;
+}
+
+function profileCard(p, onBoard = false) {
   const starLabel = t(p.isStarred ? 'unstar' : 'star');
   return `
     <article class="card profile-card ${p.isStarred ? 'is-starred' : ''}">
@@ -72,9 +97,7 @@ function profileCard(p, onBoard = false) {
         <span class="badge ${p.isOnViewBoard ? 'on-board' : ''}">${t(p.isOnViewBoard ? 'onBoard' : 'notOnBoard')}</span>
         <button class="star-btn" data-p-star="${p.id}" aria-pressed="${p.isStarred}" aria-label="${starLabel}" title="${starLabel}">${p.isStarred ? '★' : '☆'}</button>
       </div>
-      <h3>${esc(p.title)}</h3>
-      <p class="profile-role">${esc(p.role)}${p.company ? ' · ' + esc(p.company) : ''}</p>
-      <p class="profile-meta">${questions.length} ${t('questions')}${date ? `<br>${t('updated')} ${date}` : ''}</p>
+      ${profileSummary(p)}
       <div class="card-actions">
         ${onBoard ? `<button class="btn-primary btn-sm" data-open-board="${p.id}">${t('openBoard')}</button>` : `<button class="btn-primary btn-sm" data-p-edit="${p.id}">${t('edit')}</button>`}
         <button class="btn-secondary btn-sm" data-p-board="${p.id}">${t(p.isOnViewBoard ? 'removeBoard' : 'showBoard')}</button>

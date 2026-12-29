@@ -34,16 +34,13 @@ function manageTags(profId) {
 }
 
 function boardCard(p) {
-  const total = p.phases.reduce((n, ph) => n + ph.sections.reduce((m, s) => m + s.questions.length, 0), 0);
   const starLabel = t(p.isStarred ? 'unstar' : 'star');
   return `
     <article class="card profile-card board-card ${p.isStarred ? 'is-starred' : ''}" data-open-board="${p.id}" role="button" tabindex="0">
-      <div class="profile-card-head">
-        <h3>${esc(p.title)}</h3>
+      <div class="profile-card-head board-card-head">
         <button class="star-btn" data-p-star="${p.id}" aria-pressed="${p.isStarred}" aria-label="${starLabel}" title="${starLabel}">${p.isStarred ? '★' : '☆'}</button>
       </div>
-      <p class="profile-role">${esc(p.role)}${p.company ? ' · ' + esc(p.company) : ''}</p>
-      <p class="profile-meta">${total} ${t('questions')}</p>
+      ${profileSummary(p)}
       <div class="card-actions">
         <button class="icon-btn" data-p-preview="${p.id}" aria-label="${t('preview')}" title="${t('preview')}">${ICONS.eye}</button>
         <button class="icon-btn danger" data-p-board="${p.id}" aria-label="${t('removeBoard')}" title="${t('removeBoard')}">✕</button>
@@ -83,6 +80,7 @@ function openBoardDisplay(profileId, restoreCtx = null) {
   document.getElementById('boardListScreen').hidden = true;
   document.getElementById('boardDisplayScreen').hidden = false;
   document.getElementById('boardActiveTitle').textContent = prof.title;
+  document.getElementById('boardActiveCode').textContent = profileCode(prof.id);
 
   const { phase, section } = pickGroup(prof, restoreCtx);
   state.boardContext = { phaseId: phase.id, sectionId: section.id, questionId: restoreCtx?.questionId || null };

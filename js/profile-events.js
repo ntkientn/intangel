@@ -20,6 +20,7 @@ function bindProfileEvents() {
   // Create Profile
   document.getElementById('openCreateBtn').addEventListener('click', () => {
     closeAllOverlays();
+    if (!roomFor(1)) return;
     const sel = document.getElementById('createTemplate');
     sel.innerHTML = state.templates.map((x) => `<option value="${esc(x.file)}">${esc(templateLabel(x))}</option>`).join('');
     renderTemplatePreview();
@@ -38,6 +39,7 @@ function bindProfileEvents() {
     const role = document.getElementById('createRole').value.trim();
     const company = document.getElementById('createCompany').value.trim();
     if (!role || !company) return;
+    if (!roomFor(1)) return closeAllOverlays();
     const tpl = state.templates.find((t) => t.file === document.getElementById('createTemplate').value) || state.templates[0];
     const prof = normalizeProfile({
       title: document.getElementById('createTitle').value.trim() || `${role} – ${company}`,
@@ -68,6 +70,7 @@ function bindProfileEvents() {
       prof.updatedAt = new Date().toISOString();
       writeStoreNow(); renderProfilesScreen();
     } else if (id.pDup) {
+      if (!roomFor(1)) return;
       const copy = deepClone(prof);
       copy.id = `prof-${Date.now()}`;
       copy.title = `${prof.title} (${t('copy')})`;
@@ -97,12 +100,18 @@ function bindProfileEvents() {
     }
   });
   // Editor events (Auto Save + Flush)
-  document.getElementById('editTitleInput').addEventListener('input', (e) => {
-    const prof = state.profiles.find((p) => p.id === state.editingProfileId);
-    if (!prof) return;
-    prof.title = e.target.value;
-    prof.updatedAt = new Date().toISOString();
-    scheduleAutoSave();
+  // A field left blank goes back to its last saved value.
+  [['editTitleInput', 'title'], ['editRoleInput', 'role'], ['editCompanyInput', 'company']].forEach(([inputId, field]) => {
+    const input = document.getElementById(inputId);
+    const current = () => state.profiles.find((p) => p.id === state.editingProfileId);
+    input.addEventListener('input', () => {
+      const prof = current();
+      if (!prof || !input.value.trim()) return;
+      prof[field] = input.value;
+      prof.updatedAt = new Date().toISOString();
+      scheduleAutoSave();
+    });
+    input.addEventListener('change', () => { if (!input.value.trim() && current()) input.value = current()[field] || ''; });
   });
   document.getElementById('editQuestions').addEventListener('input', (e) => {
     const { qField, qid } = e.target.dataset;

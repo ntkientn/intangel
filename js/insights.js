@@ -3,7 +3,7 @@
 function nextCycleIndex(total, cycle, current) {
   if (total <= 1) return { idx: 0, cycle: [0] };
   const all = Array.from({ length: total }, (_, i) => i);
-  let seen = [...new Set([...cycle, current])].filter((i) => i < total);
+  let seen = [...new Set([...cycle, current])].filter((i) => i >= 0 && i < total);
   let pool = all.filter((i) => !seen.includes(i));
   if (!pool.length) { seen = [current]; pool = all.filter((i) => i !== current); }
   const idx = pool[Math.floor(Math.random() * pool.length)];

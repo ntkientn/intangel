@@ -41,7 +41,7 @@ html, body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
-body.no-scroll { overflow: hidden; }
+html:has(body.no-scroll) { overflow: hidden; }
 button, input, textarea, select { font: inherit; color: inherit; }
 button { background: none; border: none; cursor: pointer; }
 
@@ -800,3 +800,36 @@ button, input, select, textarea { font-family: var(--font-sans); }
 .nav-tab.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
 .dock-btn { font-weight: 500; color: var(--ink-soft); }
 .dock-btn.active { font-weight: 700; color: var(--accent); }
+
+/* account (P1) */
+.side-drawer { overflow-y: auto; }
+.account-box { margin: 16px 0; padding-bottom: 16px; border-bottom: 1px solid var(--hairline); }
+.account-box [hidden] { display: none !important; }
+.account-box form, #accountSigned { display: flex; flex-direction: column; gap: 8px; }
+.account-box .field-input { font-size: 16px; }
+.account-box button { min-height: 44px; }
+.account-box button:disabled { opacity: .5; }
+.link-btn { align-self: flex-start; background: none; border: 0; padding: 0; color: var(--accent); font-weight: 600; cursor: pointer; }
+.account-email { font-weight: 700; word-break: break-all; }
+.account-msg { margin-top: 8px; font-size: .85rem; color: var(--ink-soft); }
+.account-msg.error { color: var(--rose); }
+#verifyActions, #syncBox { flex-wrap: wrap; }
+.consent-row { display: flex; gap: 10px; align-items: flex-start; font-size: .85rem; line-height: 1.4; min-height: 44px; }
+.consent-row input { width: 22px; height: 22px; flex: 0 0 auto; accent-color: var(--accent); }
+.consent-row a, .footer-privacy { color: var(--accent); }
+.danger-link { color: var(--rose); margin-top: 8px; }
+.profile-toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+.profile-toolbar .pill-btn { min-height: 44px; }
+.profile-toolbar .pill-btn[hidden] { display: none; }
+
+/* the logo SVG has its own rounded shape: no backdrop, so no corners on dark themes */
+.brand-mark { background: none; border-radius: 0; }
+.profile-code { font: 600 .74rem ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em; color: var(--ink-soft); margin: 4px 0 0; }
+.profile-info { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 14px 0; font-size: .9rem; }
+.profile-info dt { color: var(--ink-soft); }
+.profile-info dd { margin: 0; overflow-wrap: anywhere; }
+.profile-card h3 { overflow-wrap: anywhere; }
+.board-card-head { justify-content: flex-end; }
+#editCode { margin: 0 0 8px; }
+.edit-role-grid { margin-top: 12px; }
+.board-card .board-card-head { position: absolute; top: 14px; right: 12px; } .board-card h3 { margin-top: 0; padding-right: 44px; }

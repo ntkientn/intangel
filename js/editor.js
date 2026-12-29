@@ -19,7 +19,9 @@ function renderProfileEditor(prof) {
   }
   paintSaveBubble();
   document.getElementById('editTitleInput').value = prof.title;
-  document.getElementById('editRoleCompany').value = [prof.role, prof.company].filter(Boolean).join(' – ');
+  document.getElementById('editRoleInput').value = prof.role || '';
+  document.getElementById('editCompanyInput').value = prof.company || '';
+  document.getElementById('editCode').textContent = profileCode(prof.id);
   document.getElementById('backToBoardBtn').hidden = !state.returnedFromEdit;
   document.getElementById('showOnBoardBtn').textContent = t(prof.isOnViewBoard ? 'openOnBoard' : 'showBoard');
 

@@ -51,3 +51,10 @@ function pickGroup(prof, ctx) {
     || prof.phases.find((p) => p.sections.length);
   return { phase, section: phase.sections.find((s) => s.id === ctx?.sectionId) || phase.sections[0] };
 }
+
+// Short, stable code derived from the internal id, e.g. PRO12345.
+function profileCode(id) {
+  let h = 0;
+  for (const c of id) h = (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0;
+  return `PRO${String(h % 100000).padStart(5, '0')}`;
+}

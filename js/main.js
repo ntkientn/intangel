@@ -57,14 +57,35 @@ async function init() {
     document.querySelector('.app-main').innerHTML = '<p role="alert">Không tải được dữ liệu. Dữ liệu đã lưu của bạn vẫn được giữ nguyên, hãy tải lại trang.<br>Unable to load. Your saved data is untouched; please reload.</p>';
     return;
   }
-  if (!state.articles[state.articleIndex]) state.articleIndex = 0;
-  if (!state.quotes[state.quoteIndex]) state.quoteIndex = 0;
+  pickFreshContent();
   applyStaticI18n();
   bindEvents();
   renderRead();
 }
 
+// Each load shows a different quote and article from the last visit.
+function pickFreshContent() {
+  const quotes = state.quotes.map((_, i) => i).filter((i) => i !== state.quoteIndex);
+  state.quoteIndex = quotes.length ? quotes[Math.floor(Math.random() * quotes.length)] : 0;
+  const res = nextCycleIndex(state.articles.length, state.articleCycle.filter((i) => i >= 0), state.articleIndex);
+  state.articleIndex = res.idx;
+  state.articleCycle = res.cycle.filter((i) => i >= 0);
+  writeStoreNow();
+}
+
+function watchOtherTabs() {
+  const reload = () => { if (!document.hidden) location.reload(); };
+  window.addEventListener('storage', (e) => {
+    if (e.key !== STORAGE_V3 || !e.newValue) return;
+    if (JSON.stringify(JSON.parse(e.newValue).profiles) === JSON.stringify(state.profiles)) return;
+    state.stale = true;
+    reload();
+  });
+  document.addEventListener('visibilitychange', () => { if (state.stale) reload(); });
+}
+
 function bindEvents() {
+  watchOtherTabs();
   bindProfileEvents();
   bindBoardEvents();
   bindBackupEvents();
@@ -81,6 +102,7 @@ function bindEvents() {
     document.body.classList.add('no-scroll');
   });
   document.getElementById('closeAccountBtn').addEventListener('click', closeAllOverlays);
+  initAccount();
   document.getElementById('accountBackdrop').addEventListener('click', closeAllOverlays);
   document.getElementById('saveRetryBtn').addEventListener('click', () => writeStoreNow());
   // Read

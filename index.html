@@ -84,7 +84,12 @@
             <h1 class="page-title" id="profilesHeading" data-i18n="profiles">Profiles</h1>
             <p class="page-sub" id="profilesSub" data-i18n="profilesSub">Create, customize, and manage interview preparation profiles.</p>
           </div>
-          <button class="pill-btn pill-outline" id="openCreateBtn" data-i18n="newProfile">+ New Profile</button>
+          <div class="profile-toolbar">
+            <button class="pill-btn pill-outline" id="openCreateBtn" data-i18n="newProfile">+ New Profile</button>
+            <button class="pill-btn" id="importBtn" data-i18n="importProfiles"></button>
+            <button class="pill-btn" id="exportBtn" data-i18n="exportAll"></button>
+            <input type="file" id="importFile" accept=".intangel" hidden />
+          </div>
         </div>
 
         <div id="profilesList" class="stack-list"></div>
@@ -105,14 +110,17 @@
         </div>
 
         <div class="edit-meta-card">
-          <div class="form-grid-2">
+          <p class="profile-code" id="editCode"></p>
+          <label class="field-label" for="editTitleInput" id="editTitleLabel" data-i18n="profileTitle">Profile Title</label>
+          <input class="field-input" id="editTitleInput" />
+          <div class="form-grid-2 edit-role-grid">
             <div>
-              <label class="field-label" for="editTitleInput" id="editTitleLabel" data-i18n="profileTitle">Profile Title</label>
-              <input class="field-input" id="editTitleInput" />
+              <label class="field-label" for="editRoleInput" data-i18n="infoRole"></label>
+              <input class="field-input" id="editRoleInput" />
             </div>
             <div>
-              <label class="field-label" for="editRoleCompany" id="editRoleCompanyLabel" data-i18n="roleCompany">Role &amp; Company</label>
-              <input class="field-input" id="editRoleCompany" disabled />
+              <label class="field-label" for="editCompanyInput" data-i18n="infoCompany"></label>
+              <input class="field-input" id="editCompanyInput" />
             </div>
           </div>
         </div>
@@ -163,6 +171,7 @@
         </div>
 
         <h1 class="page-title" id="boardActiveTitle"></h1>
+          <p class="profile-code" id="boardActiveCode"></p>
 
         <div class="board-toolbar">
           <div class="search-box">
@@ -184,7 +193,8 @@
   <footer class="site-footer">
     <p><strong class="footer-brand">intangel</strong> • Steady light for every step forward. — Part of <a href="https://ntkientn.github.io/webnet" target="_blank" rel="noopener">My WebNet</a></p>
     <p>© 2026 Kien NT • All rights reserved.</p>
-  </footer>
+    <a href="privacy.html" class="footer-privacy" data-i18n="privacyLink"></a>
+    </footer>
 
   <div class="save-bubble" id="saveBubble" role="status" hidden>
     <span id="saveBubbleText"></span>
@@ -263,13 +273,38 @@
       <h3 class="sheet-title" data-i18n="account">Account</h3>
       <p class="page-sub" data-i18n="localMode"></p>
 
-      <div class="backup-box">
-        <div class="block-label" data-i18n="backup">Backup</div>
-        <div class="row-actions">
-          <button class="btn-secondary" id="exportBtn" data-i18n="exportData"></button>
-          <button class="btn-secondary" id="importBtn" data-i18n="importData"></button>
+      <div class="account-box" id="accountBox" hidden>
+        <div class="block-label" data-i18n="signInTitle"></div>
+        <form id="accountForm" novalidate>
+          <label class="consent-row"><input type="checkbox" id="consentBox" />
+            <span><span data-i18n="consentTick"></span> <a href="privacy.html" target="_blank" rel="noopener" data-i18n="privacyLink"></a></span></label>
+          <button type="button" class="btn-secondary" id="googleBtn" data-i18n="googleSignIn"></button>
+          <label class="block-label" for="accountEmailInput">Email</label>
+          <input class="field-input" type="email" id="accountEmailInput" autocomplete="email" />
+          <label class="block-label" for="accountPassword" data-i18n="loginPassword"></label>
+          <input class="field-input" type="password" id="accountPassword" autocomplete="current-password" />
+          <div class="row-actions">
+            <button type="submit" class="btn-primary" id="signInBtn" data-i18n="signIn"></button>
+            <button type="button" class="btn-secondary" id="signUpBtn" data-i18n="signUp"></button>
+          </div>
+          <button type="button" class="link-btn" id="resetBtn" data-i18n="forgotPassword"></button>
+        </form>
+        <div id="accountSigned" hidden>
+          <p class="account-email" id="accountEmail"></p>
+          <p class="page-sub" id="accountUnverified" data-i18n="authUnverified" hidden></p>
+          <div class="row-actions" id="verifyActions" hidden>
+            <button class="btn-secondary" id="resendBtn" data-i18n="resend"></button>
+            <button class="btn-secondary" id="verifiedBtn" data-i18n="iVerified"></button>
+          </div>
+          <div id="syncBox" hidden>
+            <p class="page-sub" id="syncStatus" role="status"></p>
+            <button class="btn-secondary" id="uploadBtn" hidden></button>
+          </div>
+          <button class="btn-secondary" id="signOutBtn" data-i18n="signOut"></button>
+          <button type="button" class="link-btn danger-link" id="deleteAccountBtn" data-i18n="deleteAccount"></button>
         </div>
-        <input type="file" id="importFile" accept=".intangel" hidden />
+        <p class="account-msg" id="accountMsg" role="status" aria-live="polite"></p>
+        <button class="link-btn" id="accountRetryBtn" data-i18n="retry" hidden></button>
       </div>
 
       <div class="theme-picker">
@@ -322,6 +357,8 @@
   <script src="js/backup.js"></script>
   <script src="js/profile-events.js"></script>
   <script src="js/board-events.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/sync.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      function owner() { return request.auth != null && request.auth.uid == uid; }
+      function verified() { return owner() && request.auth.token.email_verified == true; }
+
+      // consent record
+      allow read, delete: if owner();
+      allow create, update: if verified()
+        && request.resource.data.keys().hasOnly(['consent', 'at']);
+
+      match /profiles/{profileId} {
+        allow read: if verified();
+        allow delete: if owner();
+        allow create, update: if verified()
+          && request.resource.data.keys().hasOnly(['rev', 'deleted', 'updatedAt', 'data'])
+          && request.resource.data.rev is int
+          && request.resource.data.deleted is bool
+          && request.resource.data.data is string
+          && request.resource.data.data.size() < 1000000;
+      }
+    }
+  }
+}

@@ -39,7 +39,7 @@ function showSaveBubble(kind) {
   clearTimeout(saveBubbleTimer);
   state.bubble = kind;
   paintSaveBubble();
-  if (kind === 'idle' || kind === 'saved' || kind === 'error') {
+  if (kind !== 'unsaved') {
     saveBubbleTimer = setTimeout(() => {
       state.bubble = state.saveStatus === 'error' ? 'unsaved' : null;
       paintSaveBubble();
@@ -54,20 +54,23 @@ function paintSaveBubble() {
   if (!state.bubble) return;
   el.className = `save-bubble ${state.bubble}`;
   document.getElementById('saveBubbleText').textContent =
-    t({ idle: 'saveIdle', saved: 'saved', error: 'saveError', unsaved: 'unsaved' }[state.bubble]);
+    t({ idle: 'saveIdle', saved: 'saved', error: 'saveError', unsaved: 'unsaved', syncError: 'syncError', conflict: 'conflict' }[state.bubble]);
   document.getElementById('saveRetryBtn').hidden = !(state.bubble === 'error' || state.bubble === 'unsaved');
 }
 
 function writeStoreNow() {
+  if (state.stale) return true; // another tab holds newer data: never overwrite it
   try {
     localStorage.setItem(STORAGE_V3, JSON.stringify({
       version: 3,
       lang: state.lang,
       profiles: state.profiles,
+      quoteIndex: state.quoteIndex,
       articleIndex: state.articleIndex,
       articleCycle: state.articleCycle
     }));
     setSaveStatus('saved');
+    if (typeof onStoreWritten === 'function') onStoreWritten();
     return true;
   } catch (err) {
     console.error('Save failed:', err);
@@ -125,7 +128,8 @@ function migrateToV3(list) {
     const parsed = JSON.parse(v3);
     state.lang = parsed.lang || 'vi';
     state.profiles = (parsed.profiles || []).map((p) => normalizeProfile(p, templates[0]));
-    state.articleIndex = parsed.articleIndex || 0;
+    state.quoteIndex = parsed.quoteIndex ?? -1;
+    state.articleIndex = parsed.articleIndex ?? -1;
     state.articleCycle = parsed.articleCycle || [];
     return;
   }
