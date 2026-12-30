@@ -16,14 +16,15 @@ function saveSyncMeta(m) {
   localStorage.setItem(SYNC_KEY, JSON.stringify(m));
 }
 
-function stableJson(v) {
+// legacy = the first sync release, which ignored pins (`important`) altogether.
+function stableJson(v, legacy = false) {
   const sort = (x) => (Array.isArray(x) ? x.map(sort) : x && typeof x === 'object'
-    ? Object.fromEntries(Object.keys(x).sort().filter((k) => k !== 'important').map((k) => [k, sort(x[k])])) : x);
+    ? Object.fromEntries(Object.keys(x).sort().filter((k) => k !== 'important' || (!legacy && x[k])).map((k) => [k, sort(x[k])])) : x);
   return JSON.stringify(sort(v));
 }
 
-function hashProfile(p) {
-  const s = stableJson(p);
+function hashProfile(p, legacy = false) {
+  const s = stableJson(p, legacy);
   let h = 2166136261;
   for (let i = 0; i < s.length; i += 1) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
   return `${s.length}-${(h >>> 0).toString(36)}`;
@@ -53,6 +54,8 @@ function decide(L, M, R, meta, id) {
     return dirty ? 'keepCopy' : 'removeLocal';
   }
   const changed = !M || R.rev !== M.rev;
+  // A record from before pins counted must not turn an untouched pinned profile into a conflict.
+  if (M && !M.v && changed && hashProfile(L, true) === M.hash) return 'pull';
   if (!dirty && !changed) return 'none';
   if (dirty && !changed) return 'push';
   if (M && !dirty) return 'pull';
@@ -172,7 +175,7 @@ async function syncOnce(full) {
     const replace = (profile) => {
       const i = state.profiles.findIndex((p) => p.id === id);
       if (i < 0) state.profiles.push(profile); else state.profiles[i] = profile;
-      meta.items[id] = { rev: R.rev, hash: hashProfile(profile) };
+      meta.items[id] = { rev: R.rev, hash: hashProfile(profile), v: 2 };
       touched.add(id);
     };
     // The local version moves to a new id, and open screens follow it.
@@ -190,14 +193,14 @@ async function syncOnce(full) {
       const sent = deepClone(L);
       if (new TextEncoder().encode(JSON.stringify(sent)).length > SYNC_MAX_BYTES) { tooBig = true; continue; }
       const rev = R ? R.rev : 0;
-      if (await writeCloud(id, rev, sent)) meta.items[id] = { rev: rev + 1, hash: hashProfile(sent) };
+      if (await writeCloud(id, rev, sent)) meta.items[id] = { rev: rev + 1, hash: hashProfile(sent), v: 2 };
       else { sync.again = true; sync.lastFull = 0; }
     } else if (action === 'tombstone') {
       if (await writeCloud(id, R.rev, null)) { delete meta.items[id]; forgetDelete(); } else { sync.again = true; sync.lastFull = 0; }
     } else if (action === 'pull') {
       replace(R.profile); forgetDelete();
     } else if (action === 'link') {
-      meta.items[id] = { rev: R.rev, hash: hashProfile(L) };
+      meta.items[id] = { rev: R.rev, hash: hashProfile(L), v: 2 };
       meta.skipped = meta.skipped.filter((x) => x !== id);
     } else if (action === 'conflict') {
       moveLocal('thisDevice'); conflicts += 1; replace(R.profile);
